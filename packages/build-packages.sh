@@ -131,7 +131,7 @@ Description: Aureon Linux package repository configuration
 EOF
 cat > "$RP/etc/apt/sources.list.d/aureon.sources" <<EOF
 Types: deb
-URIs: $AUREON_REPO_URL $AUREON_REPO_MIRROR_URL
+URIs: $AUREON_REPO_URL $AUREON_REPO_CDN_URL $AUREON_REPO_MIRROR_URL
 Suites: stable
 Components: main
 Architectures: amd64
@@ -147,6 +147,11 @@ Pin-Priority: 500
 Explanation: Fallback CDN mirror of the same signed Aureon archive.
 Package: *
 Pin: origin "cdn.jsdelivr.net"
+Pin-Priority: 500
+
+Explanation: Canyon Lake Labs Cloudflare CDN mirror of the same signed archive.
+Package: *
+Pin: origin "aureon-cdn.canyonlakelabs.com"
 Pin-Priority: 500
 EOF
 cat > "$RP/usr/share/doc/aureon-repo/README" <<'EOF'

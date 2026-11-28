@@ -553,7 +553,7 @@ fi
 # Online Aureon repository (signed). Added after all package operations.
 cat > "$ROOT/etc/apt/sources.list.d/aureon.sources" <<EOF
 Types: deb
-URIs: $AUREON_REPO_URL $AUREON_REPO_MIRROR_URL
+URIs: $AUREON_REPO_URL $AUREON_REPO_CDN_URL $AUREON_REPO_MIRROR_URL
 Suites: stable
 Components: main
 Architectures: amd64

@@ -48,7 +48,7 @@ Status: `TODO` · `IN PROGRESS` · `REVIEW` · `BLOCKED` · `DONE`
 | 4.1 | Calamares branding/QSS/profile page | Claude → DeepSeek interim | TODO |
 | 4.2 | Hardware detection/driver selection step | DeepSeek | DONE (driver selection; hardware summary) |
 | 4.3 | Cleanup, GRUB restore, live-user removal | DeepSeek | TODO |
-| 4.4 | Full install test on virtual disk | DeepSeek | IN PROGRESS (final image) |
+| 4.4 | Full install test on virtual disk | DeepSeek | DONE (Calamares all-done, branded SDDM) |
 
 ## Milestone 5 — applications
 
@@ -68,11 +68,11 @@ Status: `TODO` · `IN PROGRESS` · `REVIEW` · `BLOCKED` · `DONE`
 
 | # | Task | Owner | Status |
 |---|---|---|---|
-| 6.1 | ISO build v1.2 | DeepSeek | TODO |
-| 6.2 | Validation + QEMU boot | DeepSeek | TODO |
-| 6.3 | Install test | DeepSeek | TODO |
-| 6.4 | Performance measurements | DeepSeek | TODO |
-| 6.5 | Push repos, release, report | DeepSeek | TODO |
+| 6.1 | ISO build v1.2 | DeepSeek | DONE |
+| 6.2 | Validation + QEMU boot | DeepSeek | DONE |
+| 6.3 | Install test | DeepSeek | DONE |
+| 6.4 | Performance measurements | DeepSeek | DONE |
+| 6.5 | Push repos, release, report | DeepSeek | DONE |
 
 ## Claude blocked queue (requires Sonnet login)
 
@@ -94,3 +94,8 @@ Review of DeepSeek's v1.2 baseline. Status `REVIEW` = changed by Claude, awaitin
 | R.5 | Regression tests `tests/test_review.py` (35 tests pass in builder container) | Claude | DONE |
 | R.6 | Review of control-center, network-manager, backup, recovery, system-cleaner, terminal, performance-tuner UIs | Claude | NOT DONE (see risks) |
 | R.7 | Visual asset review/regeneration | Claude | NOT DONE (no change made) |
+
+
+## Final result
+
+Aureon 1.2.0 build `adebd819…` passed ISO validation, booted the live desktop, ran the automated benchmark, completed a Standard-profile QEMU/KVM install, and reached the branded Aureon SDDM greeter. Physical hardware remains untested.

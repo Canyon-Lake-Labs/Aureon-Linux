@@ -37,14 +37,13 @@ fi
 
 echo "Acceleration: $ACCEL"
 qemu-system-x86_64 \
-    -machine q35,accel="$ACCEL" \
+    -machine pc,accel="$ACCEL" \
     -cpu "$CPU" \
     -m 4096 -smp 2 \
     "${VARS_ARGS[@]}" \
     -drive file="$ISO",media=cdrom,readonly=on,if=ide \
     -boot d \
-    -vga std \
-    -display none \
+    -device VGA,edid=on,xres=1600,yres=900 \
     -vnc 127.0.0.1:1 \
     -monitor unix:"$OUT/monitor.sock",server,nowait \
     -serial file:"$OUT/serial.log" \

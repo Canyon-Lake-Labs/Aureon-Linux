@@ -7,7 +7,7 @@ Released 2026-11-28 · Debian 13 (trixie) base · amd64
 - First public release of Aureon Linux, published by Canyon Lake Labs.
 - KDE Plasma 6.3 on Wayland by default, X11 session available.
 - Linux 6.12 LTS kernel with firmware, Intel/AMD microcode, DKMS, and headers.
-- Calamares 3.3 installer with Aureon branding, ext4/Btrfs/XFS, LUKS2,
+- Calamares 3.3 installer with Aureon branding, ext4/Btrfs, LUKS2,
   UEFI and BIOS.
 - Signed Aureon APT archive and six original applications.
 - Gaming stack: MangoHud, GameMode, GOverlay, Vulkan tools, DXVK, vkBasalt,

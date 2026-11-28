@@ -37,7 +37,7 @@ initramfs → shellprocess → umount
 ```
 
 - `unpackfs` reads `/run/live/medium/live/filesystem.squashfs`.
-- `partition` supports ext4, Btrfs, XFS, LUKS2, swap partitions/files.
+- `partition` supports ext4, Btrfs, LUKS2, swap partitions/files.
 - `bootloader` installs GRUB for UEFI and BIOS.
 - `packages` removes `live-boot` and `calamares` from the target.
 - `shellprocess` deletes the live account, its sudo rule, the live autologin

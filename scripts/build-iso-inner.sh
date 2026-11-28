@@ -282,9 +282,11 @@ EOF
 if [[ -d "$ROOT/usr/share/icons/breeze_cursors" ]]; then
     cp -a "$ROOT/usr/share/icons/breeze_cursors" "$ROOT/usr/share/icons/Aureon"
     # Recolour the scalable (Wayland) cursors; X11 binaries stay Breeze-shaped.
-    find "$ROOT/usr/share/icons/Aureon/cursors_scalable" -name '*.svg' -print0 |
-        xargs -0 sed -i -e 's/#3daee9/#1FD1C7/gI' -e 's/#46a7ac/#1FD1C7/gI' \
-                          -e 's/#d4497f/#E8A33D/gI' -e 's/#f67400/#E8A33D/gI' || true
+    if [[ -d "$ROOT/usr/share/icons/Aureon/cursors_scalable" ]]; then
+        find "$ROOT/usr/share/icons/Aureon/cursors_scalable" -name '*.svg' -print0 |
+            xargs -0 sed -i -e 's/#3daee9/#1FD1C7/gI' -e 's/#46a7ac/#1FD1C7/gI' \
+                              -e 's/#d4497f/#E8A33D/gI' -e 's/#f67400/#E8A33D/gI' || true
+    fi
     cat > "$ROOT/usr/share/icons/Aureon/index.theme" <<'EOF'
 [Icon Theme]
 Name=Aureon
@@ -363,6 +365,14 @@ EOF
 install -m755 "$SRC/config/kde/first-login/aureon-first-login" "$ROOT/usr/bin/aureon-first-login"
 install -m644 "$SRC/config/kde/first-login/aureon-first-login.desktop" \
     "$ROOT/etc/xdg/autostart/aureon-first-login.desktop"
+
+# ---- Konsole default profile (system-wide fallback) ----
+install -d "$ROOT/usr/share/konsole"
+install -m644 "$SRC/config/kde/skel/.local/share/konsole/Aureon.profile" \
+    "$ROOT/usr/share/konsole/Aureon.profile"
+install -m644 "$SRC/config/kde/konsole/AureonDark.colorscheme" \
+    "$ROOT/usr/share/konsole/AureonDark.colorscheme"
+install -Dm644 "$SRC/config/kde/konsole/konsolerc" "$ROOT/etc/xdg/konsolerc"
 
 # ---- KDE skeleton for new users ----
 install -d "$ROOT/etc/skel"
@@ -453,6 +463,11 @@ cat > "$ROOT/usr/bin/aureon-installer" <<'EOF'
 if [ "$(id -u)" -eq 0 ]; then
     exec calamares
 fi
+# The live account has passwordless sudo but a locked password, so pkexec
+# cannot authenticate there. Prefer sudo on the live medium.
+if sudo -n true 2>/dev/null; then
+    exec sudo -E calamares
+fi
 exec pkexec calamares
 EOF
 chmod 755 "$ROOT/usr/bin/aureon-installer"
@@ -487,7 +502,7 @@ EOF
 chmod 440 "$ROOT/etc/sudoers.d/99-aureon-live"
 # Seed the live user's config from skel
 cp -a "$ROOT/etc/skel/." "$ROOT/home/aureon/"
-chown -R aureon:aureon "$ROOT/home/aureon"
+chown -R 999:999 "$ROOT/home/aureon"
 
 # Live session tweaks: disable screen locking and DPMS timeout on the live medium.
 cat > "$ROOT/home/aureon/.config/kscreenlockerrc" <<'EOF'
@@ -495,7 +510,7 @@ cat > "$ROOT/home/aureon/.config/kscreenlockerrc" <<'EOF'
 Autolock=false
 LockOnResume=false
 EOF
-chown aureon:aureon "$ROOT/home/aureon/.config/kscreenlockerrc"
+chown 999:999 "$ROOT/home/aureon/.config/kscreenlockerrc"
 
 # ---- Aureon archive keyring + sources (online repo, not contacted at build) ----
 if [[ -f "$DEBS/aureon-archive-keyring.gpg" ]]; then
@@ -505,9 +520,16 @@ fi
 # ---- Custom repo packages already copied? install now ----
 log "Installing Aureon packages into rootfs"
 install -d "$ROOT/tmp/aureon-debs"
-cp "$DEBS"/*.deb "$ROOT/tmp/aureon-debs/" 2>/dev/null || true
+# Install the base/tools/desktop/gaming packages, but never the optional
+# NVIDIA metapackage: proprietary drivers require explicit user consent.
+for deb in "$DEBS"/*.deb; do
+    case "$(basename "$deb")" in
+        aureon-nvidia_*) continue ;;
+    esac
+    cp "$deb" "$ROOT/tmp/aureon-debs/"
+done
 if compgen -G "$ROOT/tmp/aureon-debs/*.deb" >/dev/null; then
-    chroot "$ROOT" bash -c 'dpkg -i /tmp/aureon-debs/*.deb || apt-get -f install -y'
+    chroot "$ROOT" bash -c 'dpkg -i /tmp/aureon-debs/*.deb' || die "Aureon package installation failed"
     rm -rf "$ROOT/tmp/aureon-debs"
 fi
 

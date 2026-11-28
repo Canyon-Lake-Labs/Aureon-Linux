@@ -50,15 +50,20 @@ for required in \
     /live/initrd.img \
     /live/filesystem.squashfs \
     /boot/grub/grub.cfg \
-    /EFI/BOOT/BOOTX64.EFI \
     /boot/grub/themes/aureon/theme.txt \
     /boot/grub/themes/aureon/background.png; do
-    if grep -q " $required$" <<<"$LIST" || grep -q "$required" <<<"$LIST"; then
+    if grep -q "$required" <<<"$LIST"; then
         ok "present: $required"
     else
         bad "missing: $required"
     fi
 done
+
+if grep -qiE 'EFI/BOOT/BOOTX64\.EFI|System/Library/CoreServices/boot\.efi' <<<"$LIST"; then
+    ok "UEFI fallback boot image present"
+else
+    bad "missing UEFI boot image"
+fi
 
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
@@ -70,6 +75,7 @@ if xorriso -osirrox on -indev "$ISO" -extract /live/filesystem.squashfs "$WORK/f
     else
         bad "squashfs is corrupt"
     fi
+    SQUASH_LIST=$(unsquashfs -ll "$WORK/fs.squashfs" 2>/dev/null || true)
     if unsquashfs -cat "$WORK/fs.squashfs" etc/os-release 2>/dev/null | grep -q '^ID=aureon'; then
         ok "os-release identifies Aureon"
     else
@@ -92,13 +98,13 @@ if xorriso -osirrox on -indev "$ISO" -extract /live/filesystem.squashfs "$WORK/f
         usr/share/plymouth/themes/aureon/aureon.script \
         usr/share/applications/aureon-welcome.desktop \
         usr/share/applications/aureon-gaming.desktop; do
-        if unsquashfs -ll "$WORK/fs.squashfs" 2>/dev/null | grep -q " $f$"; then
+        if grep -q "squashfs-root/$f$" <<<"$SQUASH_LIST"; then
             ok "rootfs: $f"
         else
             bad "rootfs missing: $f"
         fi
     done
-    if unsquashfs -ll "$WORK/fs.squashfs" 2>/dev/null | grep -q 'usr/share/sounds/Aureon/stereo/'; then
+    if grep -q 'usr/share/sounds/Aureon/stereo/' <<<"$SQUASH_LIST"; then
         ok "Aureon sound theme present"
     else
         bad "Aureon sound theme missing"

@@ -4,7 +4,6 @@
 desktop-image: "background.png"
 desktop-color: "#0A0F1A"
 title-text: ""
-terminal-box: "terminal_box_c.png"
 terminal-font: "DejaVu Sans Mono Regular 14"
 
 + label {
@@ -28,9 +27,9 @@ terminal-font: "DejaVu Sans Mono Regular 14"
 }
 
 + boot_menu {
-    left = 7%
+    left = 5%
     top = 32%
-    width = 44%
+    width = 58%
     height = 46%
     item_font = "DejaVu Sans 18"
     item_color = "#B9C7D6"
@@ -38,7 +37,6 @@ terminal-font: "DejaVu Sans Mono Regular 14"
     item_height = 38
     item_spacing = 6
     item_padding = 10
-    selected_item_pixmap_style = "select_*.png"
     scrollbar = false
 }
 
@@ -54,9 +52,9 @@ terminal-font: "DejaVu Sans Mono Regular 14"
 
 + progress_bar {
     id = "__timeout__"
-    left = 7%
+    left = 5%
     top = 80%
-    width = 44%
+    width = 58%
     height = 10
     show_text = true
     font = "DejaVu Sans 14"

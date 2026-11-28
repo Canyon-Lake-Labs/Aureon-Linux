@@ -5,6 +5,8 @@
 
 # ---- live system ----------------------------------------------------------
 live-boot
+live-tools
+squashfs-tools
 
 # ---- kernel, firmware, microcode -----------------------------------------
 linux-image-amd64
@@ -39,6 +41,7 @@ pipewire-pulse
 pipewire-alsa
 wireplumber
 alsa-utils
+alsa-ucm-conf
 bluez
 bluedevil
 upower
@@ -62,6 +65,7 @@ smartmontools
 gparted
 partitionmanager
 btrfs-progs
+xfsprogs
 exfatprogs
 ntfs-3g
 dosfstools
@@ -95,6 +99,7 @@ unzip
 zip
 p7zip-full
 rsync
+zstd
 
 # ---- KDE Plasma desktop ---------------------------------------------------
 kde-plasma-desktop

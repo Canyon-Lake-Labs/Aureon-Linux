@@ -341,21 +341,14 @@ ICONS = {
 
 # ---------------------------------------------------------------- boot art
 def grub_background(size=(1920, 1080)):
+    """Background for the GRUB menu. Theme labels carry the text, so the
+    image itself stays free of duplicated branding."""
     img = wallpaper((3840, 2160), "dark").resize(size, Image.Resampling.LANCZOS)
-    # darken the menu area on the left for legibility
     overlay = Image.new("RGBA", size, (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
-    d.rectangle((0, 0, size[0] * 0.52, size[1]), fill=(4, 9, 15, 150))
+    # darken the menu column for legibility
+    d.rectangle((0, 0, size[0] * 0.62, size[1]), fill=(4, 9, 15, 170))
     img = Image.alpha_composite(img.convert("RGBA"), overlay)
-    d = ImageDraw.Draw(img)
-    logomark_draw(d, size[1] * 0.10, size[0] * 0.83, size[1] * 0.20, 1.0)
-    f = font(44, bold=True)
-    d.text((size[0] * 0.83 - d.textlength("AUREON", font=f) / 2, size[1] * 0.30),
-           "AUREON", font=f, fill=MIST)
-    f2 = font(20)
-    sub = "Linux 1.0 · Cascade"
-    d.text((size[0] * 0.83 - d.textlength(sub, font=f2) / 2, size[1] * 0.335),
-           sub, font=f2, fill=TEAL)
     return img.convert("RGB")
 
 

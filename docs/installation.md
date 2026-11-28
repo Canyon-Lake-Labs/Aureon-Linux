@@ -53,7 +53,7 @@ GRUB entry. Calamares walks through:
 1. **Welcome** — checks storage and RAM.
 2. **Language and keyboard**.
 3. **Partitioning** — erase disk, replace a partition, install alongside, or
-   manual. ext4, Btrfs, and XFS are supported; LUKS full-disk encryption is
+   manual. ext4 and Btrfs are supported; LUKS full-disk encryption is
    available.
 4. **User account** — name, username, hostname, password. The hostname
    convention is `aureon-<role>` (for example `aureon-workstation`).

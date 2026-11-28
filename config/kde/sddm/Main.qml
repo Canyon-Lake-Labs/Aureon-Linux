@@ -1,12 +1,11 @@
 import QtQuick 2.15
-import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 import SddmComponents 2.0
 
 Rectangle {
     id: root
-    width: 1920
-    height: 1080
+    width: 1600
+    height: 900
     color: "#0A0F1A"
 
     property string errorMessage: ""
@@ -26,19 +25,18 @@ Rectangle {
         }
     }
 
-    // Brand mark, top left
     RowLayout {
         anchors.left: parent.left
         anchors.top: parent.top
-        anchors.margins: 56
-        spacing: 16
+        anchors.margins: 48
+        spacing: 14
 
         Image {
             source: "logo.png"
-            sourceSize.width: 54
-            sourceSize.height: 54
-            Layout.preferredWidth: 54
-            Layout.preferredHeight: 54
+            sourceSize.width: 52
+            sourceSize.height: 52
+            Layout.preferredWidth: 52
+            Layout.preferredHeight: 52
         }
 
         ColumnLayout {
@@ -47,26 +45,25 @@ Rectangle {
                 text: "AUREON"
                 color: "#E6EDF3"
                 font.family: "Noto Sans"
-                font.pixelSize: 22
+                font.pixelSize: 21
                 font.weight: Font.Bold
-                font.letterSpacing: 8
+                font.letterSpacing: 7
             }
             Text {
                 text: "LINUX 1.0  ·  CASCADE"
                 color: "#1FD1C7"
                 font.family: "Noto Sans"
-                font.pixelSize: 11
+                font.pixelSize: 10
                 font.letterSpacing: 3
             }
         }
     }
 
-    // Login card
     Rectangle {
         id: card
         anchors.centerIn: parent
         width: 420
-        height: contentColumn.implicitHeight + 72
+        height: contentColumn.implicitHeight + 64
         radius: 18
         color: "#E60C1320"
         border.color: "#332A4658"
@@ -75,14 +72,14 @@ Rectangle {
         ColumnLayout {
             id: contentColumn
             anchors.fill: parent
-            anchors.margins: 36
-            spacing: 14
+            anchors.margins: 32
+            spacing: 12
 
             Text {
                 text: "Welcome back"
                 color: "#E6EDF3"
                 font.family: "Noto Sans"
-                font.pixelSize: 26
+                font.pixelSize: 25
                 font.weight: Font.DemiBold
                 Layout.alignment: Qt.AlignHCenter
             }
@@ -93,53 +90,79 @@ Rectangle {
                 font.family: "Noto Sans"
                 font.pixelSize: 12
                 Layout.alignment: Qt.AlignHCenter
-                Layout.bottomMargin: 8
+                Layout.bottomMargin: 6
             }
 
-            TextField {
-                id: userField
+            Rectangle {
                 Layout.fillWidth: true
-                placeholderText: "Username"
-                text: userModel.lastUser
-                color: "#E6EDF3"
-                placeholderTextColor: "#6F8296"
-                font.family: "Noto Sans"
-                font.pixelSize: 14
-                selectByMouse: true
-                background: Rectangle {
-                    color: "#141F2E"
-                    radius: 9
-                    border.color: userField.activeFocus ? "#1FD1C7" : "#243244"
-                    border.width: 1
+                height: 46
+                radius: 9
+                color: "#141F2E"
+                border.width: 1
+                border.color: userInput.activeFocus ? "#1FD1C7" : "#243244"
+
+                Text {
+                    anchors.left: parent.left
+                    anchors.leftMargin: 14
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "Username"
+                    color: "#6F8296"
+                    font.family: "Noto Sans"
+                    font.pixelSize: 14
+                    visible: userInput.text.length === 0
                 }
-                leftPadding: 14
-                rightPadding: 14
-                topPadding: 12
-                bottomPadding: 12
-                Keys.onReturnPressed: passField.forceActiveFocus()
+
+                TextInput {
+                    id: userInput
+                    anchors.fill: parent
+                    anchors.leftMargin: 14
+                    anchors.rightMargin: 14
+                    verticalAlignment: TextInput.AlignVCenter
+                    color: "#E6EDF3"
+                    selectionColor: "#1FD1C7"
+                    selectedTextColor: "#061014"
+                    font.family: "Noto Sans"
+                    font.pixelSize: 14
+                    selectByMouse: true
+                    text: userModel.lastUser
+                    Keys.onReturnPressed: passInput.forceActiveFocus()
+                }
             }
 
-            TextField {
-                id: passField
+            Rectangle {
                 Layout.fillWidth: true
-                placeholderText: "Password"
-                echoMode: TextInput.Password
-                color: "#E6EDF3"
-                placeholderTextColor: "#6F8296"
-                font.family: "Noto Sans"
-                font.pixelSize: 14
-                selectByMouse: true
-                background: Rectangle {
-                    color: "#141F2E"
-                    radius: 9
-                    border.color: passField.activeFocus ? "#1FD1C7" : "#243244"
-                    border.width: 1
+                height: 46
+                radius: 9
+                color: "#141F2E"
+                border.width: 1
+                border.color: passInput.activeFocus ? "#1FD1C7" : "#243244"
+
+                Text {
+                    anchors.left: parent.left
+                    anchors.leftMargin: 14
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: "Password"
+                    color: "#6F8296"
+                    font.family: "Noto Sans"
+                    font.pixelSize: 14
+                    visible: passInput.text.length === 0
                 }
-                leftPadding: 14
-                rightPadding: 14
-                topPadding: 12
-                bottomPadding: 12
-                onAccepted: doLogin()
+
+                TextInput {
+                    id: passInput
+                    anchors.fill: parent
+                    anchors.leftMargin: 14
+                    anchors.rightMargin: 14
+                    verticalAlignment: TextInput.AlignVCenter
+                    color: "#E6EDF3"
+                    selectionColor: "#1FD1C7"
+                    selectedTextColor: "#061014"
+                    font.family: "Noto Sans"
+                    font.pixelSize: 14
+                    echoMode: TextInput.Password
+                    selectByMouse: true
+                    onAccepted: doLogin()
+                }
             }
 
             Text {
@@ -153,30 +176,34 @@ Rectangle {
                 wrapMode: Text.WordWrap
             }
 
-            Button {
+            Rectangle {
                 id: loginButton
                 Layout.fillWidth: true
-                text: "Sign In"
-                font.family: "Noto Sans"
-                font.pixelSize: 14
-                font.weight: Font.DemiBold
-                contentItem: Text {
-                    text: loginButton.text
+                height: 44
+                radius: 9
+                color: loginMouse.pressed ? "#18B3A9" : (loginMouse.containsMouse ? "#3FE0D6" : "#1FD1C7")
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "Sign In"
                     color: "#071014"
-                    font: loginButton.font
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
+                    font.family: "Noto Sans"
+                    font.pixelSize: 14
+                    font.weight: Font.DemiBold
                 }
-                background: Rectangle {
-                    radius: 9
-                    color: loginButton.down ? "#18B3A9" : (loginButton.hovered ? "#3FE0D6" : "#1FD1C7")
+
+                MouseArea {
+                    id: loginMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: doLogin()
                 }
-                onClicked: doLogin()
             }
 
             RowLayout {
                 Layout.alignment: Qt.AlignHCenter
-                Layout.topMargin: 6
+                Layout.topMargin: 4
                 spacing: 18
 
                 Text {
@@ -207,7 +234,7 @@ Rectangle {
     Text {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 32
+        anchors.bottomMargin: 28
         text: "Aureon Linux is an independent distribution by Canyon Lake Labs."
         color: "#5F7288"
         font.family: "Noto Sans"
@@ -216,20 +243,20 @@ Rectangle {
 
     function doLogin() {
         root.errorMessage = "";
-        if (userField.text.length === 0) {
+        if (userInput.text.length === 0) {
             root.errorMessage = "Enter your username.";
-            userField.forceActiveFocus();
+            userInput.forceActiveFocus();
             return;
         }
-        sddm.login(userField.text, passField.text, sessionModel.lastIndex);
+        sddm.login(userInput.text, passInput.text, sessionModel.lastIndex);
     }
 
     Connections {
         target: sddm
         function onLoginFailed() {
             root.errorMessage = "Incorrect username or password.";
-            passField.text = "";
-            passField.forceActiveFocus();
+            passInput.text = "";
+            passInput.forceActiveFocus();
         }
         function onInformationMessage(message) {
             root.errorMessage = message;
@@ -238,7 +265,7 @@ Rectangle {
 
     Component.onCompleted: {
         if (userModel.lastUser !== "")
-            userField.text = userModel.lastUser;
-        passField.forceActiveFocus();
+            userInput.text = userModel.lastUser;
+        passInput.forceActiveFocus();
     }
 }

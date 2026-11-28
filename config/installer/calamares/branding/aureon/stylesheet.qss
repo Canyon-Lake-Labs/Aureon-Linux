@@ -1,0 +1,91 @@
+/* Aureon Linux Calamares stylesheet. Loaded from the branding directory. */
+QWidget {
+    background-color: #0A0F1A;
+    color: #E6EDF3;
+    font-family: "Noto Sans", "DejaVu Sans", sans-serif;
+    font-size: 10pt;
+}
+QScrollArea, QScrollArea > QWidget > QWidget {
+    background-color: #0A0F1A;
+}
+QLabel {
+    background: transparent;
+    color: #E6EDF3;
+}
+QLabel:disabled { color: #6F8296; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    background-color: #0E1826;
+    color: #E6EDF3;
+    border: 1px solid #253548;
+    border-radius: 6px;
+    padding: 5px 8px;
+    selection-background-color: #1FD1C7;
+    selection-color: #061014;
+}
+QLineEdit:focus, QComboBox:focus { border-color: #1FD1C7; }
+QComboBox QAbstractItemView {
+    background-color: #0E1826;
+    color: #E6EDF3;
+    border: 1px solid #253548;
+    selection-background-color: #17424A;
+}
+QPushButton {
+    background-color: #172435;
+    color: #E6EDF3;
+    border: 1px solid #26384C;
+    border-radius: 6px;
+    padding: 6px 16px;
+}
+QPushButton:hover { border-color: #1FD1C7; background-color: #1E3047; }
+QPushButton:pressed { background-color: #12202F; }
+QPushButton:disabled { color: #5F7288; border-color: #1B2838; }
+QListView, QTreeView, QTableView, QTextBrowser, QPlainTextEdit {
+    background-color: #0C1522;
+    color: #E6EDF3;
+    border: 1px solid #1C2A3A;
+    alternate-background-color: #0F1A28;
+    selection-background-color: #17424A;
+    selection-color: #E6EDF3;
+}
+QHeaderView::section {
+    background-color: #111D2C;
+    color: #8FA3B8;
+    border: none;
+    padding: 5px;
+}
+QProgressBar {
+    background-color: #0E1826;
+    border: 1px solid #253548;
+    border-radius: 4px;
+    text-align: center;
+    color: #E6EDF3;
+}
+QProgressBar::chunk { background-color: #1FD1C7; border-radius: 3px; }
+QCheckBox, QRadioButton { background: transparent; spacing: 8px; }
+QGroupBox {
+    border: 1px solid #1C2A3A;
+    border-radius: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 4px;
+    color: #1FD1C7;
+}
+QTabWidget::pane { border: 1px solid #1C2A3A; }
+QTabBar::tab {
+    background: #0E1826;
+    color: #8FA3B8;
+    padding: 7px 14px;
+    border: 1px solid #1C2A3A;
+    border-bottom: none;
+}
+QTabBar::tab:selected { background: #172435; color: #E6EDF3; }
+QToolTip {
+    background-color: #101A28;
+    color: #E6EDF3;
+    border: 1px solid #2A4058;
+    padding: 6px;
+}

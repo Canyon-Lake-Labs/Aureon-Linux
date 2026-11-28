@@ -1,26 +1,13 @@
-<?xml version="1.2" encoding="UTF-8"?>
-<!-- Aureon Linux 1.2 "Aurora" wordmark — Canyon Lake Labs. CC BY-SA 4.0. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="320" viewBox="0 0 980 320" role="img" aria-label="Aureon Linux">
-  <defs>
-    <linearGradient id="text" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#F8FAFC"/>
-      <stop offset="0.62" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#38E1FF"/>
-    </linearGradient>
-  </defs>
-  <g transform="translate(36,54) scale(0.40)">
-    <circle cx="256" cy="256" r="248" fill="#05070D"/>
-    <circle cx="256" cy="256" r="236" fill="#08101C"/>
-    <path d="M128 392 C150 206 206 128 256 128 C306 128 362 206 384 392" fill="none" stroke="#38E1FF" stroke-width="54" stroke-linecap="round"/>
-    <path d="M188 392 C200 252 224 196 256 196 C288 196 312 252 324 392" fill="none" stroke="#8B5CF6" stroke-width="10" stroke-linecap="round"/>
-    <path d="M150 316 H362" stroke="#A5F3FC" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="256" cy="316" r="30" fill="#38E1FF"/>
-    <circle cx="256" cy="316" r="12" fill="#FFFFFF"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aureon Linux 1.2 "Aurora" wordmark — Canyon Lake Labs. CC BY-SA 4.0. Flat, two solid colours. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="240" viewBox="0 0 900 240" role="img" aria-label="Aureon Linux">
+  <g transform="translate(20,20) scale(0.4)">
+    <circle cx="256" cy="256" r="248" fill="#0B1220"/>
+    <path d="M136 376 L256 136 L376 376" fill="none" stroke="#38E1FF" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="256" cy="324" r="26" fill="#38E1FF"/>
   </g>
-  <text x="238" y="170" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="112" font-weight="700"
-        letter-spacing="18" fill="url(#text)">AUREON</text>
-  <text x="244" y="224" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="34" font-weight="500"
-        letter-spacing="24" fill="#38E1FF">L I N U X</text>
-  <text x="246" y="266" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="19"
-        letter-spacing="4" fill="#8A9BB0">1.2  ·  AURORA  ·  CANYON LAKE LABS</text>
+  <text x="250" y="140" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="96" font-weight="700"
+        letter-spacing="14" fill="#F8FAFC">AUREON</text>
+  <text x="254" y="190" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="30" font-weight="500"
+        letter-spacing="22" fill="#38E1FF">LINUX</text>
 </svg>

@@ -58,7 +58,9 @@ def glow(size, center, radius, color, strength=1.2) -> Image.Image:
     w, h = size
     r = max(2, int(radius))
     ramp = ImageOps.invert(Image.radial_gradient("L").resize((r * 2, r * 2), Image.Resampling.BILINEAR))
-    ramp = ramp.point(lambda v: int((v / 255.0) ** 2.1 * 255 * strength))
+    # radial_gradient only reaches ~179 at the square's edge midpoints; rescale so
+    # the falloff hits zero inside the layer instead of leaving a visible box.
+    ramp = ramp.point(lambda v: int((max(0, v - 78) / 177.0) ** 2.1 * 255 * min(1.0, strength)))
     layer = Image.new("RGBA", (r * 2, r * 2), color + (0,))
     layer.putalpha(ramp)
     canvas = Image.new("RGBA", size, (0, 0, 0, 0))
@@ -74,7 +76,9 @@ def ribbon(draw, size, y_base, amplitude, thickness, color, seed, alpha=120, poi
     top, bottom = [], []
     for i in range(points + 1):
         x = i * w / points
-        y = y_base + math.sin(i * 0.55 + phase) * amplitude + math.sin(i * 0.17 + phase) * amplitude * 0.35
+        y = (y_base + math.sin(i * 0.55 + phase) * amplitude * 0.7
+             + math.sin(i * 0.17 + phase) * amplitude * 0.45
+             + math.sin(i * 0.31 + phase * 1.7) * amplitude * 0.35)
         top.append((x, y))
         bottom.append((x, y + thickness + math.sin(i * 0.9) * thickness * 0.22))
     draw.polygon(top + bottom[::-1], fill=color + (alpha,))
@@ -125,12 +129,6 @@ def soft_aurora(img, specs, blur=30):
     img.alpha_composite(core.filter(ImageFilter.GaussianBlur(max(3, blur // 4))))
 
 
-def grain(img, amount=8):
-    noise = Image.effect_noise(img.size, 22).convert("L")
-    noise = noise.point(lambda v: 128 + (v - 128) * amount // 10)
-    return Image.blend(img, Image.merge("RGB", (noise, noise, noise)), 0.028)
-
-
 def vignette(img, strength=0.55):
     w, h = img.size
     mask = Image.new("L", (w, h), 0)
@@ -146,282 +144,324 @@ def save(img, path: Path):
     print(f"  {path}")
 
 
+def orbit(img, center, rx, ry, angle, color, alpha, width=2, nodes=()):
+    """Thin antialiased elliptical orbit (supersampled), optional glowing nodes (angles in deg)."""
+    ss = 2
+    w, h = img.size
+    cx, cy = center[0] * ss, center[1] * ss
+    layer = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.ellipse((cx - rx * ss, cy - ry * ss, cx + rx * ss, cy + ry * ss),
+              outline=color + (alpha,), width=max(1, int(width * ss)))
+    for t in nodes:
+        x = cx + rx * ss * math.cos(math.radians(t))
+        y = cy + ry * ss * math.sin(math.radians(t))
+        for r, a in ((16, alpha // 5), (9, alpha // 2), (4, 255)):
+            d.ellipse((x - r * ss, y - r * ss, x + r * ss, y + r * ss), fill=color + (a,))
+    layer = layer.rotate(angle, center=(cx, cy), resample=Image.Resampling.BICUBIC)
+    img.alpha_composite(layer.resize((w, h), Image.Resampling.LANCZOS))
+
+
+def hills(img, base, amp, color, seed, alpha=255):
+    """Smooth layered dunes: a few low-frequency sines, softly edged."""
+    w, h = img.size
+    rng = random.Random(seed)
+    terms = [(rng.uniform(.8, 1.6), rng.random() * 6.28, .55),
+             (rng.uniform(2.2, 3.4), rng.random() * 6.28, .30),
+             (rng.uniform(5.0, 7.0), rng.random() * 6.28, .15)]
+    pts = [(0, h)]
+    for x in range(0, w + 8, 8):
+        u = x / w * 2 * math.pi
+        v = sum(a * math.sin(f * u + p) for f, p, a in terms)
+        pts.append((x, base - amp * (0.5 + 0.5 * v)))
+    pts.append((w, h))
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).polygon(pts, fill=color + (alpha,))
+    img.alpha_composite(layer.filter(ImageFilter.GaussianBlur(1.2)))
+
+
+def grain(img, sigma=2.0):
+    """Zero-mean monochrome grain (also dithers gradient banding)."""
+    from PIL import ImageChops
+    n = Image.effect_noise(img.size, sigma).convert("RGB")
+    return ImageChops.add(img, n, 1.0, -128)
+
+
+def finish(img, size, vig=0.25, grain_sigma=2.0):
+    img = img.convert("RGB").resize(size, Image.Resampling.BICUBIC)
+    if vig < 1.0:
+        img = vignette(img, vig)
+    return grain(img, grain_sigma)
+
+
 # ---------------------------------------------------------------- logo
+INK = (11, 18, 32)  # flat disc / icon background
+
+
+def stroke_path(d, pts, width, fill):
+    """Polyline with round caps and joins (PIL lines have neither)."""
+    d.line(pts, fill=fill, width=int(width), joint="curve")
+    r = width / 2
+    for x, y in pts:
+        d.ellipse((x - r, y - r, x + r, y + r), fill=fill)
+
+
+def logomark_draw(d, size, cx, cy, scale=1.0):
+    """Flat mark: ink disc, one chevron-A stroke, one star dot. 512-unit grid."""
+    r = size * 0.5 * scale
+    left, top = cx - r, cy - r
+    k = (r * 2) / 512
+    d.ellipse((left + 4 * k, top + 4 * k, left + 508 * k, top + 508 * k), fill=INK)
+    pts = [(left + x * k, top + y * k) for x, y in ((136, 376), (256, 136), (376, 376))]
+    stroke_path(d, pts, 56 * k, ION)
+    d.ellipse((left + 230 * k, top + 298 * k, left + 282 * k, top + 350 * k), fill=ION)
+
+
 def logo_mark(size=512) -> Image.Image:
     s = size * 4
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.ellipse((8, 8, s - 8, s - 8), fill=VOID + (255,))
-    d.ellipse((26, 26, s - 26, s - 26), fill=DEEP + (255,))
-    k = s / 512
-    # rear aurora veil
-    d.polygon([(30 * k, 370 * k), (150 * k, 300 * k), (256 * k, 390 * k),
-               (400 * k, 280 * k), (490 * k, 350 * k), (490 * k, 500 * k), (30 * k, 500 * k)],
-              fill=(10, 40, 56, 255))
-    # A arcs, approximated with wide lines and round caps
-    d.line([(128 * k, 392 * k), (232 * k, 150 * k), (256 * k, 120 * k),
-            (280 * k, 150 * k), (384 * k, 392 * k)],
-           fill=ION + (255,), width=int(54 * k), joint="curve")
-    d.line([(188 * k, 392 * k), (240 * k, 220 * k), (256 * k, 196 * k),
-            (272 * k, 220 * k), (324 * k, 392 * k)],
-           fill=PLASMA + (255,), width=int(10 * k), joint="curve")
-    d.line([(150 * k, 316 * k), (362 * k, 316 * k)], fill=ION_LIGHT + (255,), width=int(6 * k))
-    d.ellipse((226 * k, 286 * k, 286 * k, 346 * k), fill=ION + (255,))
-    d.ellipse((244 * k, 304 * k, 268 * k, 328 * k), fill=STAR + (255,))
-    # stars
-    for x, y, r in ((156, 170, 3), (386, 208, 2), (348, 132, 3), (118, 262, 2)):
-        d.ellipse(((x - r) * k, (y - r) * k, (x + r) * k, (y + r) * k), fill=STAR + (200,))
+    logomark_draw(ImageDraw.Draw(img), s, s / 2, s / 2, 1.0)
     return img.resize((size, size), Image.Resampling.LANCZOS)
 
-
-def logomark_draw(d, size, cx, cy, scale=1.2):
-    r = size * 0.5 * scale
-    left, top = cx - r, cy - r
-    d.ellipse((left, top, cx + r, cy + r), fill=VOID)
-    d.ellipse((left + r * 0.04, top + r * 0.04, cx + r * 0.96, cy + r * 0.96), fill=DEEP)
-    k = (r * 2) / 512
-    pts = [(left + x * k, top + y * k) for x, y in
-           ((128, 392), (232, 150), (256, 120), (280, 150), (384, 392))]
-    d.line(pts, fill=ION, width=max(2, int(54 * k)), joint="curve")
-    pts2 = [(left + x * k, top + y * k) for x, y in
-            ((188, 392), (240, 220), (256, 196), (272, 220), (324, 392))]
-    d.line(pts2, fill=PLASMA, width=max(1, int(10 * k)), joint="curve")
-    d.line([(left + 150 * k, top + 316 * k), (left + 362 * k, top + 316 * k)],
-           fill=ION_LIGHT, width=max(1, int(6 * k)))
-    d.ellipse((left + 226 * k, top + 286 * k, left + 286 * k, top + 346 * k), fill=ION)
-    d.ellipse((left + 244 * k, top + 304 * k, left + 268 * k, top + 328 * k), fill=STAR)
 
 
 # ---------------------------------------------------------------- wallpaper
+# Composition rules: focal light right of centre, quiet left third for desktop
+# icons, calm dark/light base along the bottom edge for the KDE panel.
+W, H = 1920, 1080  # working resolution; upscaled + grained at output size
+
+
+def _wp_aurora(img):
+    w, h = img.size
+    img.alpha_composite(glow(img.size, (w * .60, h * .38), w * .55, ION, 0.22))
+    img.alpha_composite(glow(img.size, (w * .22, h * .72), w * .42, AURORA, 0.18))
+    img.alpha_composite(glow(img.size, (w * .88, h * .62), w * .22, PLASMA, 0.12))
+    stars(img, 110, seed=42, top=0.5)
+    soft_aurora(img, [
+        (h * .50, h * .10, h * .11, AURORA, 4, 44),
+        (h * .62, h * .07, h * .08, ION, 9, 36),
+        (h * .42, h * .05, h * .05, PLASMA, 14, 22),
+    ], blur=44)
+    orbit(img, (w * .70, h * .40), 560, 180, 18, ION_LIGHT, 44, 1.5, nodes=(300,))
+    orbit(img, (w * .70, h * .40), 820, 270, 18, ION_LIGHT, 22, 1.2)
+    hills(img, h * .86, h * .10, (8, 34, 46), 3, 200)
+    hills(img, h * .93, h * .07, (5, 22, 32), 8, 235)
+    hills(img, h * 1.02, h * .05, (3, 12, 19), 17)
+
+
+def _wp_light(img):
+    w, h = img.size
+    img.alpha_composite(glow(img.size, (w * .66, h * .26), w * .50, (255, 255, 255), 0.70))
+    img.alpha_composite(glow(img.size, (w * .20, h * .68), w * .45, AURORA, 0.20))
+    img.alpha_composite(glow(img.size, (w * .86, h * .60), w * .30, ION_LIGHT, 0.30))
+    soft_aurora(img, [
+        (h * .52, h * .08, h * .10, AURORA, 2, 40),
+        (h * .64, h * .06, h * .07, ION, 7, 30),
+        (h * .44, h * .05, h * .05, PLASMA, 13, 16),
+    ], blur=46)
+    slate = (70, 120, 150)
+    orbit(img, (w * .68, h * .36), 560, 180, 18, slate, 56, 1.5, nodes=(300,))
+    orbit(img, (w * .68, h * .36), 820, 270, 18, slate, 30, 1.2)
+    hills(img, h * .86, h * .09, (182, 214, 228), 4, 190)
+    hills(img, h * .93, h * .07, (146, 188, 208), 9, 215)
+    hills(img, h * 1.02, h * .05, (104, 150, 174), 19)
+
+
+def _wp_nebula(img):
+    w, h = img.size
+    img.alpha_composite(glow(img.size, (w * .68, h * .34), w * .55, PLASMA, 0.34))
+    img.alpha_composite(glow(img.size, (w * .84, h * .56), w * .30, (190, 60, 140), 0.14))
+    img.alpha_composite(glow(img.size, (w * .22, h * .70), w * .42, ION, 0.12))
+    stars(img, 170, seed=7, top=0.7)
+    soft_aurora(img, [
+        (h * .54, h * .10, h * .11, PLASMA, 3, 46),
+        (h * .66, h * .07, h * .06, (214, 90, 160), 11, 24),
+        (h * .46, h * .05, h * .04, ION, 8, 22),
+    ], blur=48)
+    orbit(img, (w * .66, h * .38), 600, 210, -16, (196, 170, 255), 44, 1.5, nodes=(40,))
+    hills(img, h * .92, h * .08, (16, 10, 30), 5, 225)
+    hills(img, h * 1.01, h * .05, (8, 5, 16), 12)
+
+
+def _wp_quantum(img):
+    w, h = img.size
+    c = (w * .54, h * .46)
+    img.alpha_composite(glow(img.size, c, w * .42, ION, 0.20))
+    img.alpha_composite(glow(img.size, (w * .82, h * .20), w * .28, PLASMA, 0.14))
+    img.alpha_composite(glow(img.size, c, w * .06, (255, 255, 255), 0.55))
+    rings = ((190, 70, 70, (200,)), (330, 118, 56, (70,)), (480, 168, 44, (250, 120)),
+             (650, 228, 34, (20,)), (840, 296, 24, ()))
+    for i, (rx, ry, a, nodes) in enumerate(rings):
+        orbit(img, c, rx, ry, -14 if i % 2 == 0 else 22, ION_LIGHT, a, 1.4, nodes=nodes)
+    soft_aurora(img, [(h * .80, h * .04, h * .05, ION, 12, 18)], blur=36)
+    hills(img, h * 1.0, h * .06, (3, 10, 16), 6)
+
+
+def _wp_minimal(img):
+    w, h = img.size
+    c = (w / 2, h * .47)
+    img.alpha_composite(glow(img.size, c, w * .42, ION, 0.16))
+    for r, a in ((260, 26), (400, 16), (560, 9)):
+        orbit(img, c, r, r, 0, ION_LIGHT, a, 1.2)
+    size = int(w * .115)
+    mark = logo_mark(512).resize((size, size), Image.Resampling.LANCZOS)
+    img.alpha_composite(mark, (int(c[0] - size / 2), int(c[1] - size / 2)))
+
+
+_WP_BASE = {
+    "aurora": ((3, 9, 18), (6, 30, 42), _wp_aurora, 0.40),
+    "light": ((238, 247, 251), (198, 225, 237), _wp_light, 1.0),
+    "nebula": ((8, 5, 18), (22, 9, 40), _wp_nebula, 0.40),
+    "quantum": ((3, 8, 15), (7, 22, 36), _wp_quantum, 0.40),
+    "minimal": ((4, 8, 15), (9, 26, 38), _wp_minimal, 0.40),
+}
+
+
 def wallpaper(variant="aurora", size=(3840, 2160)) -> Image.Image:
-    target = size
-    w, h = 1920, 1080
-    if variant == "light":
-        img = gradient((w, h), (232, 244, 250), (186, 219, 232)).convert("RGBA")
-        img.alpha_composite(glow((w, h), (w * .66, h * .30), w * .55, (255, 255, 255), 0.9))
-        img.alpha_composite(glow((w, h), (w * .22, h * .70), w * .45, AURORA, 0.28))
-    elif variant == "nebula":
-        img = gradient((w, h), (7, 5, 16), (26, 9, 44)).convert("RGBA")
-        img.alpha_composite(glow((w, h), (w * .68, h * .34), w * .50, PLASMA, 0.38))
-        img.alpha_composite(glow((w, h), (w * .25, h * .72), w * .42, ION, 0.18))
-    elif variant == "quantum":
-        img = gradient((w, h), (3, 8, 15), (8, 24, 38)).convert("RGBA")
-        img.alpha_composite(glow((w, h), (w * .52, h * .48), w * .46, ION, 0.20))
-        img.alpha_composite(glow((w, h), (w * .82, h * .22), w * .28, PLASMA, 0.22))
-    else:
-        img = gradient((w, h), (4, 9, 17), (7, 31, 45)).convert("RGBA")
-        img.alpha_composite(glow((w, h), (w * .58, h * .40), w * .55, ION, 0.25))
-        img.alpha_composite(glow((w, h), (w * .20, h * .78), w * .42, AURORA, 0.22))
-        img.alpha_composite(glow((w, h), (w * .86, h * .70), w * .22, PLASMA, 0.16))
-
-    stars(img, 240 if variant != "light" else 40, seed=42, top=0.72)
-
-    if variant == "light":
-        soft_aurora(img, [
-            (h * .60, h * .08, h * .09, AURORA, 2, 46),
-            (h * .71, h * .06, h * .06, ION, 7, 38),
-        ], blur=34)
-        d = ImageDraw.Draw(img, "RGBA")
-        ridge(d, (w, h), h * .88, h * .08, (88, 138, 158), 4, 15, 170)
-        ridge(d, (w, h), h * .96, h * .05, (38, 82, 100), 9, 12, 220)
-    elif variant == "nebula":
-        soft_aurora(img, [
-            (h * .55, h * .10, h * .11, PLASMA, 3, 52),
-            (h * .68, h * .08, h * .07, (236, 72, 153), 11, 30),
-            (h * .48, h * .06, h * .045, ION, 8, 32),
-        ], blur=40)
-        d = ImageDraw.Draw(img, "RGBA")
-        ridge(d, (w, h), h * .90, h * .09, (18, 12, 32), 5, 13, 220)
-    elif variant == "quantum":
-        d = ImageDraw.Draw(img, "RGBA")
-        # orbital rings and measurement grid
-        for i, (rx, ry, alpha) in enumerate(((560, 210, 90), (720, 300, 55), (420, 150, 70))):
-            d.ellipse((w * .52 - rx, h * .48 - ry, w * .52 + rx, h * .48 + ry),
-                      outline=ION + (alpha,), width=2)
-        for i in range(18):
-            y = h * .16 + i * h * .045
-            d.line([(0, y), (w, y)], fill=ION + (10,), width=1)
-        for i in range(28):
-            x = i * w / 28
-            d.line([(x, 0), (x, h)], fill=ION + (9,), width=1)
-        soft_aurora(img, [(h * .78, h * .05, h * .05, ION, 12, 26)], blur=28)
-        d = ImageDraw.Draw(img, "RGBA")
-        ridge(d, (w, h), h * .98, h * .06, (3, 10, 16), 6, 12, 240)
-    else:
-        soft_aurora(img, [
-            (h * .52, h * .11, h * .12, AURORA, 4, 58),
-            (h * .65, h * .08, h * .09, ION, 9, 48),
-            (h * .43, h * .06, h * .055, PLASMA, 14, 30),
-        ], blur=38)
-        d = ImageDraw.Draw(img, "RGBA")
-        ridge(d, (w, h), h * .86, h * .11, (10, 38, 50), 3, 15, 180)
-        ridge(d, (w, h), h * .94, h * .07, (5, 20, 30), 8, 12, 235)
-        ridge(d, (w, h), h * 1.2, h * .05, (2, 8, 14), 17, 11, 255)
-
-    img = grain(img.convert("RGB"))
-    img = vignette(img, 0.45 if variant != "light" else 0.18)
-    return img.resize(target, Image.Resampling.LANCZOS)
+    top, bottom, paint, vig = _WP_BASE[variant]
+    img = gradient((W, H), top, bottom).convert("RGBA")
+    paint(img)
+    return finish(img, size, vig=vig, grain_sigma=1.6 if variant == "light" else 2.0)
 
 
 def wallpaper_minimal(size=(3840, 2160)) -> Image.Image:
-    target = size
-    w, h = 1920, 1080
-    img = gradient((w, h), (4, 8, 15), (9, 26, 38)).convert("RGBA")
-    img.alpha_composite(glow((w, h), (w / 2, h / 2), w * .45, ION, 0.18))
-    d = ImageDraw.Draw(img, "RGBA")
-    logomark_draw(d, w * .14, w / 2, h * .44, 1.2)
-    f = font(int(w * .030), bold=True)
-    t = "AUREON"
-    tw = sum(d.textlength(ch, font=f) + 14 for ch in t)
-    x = w / 2 - tw / 2
-    for ch in t:
-        d.text((x, h * .56), ch, font=f, fill=STAR)
-        x += d.textlength(ch, font=f) + 14
-    f2 = font(int(w * .011), bold=True)
-    sub = "L I N U X   1 . 2   ·   A U R O R A"
-    d.text((w / 2 - d.textlength(sub, font=f2) / 2, h * .625), sub, font=f2, fill=ION)
-    return vignette(grain(img.convert("RGB")), 0.55).resize(target, Image.Resampling.LANCZOS)
+    return wallpaper("minimal", size)
 
 
 # ---------------------------------------------------------------- icons
-def rounded_icon(size, bg, draw_fn):
+# One language: ink rounded square, single ION glyph, round-capped strokes.
+def rounded_icon(size, glyph_fn):
     s = size * 4
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((0, 0, s, s), radius=int(s * .24), fill=bg + (255,))
-    d.rounded_rectangle((s * .03, s * .03, s * .97, s * .97), radius=int(s * .23),
-                        outline=ION + (26,), width=max(1, int(s * .006)))
-    draw_fn(d, s)
+    d.rounded_rectangle((0, 0, s - 1, s - 1), radius=int(s * .22), fill=INK + (255,))
+    glyph_fn(d, s)
     return img.resize((size, size), Image.Resampling.LANCZOS)
 
 
+def _w(s):
+    return s * .07
+
+
+def _p(s, *pts):
+    return [(s * x, s * y) for x, y in pts]
+
+
+def _line(d, s, *pts):
+    stroke_path(d, _p(s, *pts), _w(s), ION)
+
+
+def _box(d, s, x0, y0, x1, y1, r=.05):
+    d.rounded_rectangle((s*x0, s*y0, s*x1, s*y1), radius=s*r, outline=ION, width=int(_w(s)))
+
+
+def _arc(d, s, box, a0, a1):
+    d.arc(tuple(s * v for v in box), a0, a1, fill=ION, width=int(_w(s)))
+    cx, cy = s * (box[0] + box[2]) / 2, s * (box[1] + box[3]) / 2
+    r = s * (box[2] - box[0]) / 2
+    for a in (a0, a1):
+        x, y = cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))
+        d.ellipse((x - _w(s) / 2, y - _w(s) / 2, x + _w(s) / 2, y + _w(s) / 2), fill=ION)
+
+
+def _dot(d, s, x, y, r):
+    d.ellipse((s*(x-r), s*(y-r), s*(x+r), s*(y+r)), fill=ION)
+
+
 def icon_welcome(d, s):
-    d.ellipse((s*.18, s*.34, s*.82, s*.90), fill=ION + (255,))
-    d.rectangle((s*.06, s*.58, s*.94, s*.66), fill=VOID + (255,))
-    d.polygon([(s*.06,s*.66),(s*.50,s*.78),(s*.94,s*.66),(s*.94,s*.94),(s*.06,s*.94)], fill=PLASMA_DEEP + (255,))
-    d.polygon([(s*.06,s*.76),(s*.36,s*.84),(s*.64,s*.80),(s*.94,s*.86),(s*.94,s*.94),(s*.06,s*.94)], fill=VOID + (255,))
+    _line(d, s, (.28, .74), (.5, .26), (.72, .74))
+    _dot(d, s, .5, .62, .055)
 
 
 def icon_software(d, s):
-    d.rounded_rectangle((s*.16,s*.30,s*.84,s*.84), radius=s*.09, fill=ION + (255,))
-    d.arc((s*.30,s*.12,s*.70,s*.52), 180, 360, fill=STAR + (255,), width=int(s*.05))
-    d.rounded_rectangle((s*.38,s*.48,s*.62,s*.68), radius=s*.03, fill=VOID + (255,))
-    d.ellipse((s*.44,s*.42,s*.56,s*.54), fill=PLASMA + (255,))
+    _box(d, s, .26, .38, .74, .76, .06)
+    _arc(d, s, (.38, .20, .62, .56), 180, 360)
 
 
 def icon_system(d, s):
-    d.rounded_rectangle((s*.20,s*.20,s*.80,s*.80), radius=s*.08, fill=NAVY + (255,))
-    d.rounded_rectangle((s*.34,s*.34,s*.66,s*.66), radius=s*.04, fill=ION + (255,))
-    for i in range(3):
-        p = s*(.28+i*.16)
-        for box in ((p,s*.08,p+s*.06,s*.20),(p,s*.80,p+s*.06,s*.92),
-                    (s*.08,p,s*.20,p+s*.06),(s*.80,p,s*.92,p+s*.06)):
-            d.rectangle(box, fill=AURORA + (255,))
+    _box(d, s, .30, .30, .70, .70, .05)
+    for v in (.42, .58):
+        _line(d, s, (v, .16), (v, .30)); _line(d, s, (v, .70), (v, .84))
+        _line(d, s, (.16, v), (.30, v)); _line(d, s, (.70, v), (.84, v))
 
 
 def icon_updates(d, s):
-    d.arc((s*.16,s*.16,s*.84,s*.84), 35, 325, fill=ION + (255,), width=int(s*.10))
-    d.polygon([(s*.70,s*.10),(s*.94,s*.34),(s*.62,s*.38)], fill=PLASMA + (255,))
-    d.polygon([(s*.30,s*.90),(s*.06,s*.66),(s*.38,s*.62)], fill=AURORA + (255,))
+    _arc(d, s, (.24, .24, .76, .76), 20, 295)
+    _line(d, s, (.50, .14), (.64, .25), (.52, .38))
 
 
 def icon_gaming(d, s):
-    d.rounded_rectangle((s*.08,s*.34,s*.92,s*.76), radius=s*.20, fill=ION + (255,))
-    d.ellipse((s*.14,s*.28,s*.36,s*.52), fill=ION + (255,))
-    d.ellipse((s*.64,s*.28,s*.86,s*.52), fill=ION + (255,))
-    d.rectangle((s*.24,s*.48,s*.40,s*.60), fill=VOID + (255,))
-    d.rectangle((s*.27,s*.45,s*.37,s*.63), fill=VOID + (255,))
-    d.ellipse((s*.66,s*.47,s*.73,s*.54), fill=STAR + (255,))
-    d.ellipse((s*.74,s*.54,s*.81,s*.61), fill=PLASMA + (255,))
+    _box(d, s, .16, .34, .84, .68, .15)
+    _line(d, s, (.32, .44), (.32, .58)); _line(d, s, (.25, .51), (.39, .51))
+    _dot(d, s, .62, .51, .04); _dot(d, s, .72, .51, .04)
 
 
 def icon_terminal(d, s):
-    d.rounded_rectangle((s*.08,s*.16,s*.92,s*.84), radius=s*.09, fill=VOID + (255,))
-    d.rectangle((s*.08,s*.16,s*.92,s*.30), fill=NAVY + (255,))
-    for i, col in enumerate((ION, PLASMA, AURORA)):
-        d.ellipse((s*(.13+i*.07), s*.20, s*(.17+i*.07), s*.24), fill=col + (255,))
-    d.line([(s*.24,s*.46),(s*.40,s*.56),(s*.24,s*.66)], fill=ION + (255,), width=int(s*.045))
-    d.line([(s*.48,s*.68),(s*.72,s*.68)], fill=AURORA + (255,), width=int(s*.045))
+    _line(d, s, (.28, .34), (.46, .50), (.28, .66))
+    _line(d, s, (.54, .68), (.74, .68))
 
 
 def icon_laptop(d, s):
-    d.rounded_rectangle((s*.18,s*.24,s*.82,s*.64), radius=s*.04, fill=ION + (255,))
-    d.rectangle((s*.24,s*.30,s*.76,s*.58), fill=VOID + (255,))
-    d.rounded_rectangle((s*.08,s*.66,s*.92,s*.80), radius=s*.05, fill=NAVY + (255,))
-    d.rectangle((s*.42,s*.71,s*.58,s*.75), fill=PLASMA + (255,))
+    _box(d, s, .24, .28, .76, .62, .04)
+    _line(d, s, (.14, .74), (.86, .74))
 
 
 def icon_hardware(d, s):
-    d.rounded_rectangle((s*.18,s*.26,s*.82,s*.74), radius=s*.05, fill=NAVY + (255,))
-    d.rounded_rectangle((s*.28,s*.36,s*.50,s*.50), radius=s*.02, fill=ION + (255,))
-    d.rounded_rectangle((s*.56,s*.36,s*.72,s*.46), radius=s*.02, fill=AURORA + (255,))
-    d.rounded_rectangle((s*.28,s*.56,s*.72,s*.64), radius=s*.02, fill=PLASMA + (255,))
-    for i in range(4):
-        x=s*(.24+i*.14); d.rectangle((x,s*.16,x+s*.05,s*.26), fill=ION+(255,))
+    _box(d, s, .18, .32, .82, .62, .04)
+    for v in (.32, .50, .68):
+        _line(d, s, (v, .62), (v, .74))
 
 
 def icon_tuner(d, s):
-    d.ellipse((s*.16,s*.16,s*.84,s*.84), outline=ION+(255,), width=int(s*.06))
-    d.ellipse((s*.30,s*.30,s*.70,s*.70), outline=PLASMA+(255,), width=int(s*.04))
-    d.line([(s*.50,s*.50),(s*.78,s*.22)], fill=STAR+(255,), width=int(s*.045))
-    d.ellipse((s*.44,s*.44,s*.56,s*.56), fill=AURORA+(255,))
+    for y in (.32, .50, .68):
+        _line(d, s, (.22, y), (.78, y))
+    for x, y in ((.36, .32), (.62, .50), (.46, .68)):
+        d.ellipse((s*(x-.08), s*(y-.08), s*(x+.08), s*(y+.08)), fill=INK, outline=ION, width=int(_w(s)))
 
 
 def icon_control(d, s):
-    d.rounded_rectangle((s*.14,s*.14,s*.86,s*.86), radius=s*.10, fill=NAVY + (255,))
-    for x,y,color in ((.28,.28,ION),(.56,.28,AURORA),(.28,.56,PLASMA),(.56,.56,ION_LIGHT)):
-        d.rounded_rectangle((s*x,s*y,s*(x+.16),s*(y+.16)), radius=s*.035, fill=color + (255,))
-    d.ellipse((s*.78,s*.78,s*.86,s*.86), fill=ION + (255,))
+    for x, y in ((.24, .24), (.54, .24), (.24, .54), (.54, .54)):
+        d.rounded_rectangle((s*x, s*y, s*(x+.22), s*(y+.22)), radius=s*.05, fill=ION)
 
 
 def icon_network(d, s):
-    d.ellipse((s*.08,s*.08,s*.92,s*.92), fill=NAVY + (255,))
-    for r in (.35,.24,.13):
-        d.arc((s*(.5-r),s*(.5-r),s*(.5+r),s*(.5+r)), 210, 330, fill=ION + (200,), width=int(s*.035))
-    d.ellipse((s*.44,s*.44,s*.56,s*.56), fill=AURORA + (255,))
-    d.line([(s*.5,s*.56),(s*.72,s*.78)], fill=ION_LIGHT+(255,), width=int(s*.025))
+    d.ellipse((s*.24, s*.24, s*.76, s*.76), outline=ION, width=int(_w(s)))
+    d.ellipse((s*.39, s*.24, s*.61, s*.76), outline=ION, width=int(_w(s) * .8))
+    _line(d, s, (.24, .50), (.76, .50))
 
 
 def icon_backup(d, s):
-    d.rounded_rectangle((s*.16,s*.24,s*.84,s*.82), radius=s*.06, fill=ION + (255,))
-    d.rectangle((s*.16,s*.24,s*.84,s*.38), fill=PLASMA + (255,))
-    d.rectangle((s*.30,s*.48,s*.70,s*.76), fill=VOID + (255,))
-    d.rectangle((s*.40,s*.54,s*.60,s*.60), fill=AURORA + (255,))
-    d.line([(s*.58,s*.30),(s*.72,s*.30)], fill=STAR+(255,), width=int(s*.025))
+    _line(d, s, (.50, .66), (.50, .24))
+    _line(d, s, (.36, .38), (.50, .24), (.64, .38))
+    _line(d, s, (.24, .58), (.24, .76), (.76, .76), (.76, .58))
 
 
 def icon_recovery(d, s):
-    d.ellipse((s*.12,s*.12,s*.88,s*.88), outline=ION + (255,), width=int(s*.055))
-    d.arc((s*.24,s*.24,s*.76,s*.76), 30, 300, fill=AURORA + (255,), width=int(s*.045))
-    d.polygon([(s*.66,s*.16),(s*.88,s*.38),(s*.58,s*.42)], fill=PLASMA + (255,))
-    d.rounded_rectangle((s*.44,s*.44,s*.56,s*.62), radius=s*.02, fill=STAR + (255,))
-    d.ellipse((s*.46,s*.64,s*.54,s*.72), fill=STAR + (255,))
+    _line(d, s, (.50, .20), (.74, .30), (.74, .52), (.50, .80), (.26, .52), (.26, .30), (.50, .20))
+    _line(d, s, (.40, .50), (.48, .58), (.62, .42))
 
 
 def icon_cleaner(d, s):
-    d.rounded_rectangle((s*.24,s*.30,s*.62,s*.84), radius=s*.06, fill=ION + (255,))
-    d.rectangle((s*.30,s*.18,s*.36,s*.34), fill=STAR + (255,))
-    d.rectangle((s*.50,s*.18,s*.56,s*.34), fill=STAR + (255,))
-    d.line([(s*.30,s*.50),(s*.56,s*.50)], fill=VOID+(255,), width=int(s*.035))
-    d.line([(s*.30,s*.62),(s*.56,s*.62)], fill=VOID+(255,), width=int(s*.035))
-    d.ellipse((s*.68,s*.66,s*.80,s*.78), fill=AURORA + (255,))
+    _line(d, s, (.26, .34), (.74, .34))
+    _line(d, s, (.42, .34), (.42, .24), (.58, .24), (.58, .34))
+    _line(d, s, (.33, .34), (.36, .76), (.64, .76), (.67, .34))
 
 
 ICONS = {
-    "aureon-welcome": (NAVY, icon_welcome),
-    "aureon-software": (ION_DEEP, icon_software),
-    "aureon-system": (VOID, icon_system),
-    "aureon-updates": (VOID, icon_updates),
-    "aureon-gaming": (VOID, icon_gaming),
-    "aureon-terminal": (NAVY, icon_terminal),
-    "aureon-laptop": (NAVY, icon_laptop),
-    "aureon-hardware": (VOID, icon_hardware),
-    "aureon-tuner": (VOID, icon_tuner),
-    "aureon-control": (VOID, icon_control),
-    "aureon-network": (NAVY, icon_network),
-    "aureon-backup": (NAVY, icon_backup),
-    "aureon-recovery": (VOID, icon_recovery),
-    "aureon-cleaner": (NAVY, icon_cleaner),
+    "aureon-welcome": icon_welcome,
+    "aureon-software": icon_software,
+    "aureon-system": icon_system,
+    "aureon-updates": icon_updates,
+    "aureon-gaming": icon_gaming,
+    "aureon-terminal": icon_terminal,
+    "aureon-laptop": icon_laptop,
+    "aureon-hardware": icon_hardware,
+    "aureon-tuner": icon_tuner,
+    "aureon-control": icon_control,
+    "aureon-network": icon_network,
+    "aureon-backup": icon_backup,
+    "aureon-recovery": icon_recovery,
+    "aureon-cleaner": icon_cleaner,
 }
 
 
@@ -558,9 +598,9 @@ def main():
     save(iso_cover(), out / "release/aureon-cover.png")
     save(logo_mark(512), out / "logo/aureon-mark.png")
     save(logo_mark(1024), out / "installer/productLogo.png")
-    for name, (bg, fn) in ICONS.items():
-        save(rounded_icon(256, bg, fn), out / f"icons/{name}.png")
-        save(rounded_icon(64, bg, fn), out / f"icons/64/{name}.png")
+    for name, fn in ICONS.items():
+        save(rounded_icon(256, fn), out / f"icons/{name}.png")
+        save(rounded_icon(64, fn), out / f"icons/64/{name}.png")
     sounds(out / "sounds")
     print("done")
 

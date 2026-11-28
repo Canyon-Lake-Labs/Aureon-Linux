@@ -2,6 +2,17 @@
 
 Released 2026-11-28 by Canyon Lake Labs.
 
+## 1.2.2 visual identity and CDN update
+
+- Simplified the master mark, wordmark, and all 14 app/system icons to a flat,
+  two-colour geometric system.
+- Rebuilt the five wallpapers (Aurora, Aurora Light, Nebula, Quantum, Minimal)
+  as calmer, layered 4K scenes with a quiet left third for icons and panels.
+- Added `https://aureon-cdn.canyonlakelabs.com` as a self-hosted signed APT/ISO
+  mirror behind Cloudflare Tunnel, alongside GitHub Pages and jsDelivr.
+- `aureon-repo` 1.2.2 carries all three update sources; the CDN supports
+  resumable ISO range requests.
+
 ## 1.2.1 maintenance update
 
 - Plain monochrome ASCII logo for Fastfetch, installed system-wide and in the

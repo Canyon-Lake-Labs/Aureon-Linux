@@ -181,3 +181,19 @@ after the rebuild.
   the live image.
 - The `aureon-repo` package was bumped to 1.2.1 and published, so existing
   1.2.x installs can receive the dual-mirror source configuration.
+
+
+## 1.2.2 visual identity and CDN build
+
+| Field | Value |
+|---|---|
+| ISO | `aureon-linux-1.2.2-aurora-amd64.iso` |
+| Size | 1,911,048,192 bytes |
+| SHA-256 | `6f08d8638e1ea3f79d1a4f24d59013550e090d25d15ab4cd07c5e52c17932a05` |
+| Validation | PASSED |
+| CDN | `https://aureon-cdn.canyonlakelabs.com/apt` and `/iso/` |
+
+- New flat mark/wordmark and 14 simplified icons generated and checked.
+- Five 3840x2160 wallpapers generated from the procedural source.
+- Cloudflare CDN APT and ISO endpoints verified, including a 206 range request.
+- Fastfetch mark updated to match the simplified A/star geometry.

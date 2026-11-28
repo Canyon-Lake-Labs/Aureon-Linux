@@ -1,46 +1,7 @@
-<?xml version="1.2" encoding="UTF-8"?>
-<!-- Aureon Linux 1.2 "Aurora" mark — Canyon Lake Labs. CC BY-SA 4.0. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Aureon Linux Aurora">
-  <defs>
-    <linearGradient id="ion" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#0EA5B7"/>
-      <stop offset="0.52" stop-color="#38E1FF"/>
-      <stop offset="1" stop-color="#A5F3FC"/>
-    </linearGradient>
-    <linearGradient id="plasma" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8B5CF6"/>
-      <stop offset="1" stop-color="#5EEAD4"/>
-    </linearGradient>
-    <radialGradient id="core" cx="0.5" cy="0.45" r="0.55">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="0.35" stop-color="#A5F3FC"/>
-      <stop offset="1" stop-color="#38E1FF"/>
-    </radialGradient>
-    <clipPath id="disc"><circle cx="256" cy="256" r="236"/></clipPath>
-  </defs>
-  <circle cx="256" cy="256" r="248" fill="#05070D"/>
-  <circle cx="256" cy="256" r="236" fill="#08101C"/>
-  <g clip-path="url(#disc)">
-    <!-- aurora veil -->
-    <path d="M20 360 C150 250 240 420 492 250 L492 512 L20 512 Z" fill="#0B2536" opacity="0.9"/>
-    <path d="M20 420 C180 330 300 480 492 330 L492 512 L20 512 Z" fill="#06131F"/>
-    <!-- orbital arcs -->
-    <path d="M128 392 C150 206 206 128 256 128 C306 128 362 206 384 392"
-          fill="none" stroke="url(#ion)" stroke-width="54" stroke-linecap="round"/>
-    <path d="M188 392 C200 252 224 196 256 196 C288 196 312 252 324 392"
-          fill="none" stroke="url(#plasma)" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
-    <!-- crossbar / event horizon -->
-    <path d="M150 316 H362" stroke="#A5F3FC" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
-    <!-- singularity -->
-    <circle cx="256" cy="316" r="30" fill="url(#core)"/>
-    <circle cx="256" cy="316" r="12" fill="#FFFFFF"/>
-    <!-- stars -->
-    <g fill="#F8FAFC">
-      <circle cx="156" cy="170" r="3" opacity="0.8"/>
-      <circle cx="386" cy="208" r="2" opacity="0.6"/>
-      <circle cx="348" cy="132" r="2.5" opacity="0.7"/>
-      <circle cx="118" cy="262" r="2" opacity="0.5"/>
-    </g>
-  </g>
-  <circle cx="256" cy="256" r="236" fill="none" stroke="#38E1FF" stroke-opacity="0.22" stroke-width="2"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aureon Linux 1.2 "Aurora" mark — Canyon Lake Labs. CC BY-SA 4.0. Flat, two solid colours. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Aureon Linux">
+  <circle cx="256" cy="256" r="248" fill="#0B1220"/>
+  <path d="M136 376 L256 136 L376 376" fill="none" stroke="#38E1FF" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="324" r="26" fill="#38E1FF"/>
 </svg>

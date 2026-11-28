@@ -28,7 +28,7 @@ Run it on the publisher machine:
 
 ```bash
 sudo mkdir -p /mnt/cll-storage/aureon/cdn
-ln -sfn /mnt/cll-storage/aureon/publish/repo /mnt/cll-storage/aureon/cdn/apt
+ln -sfn /mnt/cll-storage/aureon/publish/repo /mnt/cll-storage/aureon/cdn/repo
 ln -sfn /mnt/cll-storage/aureon/out /mnt/cll-storage/aureon/cdn/iso
 python3 scripts/cdn-server.py
 ```

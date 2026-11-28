@@ -6,7 +6,7 @@ archive for Canyon Lake Labs packages. There is no fork of Debian and no
 
 ## Debian
 
-`/etc/apt/sources.list.d/debian.sources`:
+`/etc/repo/sources.list.d/debian.sources`:
 
 ```
 Types: deb
@@ -92,7 +92,7 @@ Aureon does not add third-party repositories automatically. If you add one:
 
 ## Package pinning
 
-`/etc/apt/preferences.d/aureon` gives the Aureon archive normal priority (500).
+`/etc/repo/preferences.d/aureon` gives the Aureon archive normal priority (500).
 Debian remains the source for shared packages. The archive is additive: it does
 not publish forks of Debian libraries.
 

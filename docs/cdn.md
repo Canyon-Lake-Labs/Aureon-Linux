@@ -56,16 +56,16 @@ curl -fsS https://aureon-cdn.canyonlakelabs.com/repo/dists/stable/InRelease
 ISO URLs:
 
 ```text
-https://aureon-cdn.canyonlakelabs.com/iso/aureon-linux-1.2.1-aurora-amd64.iso
+https://aureon-cdn.canyonlakelabs.com/iso/aureon-linux-1.2.2-aurora-amd64.iso
 ```
 
 ## Health checks
 
 ```bash
 curl -I https://aureon-cdn.canyonlakelabs.com/repo/dists/stable/InRelease
-curl -I https://aureon-cdn.canyonlakelabs.com/iso/aureon-linux-1.2.1-aurora-amd64.iso
+curl -I https://aureon-cdn.canyonlakelabs.com/iso/aureon-linux-1.2.2-aurora-amd64.iso
 curl -H 'Range: bytes=0-1023' -o /dev/null -w '%{http_code}\n' \
-  https://aureon-cdn.canyonlakelabs.com/iso/aureon-linux-1.2.1-aurora-amd64.iso
+  https://aureon-cdn.canyonlakelabs.com/iso/aureon-linux-1.2.2-aurora-amd64.iso
 ```
 
 The CDN is a convenience mirror, not a replacement for the signed GitHub

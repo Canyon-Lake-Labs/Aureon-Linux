@@ -30,7 +30,7 @@ APT.
 
 ```
 Types: deb
-URIs: https://canyon-lake-labs.github.io/software https://aureon-cdn.canyonlakelabs.com/apt https://cdn.jsdelivr.net/gh/Canyon-Lake-Labs/software@gh-pages
+URIs: https://canyon-lake-labs.github.io/software https://aureon-cdn.canyonlakelabs.com/repo https://cdn.jsdelivr.net/gh/Canyon-Lake-Labs/software@gh-pages
 Suites: stable
 Components: main
 Architectures: amd64

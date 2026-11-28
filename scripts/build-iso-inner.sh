@@ -387,6 +387,7 @@ cp -a "$SRC/config/boot/grub/theme/." "$ROOT/boot/grub/themes/aureon/"
 install -m644 "$ASSETS/grub/background.png" "$ROOT/boot/grub/themes/aureon/background.png"
 cp -a "$ROOT/boot/grub/themes/aureon/." "$ROOT/usr/share/grub/themes/aureon/"
 install -m644 "$SRC/config/boot/default-grub" "$ROOT/etc/default/grub"
+install -Dm644 "$SRC/config/boot/default-grub" "$ROOT/usr/share/aureon/grub-defaults"
 
 # Generate GRUB fonts
 mkdir -p "$ROOT/boot/grub/themes/aureon"

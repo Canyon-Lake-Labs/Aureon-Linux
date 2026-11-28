@@ -48,6 +48,13 @@ Released 2026-11-28 · Debian 13 (trixie) base · amd64
   enabling it.
 - **Hibernation:** not configured with encrypted swap.
 - **ARM64:** not supported.
+- **SDDM/GRUB on installed systems:** the published 1.0.0 image may show the
+  stock SDDM greeter and GRUB menu after installation; the live session and
+  autologin are unaffected. A post-install restore is present in the source
+  tree and will be included in the next image refresh.
+- **Installer password check:** `cracklib-runtime` is included in the updated
+  source manifest; the published image may need it installed in the live
+  session before setting a password.
 
 ## Upgrade and installation
 

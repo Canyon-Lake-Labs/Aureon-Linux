@@ -120,7 +120,7 @@ else
 fi
 
 if xorriso -osirrox on -indev "$ISO" -extract /boot/grub/grub.cfg "$WORK/grub.cfg" >/dev/null 2>&1; then
-    if grep -q "Aureon Linux 1.0" "$WORK/grub.cfg" && grep -q "boot=live" "$WORK/grub.cfg"; then
+    if grep -q "Live Desktop" "$WORK/grub.cfg" && grep -q "boot=live" "$WORK/grub.cfg"; then
         ok "Aureon live boot entries present"
     else
         bad "GRUB menu entries look wrong"

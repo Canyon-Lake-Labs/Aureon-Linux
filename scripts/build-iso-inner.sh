@@ -38,7 +38,7 @@ date -u +"started: %Y-%m-%dT%H:%M:%SZ"
 uname -a
 
 rm -rf "$WORK"
-mkdir -p "$WORK" "$ASSETS" "$DEBS" "$REPO" "$CACHE/apt" "$CACHE/debootstrap"
+mkdir -p "$WORK" "$ASSETS" "$DEBS" "$REPO" "$CACHE/apt/partial" "$CACHE/apt/lists" "$CACHE/debootstrap"
 
 # The software repo is mounted read-only; build and test a writable copy.
 cp -a /software "$WORK/software"
@@ -111,7 +111,6 @@ APT::Install-Suggests "false";
 Acquire::Retries "5";
 Acquire::http::Timeout "30";
 Acquire::https::Timeout "30";
-Dir::Cache::archives "$CACHE/apt";
 DPkg::Options { "--force-confdef"; "--force-confold"; };
 EOF
 
@@ -126,9 +125,11 @@ mount --bind /dev/pts "$ROOT/dev/pts"
 mount -t proc proc "$ROOT/proc"
 mount -t sysfs sysfs "$ROOT/sys"
 mount -t tmpfs tmpfs "$ROOT/run"
+mkdir -p "$ROOT/var/cache/apt/archives"
+mount --bind "$CACHE/apt" "$ROOT/var/cache/apt/archives"
 
 cleanup_mounts() {
-    for m in run sys proc dev/pts dev; do
+    for m in var/cache/apt/archives run sys proc dev/pts dev; do
         mountpoint -q "$ROOT/$m" && umount -lf "$ROOT/$m" || true
     done
 }
@@ -542,9 +543,8 @@ touch "$ROOT/etc/machine-id"
 chmod 444 "$ROOT/etc/machine-id"
 
 # Clean build leftovers
-chroot "$ROOT" apt-get clean
-rm -rf "$ROOT/var/lib/apt/lists"/*
-rm -rf "$ROOT/var/cache/apt/archives"/*.deb
+# Keep the package index so the Software Center and apt work on first boot
+# without a network round-trip. It is refreshed by the daily update check.
 rm -rf "$ROOT/tmp"/* "$ROOT/var/tmp"/*
 : > "$ROOT/etc/resolv.conf"
 rm -f "$ROOT/usr/sbin/policy-rc.d"

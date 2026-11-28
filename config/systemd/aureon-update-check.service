@@ -10,6 +10,6 @@ Type=oneshot
 User=root
 Nice=19
 IOSchedulingClass=idle
-ExecStart=/usr/bin/aureon update --check --quiet --json /var/lib/aureon/update-status.json
+ExecStart=/usr/bin/aureon update --check --refresh --quiet --json /var/lib/aureon/update-status.json
 StateDirectory=aureon
 TimeoutStartSec=10min

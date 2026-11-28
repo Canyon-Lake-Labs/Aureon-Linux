@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aureon Linux mark — Canyon Lake Labs. CC BY-SA 4.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Aureon Linux">
+  <defs>
+    <linearGradient id="aurora" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#0F766E"/>
+      <stop offset="0.55" stop-color="#1FD1C7"/>
+      <stop offset="1" stop-color="#8FF5EC"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD98A"/>
+      <stop offset="1" stop-color="#E8A33D"/>
+    </linearGradient>
+    <clipPath id="round">
+      <rect x="16" y="16" width="480" height="480" rx="112"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="#0A0F1A"/>
+  <g clip-path="url(#round)">
+    <!-- canyon ridge backdrop -->
+    <path d="M16 392 L118 300 L178 342 L262 246 L332 330 L398 286 L496 360 L496 496 L16 496 Z" fill="#10202C" opacity="0.9"/>
+    <!-- the Aureon arch / A -->
+    <path d="M104 404 L232 118 C244 92 268 92 280 118 L408 404 L340 404 L300 310 L212 310 L172 404 Z"
+          fill="url(#aurora)"/>
+    <!-- inner canyon cutout -->
+    <path d="M256 186 L292 276 L220 276 Z" fill="#0A0F1A"/>
+    <!-- horizon / sun -->
+    <circle cx="256" cy="300" r="34" fill="url(#gold)"/>
+    <rect x="120" y="300" width="272" height="7" rx="3.5" fill="#F7E2B4" opacity="0.92"/>
+  </g>
+  <!-- rim light -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="#1FD1C7" stroke-opacity="0.18" stroke-width="2"/>
+</svg>

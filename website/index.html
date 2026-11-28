@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aureon Linux — Clarity. Performance. Freedom.</title>
+<meta name="description" content="Aureon Linux 1.0 Cascade: a Debian-based KDE Plasma desktop with a curated gaming stack, original tools, and honest proprietary support. Published by Canyon Lake Labs.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/aureon-mark.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <img src="assets/aureon-mark.svg" alt="" width="34" height="34">
+    <span>AUREON</span>
+  </a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#gaming">Gaming</a>
+    <a href="#download">Download</a>
+    <a href="https://github.com/Canyon-Lake-Labs/BaseOS/tree/main/docs">Docs</a>
+    <a class="gh" href="https://github.com/Canyon-Lake-Labs/BaseOS">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="glow"></div>
+  <div class="hero-inner">
+    <img class="mark" src="assets/aureon-mark.svg" alt="Aureon Linux" width="132" height="132">
+    <p class="eyebrow">Canyon Lake Labs presents</p>
+    <h1>AUREON <span>LINUX</span></h1>
+    <p class="tagline">Clarity. Performance. Freedom.</p>
+    <p class="lede">
+      A Debian-based desktop that is quiet where it should be and capable where it
+      matters. KDE Plasma 6, a real gaming stack, and tools written for this system —
+      not reskinned defaults.
+    </p>
+    <div class="badges">
+      <span>Version 1.0</span><span>Codename Cascade</span><span>Debian 13</span><span>Plasma 6</span><span>amd64</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#download">Download 1.0</a>
+      <a class="btn" href="https://github.com/Canyon-Lake-Labs/BaseOS/tree/main/docs/installation.md">Installation guide</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Designed as one system</h2>
+    <p class="sub">Not a theme pack. Boot, login, desktop, installer, applications, and
+    documentation share a single visual language and a single maintenance model.</p>
+    <div class="grid">
+      <article>
+        <h3>Debian, kept intact</h3>
+        <p>APT, dpkg, and Debian's security process work exactly as documented. Aureon
+        adds a signed, additive archive — never forks of shared libraries.</p>
+      </article>
+      <article>
+        <h3>Plasma 6, considered</h3>
+        <p>Wayland by default with an X11 fallback. Dark by default, light when you want
+        it, seven accent colors, five wallpapers, and a panel that stays out of the way.</p>
+      </article>
+      <article>
+        <h3>Games without ceremony</h3>
+        <p>MangoHud, GameMode, Vulkan, DXVK, Wine, Lutris, and OBS are ready. Steam,
+        Heroic, Bottles, and Discord are one deliberate click away.</p>
+      </article>
+      <article>
+        <h3>Drivers told honestly</h3>
+        <p>AMD and Intel use open Mesa drivers. NVIDIA is opt-in from Debian non-free,
+        with the license, Secure Boot implications, and reboot shown before install.</p>
+      </article>
+      <article>
+        <h3>Original tools</h3>
+        <p>Welcome Center, Software Center, System Manager, Update Manager, Gaming
+        Center, and the <code>aureon</code> CLI. Real backends, no fake buttons.</p>
+      </article>
+      <article>
+        <h3>Security by default</h3>
+        <p>AppArmor, UFW, automatic security updates, signed metadata, optional LUKS2,
+        Flatpak sandboxing, and no telemetry.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="split" id="gaming">
+  <div class="wrap split-inner">
+    <div>
+      <p class="eyebrow teal">Gaming</p>
+      <h2>Your desktop stays your desktop.</h2>
+      <p>Gaming Mode is an application, not a replacement session. Launch Steam Big
+      Picture with the active profile, play, and close it back to Plasma. GameMode,
+      MangoHud, and DXVK are configured per launcher — never forced globally.</p>
+      <ul class="checks">
+        <li>Steam + Proton, installed from Debian non-free on request</li>
+        <li>Lutris, Wine, DXVK, vkBasalt, GOverlay</li>
+        <li>Vulkan diagnostics built into the Gaming Center</li>
+        <li>NVIDIA, AMD, and Intel guidance that matches the hardware</li>
+      </ul>
+    </div>
+    <div class="terminal" aria-label="aureon CLI example">
+      <div class="bar"><i></i><i></i><i></i><span>aureon</span></div>
+      <pre><span class="dim">$</span> aureon system
+<span class="teal">System</span>
+  Distribution   Aureon Linux 1.0 (Cascade)
+  Kernel         6.12.x-amd64
+  CPU            AMD Ryzen 5 · 6C/12T
+  Memory         7.2 GiB / 16.0 GiB
+  GPU            AMD Radeon RX 6700 XT [amdgpu]
+
+<span class="dim">$</span> aureon gaming status
+  <span class="ok">✓</span> Steam        installed
+  <span class="ok">✓</span> MangoHud     installed
+  <span class="ok">✓</span> GameMode     installed
+  <span class="ok">✓</span> Vulkan       RADV
+  <span class="gold">●</span> Profile      Performance
+</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="download">
+  <div class="wrap">
+    <h2>Download Aureon Linux 1.0 “Cascade”</h2>
+    <p class="sub">amd64 · hybrid BIOS/UEFI · live desktop with Calamares installer ·
+    approximately 2–3 GB</p>
+    <div class="download-grid">
+      <div class="dl-card">
+        <h3>ISO image</h3>
+        <p><code>aureon-linux-1.0-cascade-amd64.iso</code></p>
+        <a class="btn primary" href="https://github.com/Canyon-Lake-Labs/BaseOS/releases">Get the release</a>
+        <p class="fine">Verify the SHA-256 checksum before writing. Release assets may be
+        split into parts if the image exceeds GitHub's per-file limit.</p>
+      </div>
+      <div class="dl-card">
+        <h3>Package archive</h3>
+        <p>The signed Aureon APT archive is published from the <code>software</code>
+        repository.</p>
+        <a class="btn" href="https://canyon-lake-labs.github.io/software/">Browse the archive</a>
+        <p class="fine">Key fingerprint and sources are documented in
+        <a href="https://github.com/Canyon-Lake-Labs/BaseOS/blob/main/docs/repositories.md">repositories.md</a>.</p>
+      </div>
+      <div class="dl-card">
+        <h3>Source</h3>
+        <p>BaseOS and the application suite are public, MIT-licensed, and built in CI.</p>
+        <a class="btn" href="https://github.com/Canyon-Lake-Labs/BaseOS">BaseOS</a>
+        <a class="btn" href="https://github.com/Canyon-Lake-Labs/software">software</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap specs">
+  <h2>At a glance</h2>
+  <table>
+    <tr><th>Base</th><td>Debian 13 “trixie”</td></tr>
+    <tr><th>Desktop</th><td>KDE Plasma 6.3 · Wayland default · X11 fallback</td></tr>
+    <tr><th>Kernel</th><td>Linux 6.12 LTS (Debian)</td></tr>
+    <tr><th>Audio</th><td>PipeWire + WirePlumber</td></tr>
+    <tr><th>Installer</th><td>Calamares 3.3 · ext4/Btrfs/XFS · LUKS2 · UEFI/BIOS</td></tr>
+    <tr><th>Packages</th><td>APT + dpkg · optional Flatpak/Flathub</td></tr>
+    <tr><th>Publisher</th><td>Canyon Lake Labs</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <img src="assets/aureon-mark.svg" alt="" width="42" height="42">
+      <p><strong>Aureon Linux</strong><br>Published by Canyon Lake Labs</p>
+    </div>
+    <div class="links">
+      <a href="https://github.com/Canyon-Lake-Labs/BaseOS">Source</a>
+      <a href="https://github.com/Canyon-Lake-Labs/BaseOS/issues">Support</a>
+      <a href="https://github.com/Canyon-Lake-Labs/BaseOS/blob/main/docs/security.md">Security</a>
+      <a href="https://github.com/Canyon-Lake-Labs/BaseOS/blob/main/LICENSE">License</a>
+    </div>
+  </div>
+  <p class="disclaimer">Aureon Linux is an independent distribution based on Debian. It is not an
+  official Debian, KDE, Valve, Bazzite, or Nobara product and is not endorsed by those projects.
+  Debian, KDE, Steam, and Proton are trademarks of their respective owners.</p>
+</footer>
+
+</body>
+</html>

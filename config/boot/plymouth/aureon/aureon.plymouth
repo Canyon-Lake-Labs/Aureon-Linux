@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Aureon
+Description=Aureon Linux boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/aureon
+ScriptFile=/usr/share/plymouth/themes/aureon/aureon.script

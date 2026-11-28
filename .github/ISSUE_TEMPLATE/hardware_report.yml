@@ -1,0 +1,42 @@
+name: Hardware report
+description: Tell us whether Aureon works on your machine
+labels: ["hardware", "needs-triage"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Machine model
+      placeholder: Framework 13 (AMD 7040), custom desktop, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: specs
+    attributes:
+      label: Specifications
+      description: CPU, GPU, RAM, storage, Wi-Fi, and firmware mode (UEFI/BIOS).
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Diagnostic output
+      description: Paste `aureon hardware`, `aureon doctor`, and `lspci -nnk`.
+      render: shell
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Overall status
+      options:
+        - Everything works
+        - Works with minor issues
+        - Major issues
+        - Will not boot
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What works and what does not
+      description: Suspend, audio, Wi-Fi, Bluetooth, GPU, external displays, etc.

@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a reproducible problem with Aureon Linux
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do **not** include passwords, tokens, serial numbers, or private keys.
+        For security issues use the private advisory link in SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: Aureon version
+      description: Output of `cat /etc/os-release | grep PRETTY_NAME`
+      placeholder: PRETTY_NAME="Aureon Linux 1.0 (Cascade)"
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Physical hardware
+        - QEMU/KVM
+        - VMware
+        - VirtualBox
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware
+      description: CPU, GPU, and whether this is UEFI or BIOS. `lspci -nnk` helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour and logs
+      description: Include `aureon doctor` and relevant `journalctl` lines.
+      render: shell
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I removed personal data and secrets from this report.
+          required: true

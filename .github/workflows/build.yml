@@ -1,0 +1,74 @@
+name: Build ISO (development)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Attach the ISO to a draft release (requires a tag)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - uses: actions/checkout@v4
+        with:
+          path: BaseOS
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Canyon-Lake-Labs/software
+          path: software
+          ref: main
+
+      - name: Cache Debian package downloads
+        uses: actions/cache@v4
+        with:
+          path: BaseOS/build/cache
+          key: aureon-apt-${{ hashFiles('BaseOS/iso/packages.list', 'BaseOS/VERSION') }}
+          restore-keys: aureon-apt-
+
+      - name: Build ISO
+        env:
+          AUREON_SOFTWARE_DIR: ${{ github.workspace }}/software
+          AUREON_OUT_DIR: ${{ github.workspace }}/out
+        run: |
+          cd BaseOS
+          ./build/build-iso.sh
+
+      - name: Validate ISO inside the builder image
+        run: |
+          ISO=$(ls "$GITHUB_WORKSPACE"/out/*.iso | head -1)
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/out":/out:ro \
+            -v "$GITHUB_WORKSPACE/BaseOS":/src:ro \
+            aureon-builder:1.0.0 \
+            /src/scripts/validate-iso.sh "/out/$(basename "$ISO")"
+
+      - name: Upload development ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: aureon-linux-development
+          path: |
+            out/*.iso
+            out/*.sha256
+            out/*build-info.json
+            out/*packages.txt
+          retention-days: 14
+          compression-level: 0

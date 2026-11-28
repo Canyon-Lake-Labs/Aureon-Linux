@@ -1,0 +1,29 @@
+#!/bin/sh
+# Aureon Linux first-login setup. Applies the branded desktop defaults exactly
+# once per user. Every step is best-effort: a failure never blocks the session.
+set -u
+
+MARKER="$HOME/.config/aureon/.first-login-done"
+[ -e "$MARKER" ] && exit 0
+
+mkdir -p "$HOME/.config/aureon"
+
+if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
+    plasma-apply-colorscheme AureonDark >/dev/null 2>&1 || true
+fi
+if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
+    plasma-apply-wallpaperimage \
+        /usr/share/wallpapers/aureon-cascade/contents/images/3840x2160.png \
+        >/dev/null 2>&1 || true
+fi
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+    kwriteconfig6 --file kdeglobals --group General --key AccentColor "31,209,199"
+    kwriteconfig6 --file kdeglobals --group Icons --key Theme "Aureon"
+    kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme "Aureon"
+fi
+if command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
+    plasma-apply-lookandfeel --apply com.canyonlakelabs.aureon >/dev/null 2>&1 || true
+fi
+
+touch "$MARKER"
+exit 0

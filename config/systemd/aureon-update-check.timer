@@ -1,0 +1,12 @@
+[Unit]
+Description=Daily Aureon Linux update check
+Documentation=https://github.com/Canyon-Lake-Labs/BaseOS
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=3h
+Persistent=true
+AccuracySec=15m
+
+[Install]
+WantedBy=timers.target

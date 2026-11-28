@@ -1,0 +1,16 @@
+[org.kde.kdecoration2]
+library=org.kde.breeze
+theme=Breeze
+borderSize=Normal
+ButtonsOnLeft=MS
+ButtonsOnRight=IAX
+
+[Compositing]
+Enabled=true
+Backend=OpenGL
+LatencyPolicy=LowLatency
+AllowTearing=true
+
+[Effect-Blur]
+blurStrength=8
+noiseStrength=2

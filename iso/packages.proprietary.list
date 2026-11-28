@@ -1,0 +1,32 @@
+# Optional proprietary package manifest — NOT installed by default.
+# These packages live in Debian non-free / non-free-firmware or in vendor
+# repositories. The Welcome Center and `aureon drivers` install them only
+# after the user accepts the relevant license.
+#
+# This file is consumed by scripts/install-proprietary.sh <component>.
+
+[steam]
+packages = steam-installer
+architectures = i386 amd64
+license = Valve Steam Subscriber Agreement
+note = Installs Valve's launcher; the Steam client is downloaded from Valve at first run.
+
+[nvidia]
+packages = nvidia-driver nvidia-smi nvidia-settings
+license = NVIDIA proprietary EULA
+note = Requires an NVIDIA GPU and a reboot. Secure Boot requires MOK enrollment.
+
+[nvidia-open]
+packages = nvidia-open-kernel-dkms nvidia-driver
+license = NVIDIA open kernel modules + proprietary userspace
+note = Turing (RTX 20xx) or newer only.
+
+[cuda]
+packages = nvidia-cuda-toolkit
+license = NVIDIA CUDA EULA
+note = Large download (several GB). Only install if you build CUDA software.
+
+[codecs]
+packages = libavcodec-extra gstreamer1.0-plugins-ugly
+license = Patent-encumbered codec licenses (varies by jurisdiction)
+note = Most codecs are already included; this adds extra encoders.

@@ -1,0 +1,6 @@
+[Theme]
+name=breeze
+
+[ContrastEffect]
+enabled=true
+contrast=0.65

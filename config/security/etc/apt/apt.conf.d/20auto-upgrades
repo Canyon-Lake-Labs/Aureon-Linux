@@ -1,0 +1,4 @@
+// Aureon Linux: keep security updates automatic, leave feature upgrades to the user.
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+APT::Periodic::AutocleanInterval "7";

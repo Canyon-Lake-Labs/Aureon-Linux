@@ -1,0 +1,16 @@
+# Aureon Linux release metadata — sourced by build scripts.
+AUREON_NAME="Aureon Linux"
+AUREON_ID=aureon
+AUREON_VERSION="1.0.0"
+AUREON_VERSION_DISPLAY="1.0"
+AUREON_CODENAME="Cascade"
+AUREON_CODENAME_LOWER="cascade"
+AUREON_CHANNEL="stable"
+AUREON_DEBIAN_SUITE="trixie"
+AUREON_DEBIAN_VERSION="13"
+AUREON_ARCH="amd64"
+AUREON_KERNEL_FLAVOUR="linux-image-amd64"
+AUREON_PUBLISHER="Canyon Lake Labs"
+AUREON_HOME="https://canyonlakelabs.com/aureon"
+AUREON_SUPPORT="https://github.com/Canyon-Lake-Labs/BaseOS/issues"
+AUREON_REPO_URL="https://canyon-lake-labs.github.io/software"

@@ -1,0 +1,8 @@
+[Mouse]
+cursorTheme=Aureon
+cursorSize=24
+
+[General]
+XftAntialias=true
+XftHintStyle=hintslight
+XftSubPixel=rgb

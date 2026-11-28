@@ -1,0 +1,15 @@
+[Unit]
+Description=Aureon Linux update availability check
+Documentation=https://github.com/Canyon-Lake-Labs/BaseOS
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/usr/bin/aureon
+
+[Service]
+Type=oneshot
+User=root
+Nice=19
+IOSchedulingClass=idle
+ExecStart=/usr/bin/aureon update --check --quiet --json /var/lib/aureon/update-status.json
+StateDirectory=aureon
+TimeoutStartSec=10min

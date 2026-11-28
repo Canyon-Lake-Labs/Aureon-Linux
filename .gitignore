@@ -1,0 +1,28 @@
+# Build outputs
+/out/
+/build/work/
+/build/cache/
+*.iso
+*.iso.sha256
+*.iso.sig
+*.deb
+*.dsc
+*.changes
+*.buildinfo
+*.tar.xz
+
+# Secrets — never commit signing keys
+secrets/
+*.key
+*.asc
+!config/apt/aureon-archive-keyring.gpg
+
+# Editor / OS noise
+.DS_Store
+*.swp
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

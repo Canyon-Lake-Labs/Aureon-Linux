@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "com.canyonlakelabs.aureon",
+    "Name": "Aureon",
+    "Description": "Aureon Linux look and feel — Cascade",
+    "Version": "1.0.0",
+    "License": "MIT",
+    "Authors": [{"Name": "Canyon Lake Labs", "Email": "support@canyonlakelabs.com"}],
+    "Website": "https://canyonlakelabs.com/aureon"
+  },
+  "X-Plasma-API": "6.0",
+  "X-Plasma-MainScript": "defaults",
+  "KPackageStructure": "Plasma/LookAndFeel"
+}

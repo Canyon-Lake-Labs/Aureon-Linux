@@ -1,0 +1,11 @@
+[Daemon]
+Autolock=true
+LockOnResume=true
+Timeout=300
+
+[Greeter]
+WallpaperPlugin=org.kde.image
+
+[Greeter][Wallpaper][org.kde.image][General]
+Image=file:///usr/share/wallpapers/aureon-aurora/contents/images/3840x2160.png
+FillMode=2

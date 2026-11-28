@@ -1,0 +1,128 @@
+#!/bin/bash
+# Validate an Aureon ISO without booting it.
+#   ./scripts/validate-iso.sh out/aureon-linux-1.0-cascade-amd64.iso
+# Requires: xorriso, squashfs-tools, file, sha256sum. Run inside the build
+# container if the host does not have them.
+set -Eeuo pipefail
+
+ISO="${1:?usage: validate-iso.sh ISO}"
+[[ -f "$ISO" ]] || { echo "error: $ISO not found" >&2; exit 2; }
+
+fail=0
+ok()   { printf '  \033[1;32mPASS\033[0m  %s\n' "$*"; }
+bad()  { printf '  \033[1;31mFAIL\033[0m  %s\n' "$*"; fail=$((fail+1)); }
+note() { printf '  \033[1;36mINFO\033[0m  %s\n' "$*"; }
+
+echo "==> Validating $ISO"
+
+SIZE=$(stat -c%s "$ISO")
+note "size: $SIZE bytes ($(numfmt --to=iec "$SIZE" 2>/dev/null || echo "$SIZE"))"
+if (( SIZE > 800*1024*1024 )); then ok "ISO is larger than 800 MiB"; else bad "ISO is unexpectedly small"; fi
+
+if [[ -f "$ISO.sha256" ]]; then
+    if (cd "$(dirname "$ISO")" && sha256sum -c "$(basename "$ISO").sha256" >/dev/null 2>&1); then
+        ok "SHA-256 checksum matches"
+    else
+        bad "SHA-256 checksum does not match"
+    fi
+else
+    note "no .sha256 file next to the ISO"
+fi
+
+if xorriso -indev "$ISO" -pvd_info >/tmp/aureon-pvd.txt 2>/dev/null; then
+    ok "ISO 9660 volume is readable"
+    grep -E "Volume id|Volume size" /tmp/aureon-pvd.txt | sed 's/^/        /' || true
+else
+    bad "xorriso cannot read the ISO"
+fi
+
+if xorriso -indev "$ISO" -report_el_torito plain 2>/dev/null | grep -qi "El Torito"; then
+    ok "El Torito boot record present (hybrid BIOS/UEFI)"
+else
+    bad "no El Torito boot record"
+fi
+
+LIST=$(xorriso -indev "$ISO" -find / -type f -exec lsdl 2>/dev/null || true)
+for required in \
+    /live/vmlinuz \
+    /live/initrd.img \
+    /live/filesystem.squashfs \
+    /boot/grub/grub.cfg \
+    /EFI/BOOT/BOOTX64.EFI \
+    /boot/grub/themes/aureon/theme.txt \
+    /boot/grub/themes/aureon/background.png; do
+    if grep -q " $required$" <<<"$LIST" || grep -q "$required" <<<"$LIST"; then
+        ok "present: $required"
+    else
+        bad "missing: $required"
+    fi
+done
+
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+
+if xorriso -osirrox on -indev "$ISO" -extract /live/filesystem.squashfs "$WORK/fs.squashfs" >/dev/null 2>&1; then
+    ok "filesystem.squashfs extracted"
+    if unsquashfs -s "$WORK/fs.squashfs" >/dev/null 2>&1; then
+        ok "squashfs superblock is valid"
+    else
+        bad "squashfs is corrupt"
+    fi
+    if unsquashfs -cat "$WORK/fs.squashfs" etc/os-release 2>/dev/null | grep -q '^ID=aureon'; then
+        ok "os-release identifies Aureon"
+    else
+        bad "os-release is missing or not Aureon"
+    fi
+    for f in \
+        usr/bin/aureon \
+        usr/bin/aureon-welcome \
+        usr/bin/aureon-software \
+        usr/bin/aureon-system \
+        usr/bin/aureon-updates \
+        usr/bin/aureon-gaming \
+        usr/libexec/aureon-helper \
+        etc/calamares/settings.conf \
+        etc/calamares/branding/aureon/branding.desc \
+        usr/share/sddm/themes/aureon/Main.qml \
+        usr/share/plasma/look-and-feel/com.canyonlakelabs.aureon/contents/defaults \
+        usr/share/color-schemes/AureonDark.colors \
+        usr/share/wallpapers/aureon-cascade/contents/images/3840x2160.png \
+        usr/share/plymouth/themes/aureon/aureon.script \
+        usr/share/applications/aureon-welcome.desktop \
+        usr/share/applications/aureon-gaming.desktop; do
+        if unsquashfs -ll "$WORK/fs.squashfs" 2>/dev/null | grep -q " $f$"; then
+            ok "rootfs: $f"
+        else
+            bad "rootfs missing: $f"
+        fi
+    done
+    if unsquashfs -ll "$WORK/fs.squashfs" 2>/dev/null | grep -q 'usr/share/sounds/Aureon/stereo/'; then
+        ok "Aureon sound theme present"
+    else
+        bad "Aureon sound theme missing"
+    fi
+    if unsquashfs -cat "$WORK/fs.squashfs" etc/sudoers.d/99-aureon-live 2>/dev/null | grep -q 'NOPASSWD'; then
+        note "live sudo rule present (installer removes it from the target)"
+    fi
+    if unsquashfs -cat "$WORK/fs.squashfs" etc/sddm.conf.d/20-aureon-live.conf 2>/dev/null | grep -q 'User=aureon'; then
+        note "live autologin configured (installer removes it from the target)"
+    fi
+else
+    bad "could not extract filesystem.squashfs"
+fi
+
+if xorriso -osirrox on -indev "$ISO" -extract /boot/grub/grub.cfg "$WORK/grub.cfg" >/dev/null 2>&1; then
+    if grep -q "Aureon Linux 1.0" "$WORK/grub.cfg" && grep -q "boot=live" "$WORK/grub.cfg"; then
+        ok "Aureon live boot entries present"
+    else
+        bad "GRUB menu entries look wrong"
+    fi
+fi
+
+echo
+if (( fail == 0 )); then
+    echo -e "\033[1;32mISO validation PASSED\033[0m"
+    exit 0
+fi
+echo -e "\033[1;31mISO validation FAILED ($fail check(s))\033[0m"
+exit 1

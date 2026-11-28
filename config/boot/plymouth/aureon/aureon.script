@@ -1,0 +1,53 @@
+# Aureon Linux Plymouth splash — Canyon Lake Labs.
+# Minimal, dependency-free Plymouth script theme.
+
+Window.SetBackgroundTopColor(0.020, 0.031, 0.051);
+Window.SetBackgroundBottomColor(0.039, 0.078, 0.106);
+
+logo_image = Image("logo.png");
+logo_sprite = Sprite(logo_image);
+logo_sprite.SetX((Window.GetWidth() - logo_image.GetWidth()) / 2);
+logo_sprite.SetY(Window.GetHeight() / 2 - logo_image.GetHeight() / 2 - 40);
+
+name_image = Image.Text("AUREON LINUX", 0.90, 0.93, 0.95);
+name_sprite = Sprite(name_image);
+name_sprite.SetX((Window.GetWidth() - name_image.GetWidth()) / 2);
+name_sprite.SetY(Window.GetHeight() / 2 + 70);
+
+tag_image = Image.Text("Cascade", 0.12, 0.82, 0.78);
+tag_sprite = Sprite(tag_image);
+tag_sprite.SetX((Window.GetWidth() - tag_image.GetWidth()) / 2);
+tag_sprite.SetY(Window.GetHeight() / 2 + 100);
+
+bar_bg = Image.Text(" ", 0.08, 0.13, 0.18);
+bar_bg_sprite = Sprite();
+bar_bg_sprite.SetImage(Image("bar-bg.png"));
+bar_bg_sprite.SetX((Window.GetWidth() - 360) / 2);
+bar_bg_sprite.SetY(Window.GetHeight() / 2 + 150);
+
+bar_fg_sprite = Sprite();
+bar_fg_sprite.SetImage(Image("bar-fg.png"));
+bar_fg_sprite.SetX((Window.GetWidth() - 360) / 2);
+bar_fg_sprite.SetY(Window.GetHeight() / 2 + 150);
+
+progress = 0;
+pulse = 0;
+
+fun refresh_callback() {
+    pulse = pulse + 0.012;
+    if (pulse > 1.0) {
+        pulse = 0.0;
+    }
+    # Indeterminate sweep: 25% wide bar travelling across the track.
+    x = (Window.GetWidth() - 360) / 2 + pulse * 260;
+    bar_fg_sprite.SetX(x);
+    bar_fg_sprite.SetOpacity(0.55 + 0.35 * Math.Sin(pulse * 6.283));
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun quit_callback() {
+    bar_fg_sprite.SetOpacity(0);
+}
+
+Plymouth.SetQuitFunction(quit_callback);

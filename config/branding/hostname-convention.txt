@@ -1,0 +1,11 @@
+# Aureon Linux hostname convention
+#
+#   aureon-<role>-<suffix>
+#
+# <role>   workstation | laptop | gaming | vm | lab | edge
+# <suffix> optional 2-4 lowercase hex characters for fleets with several
+#          machines of the same role (for example aureon-gaming-4f2a).
+#
+# The installer proposes "aureon-workstation" and lets the user change it.
+# Keep hostnames lowercase, ASCII, and under 63 characters (RFC 1123).
+aureon-workstation

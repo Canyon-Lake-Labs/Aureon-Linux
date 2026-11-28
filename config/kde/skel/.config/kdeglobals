@@ -1,0 +1,21 @@
+[General]
+ColorScheme=AureonDark
+AccentColor=31,209,199
+LookAndFeelPackage=com.canyonlakelabs.aureon
+BrowserApplication=firefox-esr.desktop
+SingleClick=false
+font=Noto Sans,10,-1,5,50,0,0,0,0,0
+menuFont=Noto Sans,10,-1,5,50,0,0,0,0,0
+toolBarFont=Noto Sans,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=Noto Sans,8,-1,5,50,0,0,0,0,0
+fixed=Noto Sans Mono,10,-1,5,50,0,0,0,0,0
+
+[Icons]
+Theme=Aureon
+
+[Sounds]
+Theme=Aureon
+
+[KDE]
+AnimationDurationFactor=1
+LookAndFeelPackage=com.canyonlakelabs.aureon

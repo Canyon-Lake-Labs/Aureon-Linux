@@ -1,0 +1,67 @@
+# Aureon Linux GRUB theme
+# 1920x1080 reference canvas; GRUB scales the background.
+
+desktop-image: "background.png"
+desktop-color: "#0A0F1A"
+title-text: ""
+terminal-box: "terminal_box_c.png"
+terminal-font: "DejaVu Sans Mono Regular 14"
+
++ label {
+    left = 55%
+    top = 15%
+    width = 38%
+    align = "center"
+    color = "#E6EDF3"
+    font = "DejaVu Sans Bold 24"
+    text = "AUREON LINUX"
+}
+
++ label {
+    left = 55%
+    top = 21%
+    width = 38%
+    align = "center"
+    color = "#1FD1C7"
+    font = "DejaVu Sans 14"
+    text = "1.0  ·  CASCADE  ·  CANYON LAKE LABS"
+}
+
++ boot_menu {
+    left = 7%
+    top = 32%
+    width = 44%
+    height = 46%
+    item_font = "DejaVu Sans 18"
+    item_color = "#B9C7D6"
+    selected_item_color = "#FFFFFF"
+    item_height = 38
+    item_spacing = 6
+    item_padding = 10
+    selected_item_pixmap_style = "select_*.png"
+    scrollbar = false
+}
+
++ label {
+    left = 0
+    top = 88%
+    width = 100%
+    align = "center"
+    color = "#6F8296"
+    font = "DejaVu Sans 14"
+    text = "Aureon Linux is an independent distribution based on Debian. canyonlakelabs.com"
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 7%
+    top = 80%
+    width = 44%
+    height = 10
+    show_text = true
+    font = "DejaVu Sans 14"
+    text_color = "#8FA3B8"
+    fg_color = "#1FD1C7"
+    bg_color = "#16212E"
+    border_color = "#243244"
+}

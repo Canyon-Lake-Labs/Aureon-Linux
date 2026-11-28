@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Aureon First Login
+Comment=Apply Aureon desktop defaults once
+Exec=/usr/bin/aureon-first-login
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-after=panel
+X-KDE-autostart-phase=2

@@ -1,0 +1,84 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install validators
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends shellcheck python3-yaml desktop-file-utils
+
+      - name: Shell syntax and errors
+        run: |
+          mapfile -t files < <(find . -path ./.git -prune -o -type f \
+            \( -name '*.sh' -o -path './scripts/*' -o -path './build/*' \) -print)
+          for f in "${files[@]}"; do
+            [[ "$f" == *.sh || -x "$f" ]] || continue
+            bash -n "$f"
+          done
+          shellcheck -S error build/build-iso.sh scripts/*.sh packages/*.sh repository/*.sh
+
+      - name: Python and JSON syntax
+        run: |
+          python3 -m compileall -q config/branding
+          find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -r -n1 python3 -m json.tool >/dev/null
+
+      - name: YAML syntax
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys, yaml
+          bad = []
+          for p in pathlib.Path('.').rglob('*.yml'):
+              if '.git' in p.parts:
+                  continue
+              try:
+                  yaml.safe_load(p.read_text())
+              except Exception as exc:
+                  bad.append(f"{p}: {exc}")
+          for p in pathlib.Path('.').rglob('*.yaml'):
+              if '.git' in p.parts:
+                  continue
+              try:
+                  yaml.safe_load(p.read_text())
+              except Exception as exc:
+                  bad.append(f"{p}: {exc}")
+          if bad:
+              print('\n'.join(bad))
+              sys.exit(1)
+          print("YAML OK")
+          PY
+
+      - name: Desktop entries
+        run: |
+          shopt -s globstar nullglob
+          for f in config/**/*.desktop; do desktop-file-validate "$f"; done
+
+      - name: Package manifest sanity
+        run: |
+          grep -vE '^\s*(#|$)' iso/packages.list | while read -r pkg; do
+            [[ "$pkg" =~ ^[a-z0-9][a-z0-9+.-]+$ ]] || { echo "bad package name: $pkg"; exit 1; }
+          done
+
+      - name: No committed secrets
+        run: |
+          if grep -rInE 'BEGIN (RSA |OPENSSH |EC |PGP )?PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_' \
+               --exclude-dir=.git --exclude='*.md' .; then
+            echo "Potential secret found"; exit 1
+          fi
+          test ! -e build/cache/secrets
+
+      - name: Branding assets are generated, not committed
+        run: |
+          test ! -d out
+          test -z "$(find . -name '*.iso' -not -path './.git/*')"

@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment: release
+    steps:
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - uses: actions/checkout@v4
+        with:
+          path: BaseOS
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Canyon-Lake-Labs/software
+          path: software
+          ref: main
+
+      - name: Require the archive signing key
+        env:
+          AUREON_GPG_PRIVATE_KEY: ${{ secrets.AUREON_GPG_PRIVATE_KEY }}
+        run: |
+          if [[ -z "$AUREON_GPG_PRIVATE_KEY" ]]; then
+            echo "AUREON_GPG_PRIVATE_KEY is required for a Stable release." >&2
+            echo "Create a testing release with the development workflow instead." >&2
+            exit 1
+          fi
+
+      - name: Build ISO
+        env:
+          AUREON_SOFTWARE_DIR: ${{ github.workspace }}/software
+          AUREON_OUT_DIR: ${{ github.workspace }}/out
+          AUREON_GPG_PRIVATE_KEY: ${{ secrets.AUREON_GPG_PRIVATE_KEY }}
+        run: |
+          cd BaseOS
+          ./build/build-iso.sh
+
+      - name: Validate ISO
+        run: |
+          ISO=$(ls "$GITHUB_WORKSPACE"/out/*.iso | head -1)
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/out":/out:ro \
+            -v "$GITHUB_WORKSPACE/BaseOS":/src:ro \
+            aureon-builder:1.0.0 \
+            /src/scripts/validate-iso.sh "/out/$(basename "$ISO")"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          gh release create "$TAG" \
+            --title "Aureon Linux ${TAG#v}" \
+            --notes-file BaseOS/docs/release-notes.md \
+            out/*.iso out/*.sha256 out/*build-info.json out/*packages.txt

@@ -2,6 +2,16 @@
 
 Released 2026-11-28 by Canyon Lake Labs.
 
+## 1.2.1 maintenance update
+
+- Plain monochrome ASCII logo for Fastfetch, installed system-wide and in the
+  new-user skeleton.
+- Fastfetch system-information configuration (OS, kernel, desktop, WM, CPU, GPU,
+  memory, disk, uptime, packages) with colors disabled.
+- Two signed Aureon APT mirrors: GitHub Pages and a jsDelivr CDN fallback. APT
+  tries both; metadata is signed by the same archive key.
+
+
 Aureon 1.2 is the largest update since the first release: a new visual identity,
 a lighter Plasma configuration, real laptop and hardware management, three
 installation profiles, a revised installer, and nine new original applications.

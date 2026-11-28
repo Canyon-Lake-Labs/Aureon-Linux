@@ -118,7 +118,7 @@ rm -rf "$RP"
 mkdir -p "$RP/DEBIAN" "$RP/etc/apt/sources.list.d" "$RP/etc/apt/preferences.d" "$RP/usr/share/doc/aureon-repo"
 cat > "$RP/DEBIAN/control" <<EOF
 Package: aureon-repo
-Version: $AUREON_VERSION
+Version: $AUREON_REPO_VERSION
 Architecture: all
 Maintainer: Canyon Lake Labs <support@canyonlakelabs.com>
 Installed-Size: 4
@@ -131,7 +131,7 @@ Description: Aureon Linux package repository configuration
 EOF
 cat > "$RP/etc/apt/sources.list.d/aureon.sources" <<EOF
 Types: deb
-URIs: $AUREON_REPO_URL
+URIs: $AUREON_REPO_URL $AUREON_REPO_MIRROR_URL
 Suites: stable
 Components: main
 Architectures: amd64
@@ -143,13 +143,18 @@ Explanation: Prefer Debian for shared packages; Aureon packages are additive.
 Package: *
 Pin: origin "canyon-lake-labs.github.io"
 Pin-Priority: 500
+
+Explanation: Fallback CDN mirror of the same signed Aureon archive.
+Package: *
+Pin: origin "cdn.jsdelivr.net"
+Pin-Priority: 500
 EOF
 cat > "$RP/usr/share/doc/aureon-repo/README" <<'EOF'
 The Aureon repository is signed and additive. It never replaces Debian
 packages with forks. If the repository is unreachable, APT continues to work
 with Debian mirrors.
 EOF
-dpkg-deb --root-owner-group --build "$RP" "$OUT/aureon-repo_${AUREON_VERSION}_all.deb" >/dev/null
+dpkg-deb --root-owner-group --build "$RP" "$OUT/aureon-repo_${AUREON_REPO_VERSION}_all.deb" >/dev/null
 rm -rf "$RP"
 
 echo "==> Built packages:"

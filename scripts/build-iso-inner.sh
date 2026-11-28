@@ -361,6 +361,11 @@ Theme=com.canyonlakelabs.aureon
 Engine=QML
 EOF
 
+# ---- Fastfetch: plain Aureon ASCII mark and system config ----
+install -Dm644 "$SRC/config/fastfetch/config.jsonc" "$ROOT/etc/fastfetch/config.jsonc"
+install -Dm644 "$SRC/config/fastfetch/config.jsonc" "$ROOT/etc/skel/.config/fastfetch/config.jsonc"
+install -d "$ROOT/etc/skel/.config/fastfetch"
+
 # ---- Aureon system markers and first-login defaults ----
 install -d "$ROOT/etc/aureon"
 printf 'standard\n' > "$ROOT/etc/aureon/profile"
@@ -548,7 +553,7 @@ fi
 # Online Aureon repository (signed). Added after all package operations.
 cat > "$ROOT/etc/apt/sources.list.d/aureon.sources" <<EOF
 Types: deb
-URIs: $AUREON_REPO_URL
+URIs: $AUREON_REPO_URL $AUREON_REPO_MIRROR_URL
 Suites: stable
 Components: main
 Architectures: amd64

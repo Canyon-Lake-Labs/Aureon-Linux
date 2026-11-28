@@ -15,6 +15,7 @@ Aureon Linux 1.2 “Aurora” — published by Canyon Lake Labs.
 | [Security](security.md) | AppArmor, firewall, LUKS, Flatpak, privacy, reporting |
 | [Troubleshooting](troubleshooting.md) | Boot, graphics, audio, network, package repair |
 | [Installer](installer.md) | Calamares flow, profiles, driver opt-in, post-install cleanup |
+| [Fastfetch](fastfetch.md) | Plain ASCII logo and system information config |
 | [Laptops](laptop.md) | Battery, power profiles, brightness, radios, test status |
 | [Performance](performance.md) | Targets, lightweight defaults, real measurement method |
 | [Hardware](hardware.md) | Requirements, supported GPUs, tested configurations |

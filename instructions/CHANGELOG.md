@@ -48,3 +48,9 @@ All notable changes to Aureon and to the agent workflow.
   Calamares `removeuser` job now runs immediately before `users`.
 - Final image includes the benchmark timer (`OnBootSec=55s`) and AppArmor on
   the live kernel command line.
+
+## 2026-11-28 — v1.2.1 maintenance
+
+- Claude Sonnet 5.5 created a new plain ASCII Fastfetch mark and config; DeepSeek
+  verified it with Debian 13 Fastfetch.
+- Added a second signed APT mirror (jsDelivr) and bumped `aureon-repo` to 1.2.1.

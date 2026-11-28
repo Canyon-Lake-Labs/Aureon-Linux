@@ -1,8 +1,8 @@
 # Aureon Linux release metadata — sourced by build scripts.
 AUREON_NAME="Aureon Linux"
 AUREON_ID=aureon
-AUREON_VERSION="1.2.0"
-AUREON_VERSION_DISPLAY="1.2"
+AUREON_VERSION="1.2.1"
+AUREON_VERSION_DISPLAY="1.2.1"
 AUREON_CODENAME="Aurora"
 AUREON_CODENAME_LOWER="aurora"
 AUREON_CHANNEL="stable"
@@ -14,3 +14,5 @@ AUREON_PUBLISHER="Canyon Lake Labs"
 AUREON_HOME="https://canyonlakelabs.com/aureon"
 AUREON_SUPPORT="https://github.com/Canyon-Lake-Labs/Aureon-Linux/issues"
 AUREON_REPO_URL="https://canyon-lake-labs.github.io/software"
+AUREON_REPO_MIRROR_URL="https://cdn.jsdelivr.net/gh/Canyon-Lake-Labs/software@gh-pages"
+AUREON_REPO_VERSION="1.2.1"

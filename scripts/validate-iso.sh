@@ -81,7 +81,7 @@ if xorriso -osirrox on -indev "$ISO" -extract /live/filesystem.squashfs "$WORK/f
     else
         bad "os-release is missing or not Aureon"
     fi
-    if unsquashfs -cat "$WORK/fs.squashfs" etc/os-release 2>/dev/null | grep -q 'VERSION_ID="1.2"'; then
+    if unsquashfs -cat "$WORK/fs.squashfs" etc/os-release 2>/dev/null | grep -q 'VERSION_ID="1.2'; then
         ok "os-release is version 1.2"
     else
         bad "os-release does not identify version 1.2"

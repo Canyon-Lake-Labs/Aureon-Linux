@@ -3,6 +3,16 @@
 All notable changes to Aureon Linux. The application suite has its own
 changelog in the `software` repository; this file covers the distribution.
 
+## 1.2.1 — “Aurora” maintenance (2026-11-28)
+
+### Added
+
+- Plain monochrome Fastfetch ASCII mark, system-wide Fastfetch config, and
+  new-user skeleton config.
+- Secondary signed APT mirror (`cdn.jsdelivr.net` GitHub mirror) alongside the
+  GitHub Pages archive.
+- `aureon-repo` package version 1.2.1 carrying both repository URIs.
+
 ## 1.2.0 — “Aurora” (2026-11-28)
 
 ### Visual identity

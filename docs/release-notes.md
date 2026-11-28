@@ -10,7 +10,7 @@ Released 2026-11-28 by Canyon Lake Labs.
   as calmer, layered 4K scenes with a quiet left third for icons and panels.
 - Added `https://aureon-cdn.canyonlakelabs.com` as a self-hosted signed APT/ISO
   mirror behind Cloudflare Tunnel, alongside GitHub Pages and jsDelivr.
-- `aureon-repo` 1.2.3 carries all three update sources; the CDN supports
+- `aureon-repo` 1.2.4 carries all three update sources; the CDN supports
   resumable ISO range requests.
 
 ## 1.2.1 maintenance update

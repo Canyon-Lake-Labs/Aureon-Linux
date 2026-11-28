@@ -6,7 +6,7 @@ archive for Canyon Lake Labs packages. There is no fork of Debian and no
 
 ## Debian
 
-`/etc/repo/sources.list.d/debian.sources`:
+`/etc/archive/sources.list.d/debian.sources`:
 
 ```
 Types: deb
@@ -30,7 +30,7 @@ APT.
 
 ```
 Types: deb
-URIs: https://canyon-lake-labs.github.io/software https://aureon-cdn.canyonlakelabs.com/repo https://cdn.jsdelivr.net/gh/Canyon-Lake-Labs/software@gh-pages
+URIs: https://canyon-lake-labs.github.io/software https://aureon-cdn.canyonlakelabs.com/archive https://cdn.jsdelivr.net/gh/Canyon-Lake-Labs/software@gh-pages
 Suites: stable
 Components: main
 Architectures: amd64
@@ -75,7 +75,7 @@ Software Center or:
 
 ```bash
 flatpak remote-add --if-not-exists --system flathub \
-  https://flathub.org/repo/flathub.flatpakrepo
+  https://flathub.org/archive/flathub.flatpakrepo
 ```
 
 Flathub is community-run and independent of Canyon Lake Labs. Flatpak sandboxes
@@ -92,7 +92,7 @@ Aureon does not add third-party repositories automatically. If you add one:
 
 ## Package pinning
 
-`/etc/repo/preferences.d/aureon` gives the Aureon archive normal priority (500).
+`/etc/archive/preferences.d/aureon` gives the Aureon archive normal priority (500).
 Debian remains the source for shared packages. The archive is additive: it does
 not publish forks of Debian libraries.
 

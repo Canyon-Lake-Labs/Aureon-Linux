@@ -176,7 +176,7 @@ after the rebuild.
 
 - Fastfetch displays the new plain ASCII mark and system modules with
   `brightColor=false` and logo colors set to the terminal default.
-- `/etc/repo/sources.list.d/aureon.sources` contains both the GitHub Pages
+- `/etc/archive/sources.list.d/aureon.sources` contains both the GitHub Pages
   archive and the jsDelivr mirror; `apt update` contacted both successfully in
   the live image.
 - The `aureon-repo` package was bumped to 1.2.1 and published, so existing
@@ -191,7 +191,7 @@ after the rebuild.
 | Size | 1,911,048,192 bytes |
 | SHA-256 | `6f08d8638e1ea3f79d1a4f24d59013550e090d25d15ab4cd07c5e52c17932a05` |
 | Validation | PASSED |
-| CDN | `https://aureon-cdn.canyonlakelabs.com/repo` and `/iso/` |
+| CDN | `https://aureon-cdn.canyonlakelabs.com/archive` and `/iso/` |
 
 - New flat mark/wordmark and 14 simplified icons generated and checked.
 - Five 3840x2160 wallpapers generated from the procedural source.

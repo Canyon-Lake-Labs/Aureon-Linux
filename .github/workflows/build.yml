@@ -29,7 +29,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          path: BaseOS
+          path: Aureon-Linux
 
       - uses: actions/checkout@v4
         with:
@@ -40,8 +40,8 @@ jobs:
       - name: Cache Debian package downloads
         uses: actions/cache@v4
         with:
-          path: BaseOS/build/cache
-          key: aureon-apt-${{ hashFiles('BaseOS/iso/packages.list', 'BaseOS/VERSION') }}
+          path: Aureon-Linux/build/cache
+          key: aureon-apt-${{ hashFiles('Aureon-Linux/iso/packages.list', 'Aureon-Linux/VERSION') }}
           restore-keys: aureon-apt-
 
       - name: Build ISO
@@ -49,7 +49,7 @@ jobs:
           AUREON_SOFTWARE_DIR: ${{ github.workspace }}/software
           AUREON_OUT_DIR: ${{ github.workspace }}/out
         run: |
-          cd BaseOS
+          cd Aureon-Linux
           ./build/build-iso.sh
 
       - name: Validate ISO inside the builder image
@@ -57,7 +57,7 @@ jobs:
           ISO=$(ls "$GITHUB_WORKSPACE"/out/*.iso | head -1)
           docker run --rm \
             -v "$GITHUB_WORKSPACE/out":/out:ro \
-            -v "$GITHUB_WORKSPACE/BaseOS":/src:ro \
+            -v "$GITHUB_WORKSPACE/Aureon Linux":/src:ro \
             aureon-builder:1.0.0 \
             /src/scripts/validate-iso.sh "/out/$(basename "$ISO")"
 

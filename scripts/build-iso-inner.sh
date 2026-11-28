@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
 # Aureon Linux — in-container ISO build.
 # Runs as root inside the disposable aureon-builder container.
 set -Eeuo pipefail
@@ -184,6 +186,11 @@ EOF
 
 install -d "$ROOT/usr/share/aureon/branding"
 cp -a "$SRC/config/branding/logo/." "$ROOT/usr/share/aureon/branding/"
+
+# Licensing notices must travel with the distributed Work.
+install -Dm644 "$SRC/LICENSE" "$ROOT/usr/share/doc/aureon-linux/LICENSE"
+install -Dm644 "$SRC/NOTICE.md" "$ROOT/usr/share/doc/aureon-linux/NOTICE.md"
+install -Dm644 "$SRC/TRADEMARK.md" "$ROOT/usr/share/doc/aureon-linux/TRADEMARK.md"
 cp "$ASSETS/logo/aureon-mark.png" "$ROOT/usr/share/aureon/branding/aureon-mark.png"
 
 # Distro logo exposed to tools that look for one
@@ -210,7 +217,7 @@ for id in "${!WALLS[@]}"; do
     "Name": "$name",
     "Description": "$desc",
     "Authors": [{"Name": "Canyon Lake Labs"}],
-    "License": "CC BY-SA 4.0",
+    "License": "LicenseRef-CLL-2.0",
     "Version": "1.0"
   }
 }
@@ -580,6 +587,9 @@ mksquashfs "$ROOT" "$WORK/filesystem.squashfs" \
 
 log "Assembling ISO tree"
 mkdir -p "$ISOROOT/live" "$ISOROOT/boot/grub/themes/aureon" "$ISOROOT/.disk"
+cp "$SRC/LICENSE" "$ISOROOT/LICENSE"
+cp "$SRC/NOTICE.md" "$ISOROOT/NOTICE.md"
+cp "$SRC/TRADEMARK.md" "$ISOROOT/TRADEMARK.md"
 cp "$KERNEL" "$ISOROOT/live/vmlinuz"
 cp "$INITRD" "$ISOROOT/live/initrd.img"
 cp "$WORK/filesystem.squashfs" "$ISOROOT/live/filesystem.squashfs"

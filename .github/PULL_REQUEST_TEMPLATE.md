@@ -25,4 +25,4 @@
 - [ ] No secrets, keys, tokens, or proprietary binaries are included.
 - [ ] Documentation is updated if behaviour changed.
 - [ ] `./scripts/validate-iso.sh` passes (if the ISO changed).
-- [ ] I have the right to license this contribution under MIT / CC BY-SA 4.0.
+- [ ] I understand external code contributions are not accepted under CLL-2.0 section 11.

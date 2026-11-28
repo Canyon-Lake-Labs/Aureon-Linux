@@ -4,7 +4,7 @@
     "Name": "Aureon",
     "Description": "Aureon Linux look and feel — Cascade",
     "Version": "1.0.0",
-    "License": "MIT",
+    "License": "LicenseRef-CLL-2.0",
     "Authors": [{"Name": "Canyon Lake Labs", "Email": "support@canyonlakelabs.com"}],
     "Website": "https://canyonlakelabs.com/aureon"
   },

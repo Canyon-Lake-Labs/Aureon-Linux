@@ -19,6 +19,7 @@ You may not:
 
 For permission requests contact `legal@canyonlakelabs.com`.
 
-The source code is licensed under the MIT License (see LICENSE). Artwork is
-additionally licensed under CC BY-SA 4.0. These licenses do not grant trademark
-rights beyond nominative fair use.
+The source code, configuration, documentation, and artwork are licensed under
+The Canyon Lake Labs License, Version 2.0 (see LICENSE and NOTICE.md). That
+license is source-available, not open source, and does not grant trademark rights
+beyond nominative fair use.

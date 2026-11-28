@@ -1,4 +1,4 @@
-# Aureon Linux — BaseOS
+# Aureon Linux
 
 <p align="center">
   <img src="config/branding/logo/aureon-mark.svg" width="128" alt="Aureon Linux">
@@ -56,11 +56,13 @@ security rollups. Every release carries a lake-inspired codename — Cascade is 
   UEFI and BIOS support, automatic or manual partitioning.
 - **Reproducible, automated builds** — a documented Docker-based ISO pipeline and GitHub
   Actions workflows with validation gates.
+- **Source-available licensing** — the original Aureon work is licensed under the
+  Canyon Lake Labs License 2.0; Debian and KDE components keep their own licenses.
 
 ## Repository layout
 
 ```
-BaseOS/
+Aureon-Linux/
 ├── build/            Docker builder image and host-side entry point
 ├── config/           apt, boot, kde, branding, systemd, security, installer
 ├── packages/         Aureon metapackages and keyring packaging
@@ -78,8 +80,8 @@ Requirements: Linux x86-64, Docker (or Podman with Docker compatibility), ~25 GB
 disk, and network access to a Debian mirror.
 
 ```bash
-git clone https://github.com/Canyon-Lake-Labs/BaseOS.git
-cd BaseOS
+git clone https://github.com/Canyon-Lake-Labs/Aureon-Linux.git
+cd Aureon-Linux
 ./build/build-iso.sh
 ```
 
@@ -111,16 +113,22 @@ To validate an ISO:
 | Licensing | [docs/licensing.md](docs/licensing.md) |
 | FAQ | [docs/faq.md](docs/faq.md) |
 
-## Contributing
+## Reporting and contributing
 
-Bug reports, packaging fixes, translations, and hardware reports are welcome. Read
+Bug reports, hardware reports, and security reports are welcome. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first.
-Security issues must be reported privately as described in [SECURITY.md](SECURITY.md).
+Code contributions are not accepted under section 11 of the license; do not send
+patches or pull requests. Security issues must be reported privately as described in
+[SECURITY.md](SECURITY.md).
 
 ## License
 
-Source code and build tooling are licensed under the [MIT License](LICENSE).
-Artwork and the Aureon name/logo are covered by [TRADEMARK.md](TRADEMARK.md) and
-CC BY-SA 4.0 where applicable. Debian packages retain their upstream licenses.
-Aureon Linux is distributed in the hope that it will be useful, but **without any
-warranty**; see the license for details.
+Aureon Linux is source-available under **The Canyon Lake Labs License, Version 2.0**
+(`LicenseRef-CLL-2.0`). It is **not** an open-source license. Commercial use, AI/ML
+use, public forks, and distribution of modified versions are prohibited. Unmodified
+redistribution is allowed only under the conditions in section 3, including keeping
+the Complete Source and attribution. Read [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+
+Debian, KDE, and other third-party components retain their own licenses and are not
+covered by the CLL License. The Aureon name and logo are trademarks; see
+[TRADEMARK.md](TRADEMARK.md).

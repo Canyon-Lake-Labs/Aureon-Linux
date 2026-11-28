@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
 # Generate and sign APT repository metadata for the Aureon package archive.
 #
 #   make-repo.sh <deb-dir> <repo-dir> [suite]

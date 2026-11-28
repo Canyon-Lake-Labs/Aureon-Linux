@@ -1,89 +1,102 @@
 # Licensing
 
-Aureon Linux combines original Canyon Lake Labs work with unmodified Debian
-packages and optional third-party software. This page explains what is under
-which license. It is a summary, not legal advice.
+Aureon Linux is **source-available**, not open source. The original work is
+licensed under **The Canyon Lake Labs License, Version 2.0**
+(`SPDX-License-Identifier: LicenseRef-CLL-2.0`). Read [LICENSE](../LICENSE) and
+[NOTICE.md](../NOTICE.md) before using, copying, or distributing anything.
 
-## Original Aureon work
+## What the CLL License allows
 
-| Component | License |
+- Run and study the Work for personal, non-commercial use.
+- Distribute an **exact, unmodified** copy for free, with the Complete Source,
+  this license, and attribution.
+- Make a Changed Version **only for your own private use**, on devices you own,
+  and never share, publish, host, or describe it in enough detail to recreate.
+
+## What it prohibits
+
+- Commercial use of any kind, including evaluation for a business, school,
+  government, or nonprofit.
+- Distributing or hosting a modified version, fork, patch, Bundle, or public
+  derivative.
+- AI/ML use: training, fine-tuning, datasets, embeddings, indexing, evaluation,
+  or code-assistant ingestion.
+- Removing notices, relicensing, selling, sublicensing, or claiming the Work is
+  open source.
+- Providing the Work to sanctioned parties or using it in prohibited fields
+  (weapons, surveillance, biometric identification, medical diagnosis, etc.).
+
+The license terminates immediately on breach. Permission requests:
+`legal@canyonlakelabs.com`.
+
+## The Work
+
+Original Canyon Lake Labs material covered by the CLL License:
+
+| Component | Location |
 |---|---|
-| Build scripts, configuration, CLI, applications, library | MIT |
-| Wallpapers, logo, icons, sounds, GRUB/Plymouth/SDDM/Calamares art | CC BY-SA 4.0 |
-| Documentation | CC BY-SA 4.0 |
-| “Aureon Linux”, “Aureon”, “Cascade”, the arch mark | Trademarks of Canyon Lake Labs |
+| Build system, ISO pipeline, repository tooling | `build/`, `scripts/`, `packages/`, `repository/`, `iso/`, `kernel/` |
+| Aureon system configuration and branding | `config/` |
+| Documentation and website | `docs/`, `website/` |
+| Aureon applications, CLI, helper, library | `software` repository |
+| Logo, wallpapers, icons, sounds, installer art | `config/branding/`, `software/icons/` |
 
-The MIT and CC BY-SA texts are in `LICENSE`. Trademark use is governed by
-`TRADEMARK.md`. You may redistribute unmodified official ISOs; modified builds
-must not be presented as official releases.
+## Third-party components
 
-## Debian
+Aureon is based on Debian 13 and includes software owned by others. Those
+components are **not** part of the Work and are governed only by their own
+licenses. The CLL License does not restrict your rights in them.
 
-Aureon is based on Debian 13 (trixie). Debian packages retain their upstream
-licenses. Most are in `main` and comply with the Debian Free Software Guidelines;
-`contrib`, `non-free`, and `non-free-firmware` contain software under other
-terms.
+| Component | Typical license | Source |
+|---|---|---|
+| Debian packages | GPL, LGPL, MIT, BSD, others | https://sources.debian.org/ |
+| Linux kernel | GPL-2.0 | https://kernel.org/ |
+| KDE Plasma / Frameworks / Gear | LGPL-2.1+, GPL-2.0+ | https://invent.kde.org/ |
+| Mesa (RADV, ANV, llvmpipe) | MIT, Apache-2.0 | https://mesa3d.org/ |
+| PipeWire / WirePlumber | MIT / LGPL-2.1+ | https://pipewire.org/ |
+| NetworkManager | GPL-2.0+ / LGPL-2.1+ | https://networkmanager.dev/ |
+| Calamares | GPL-3.0+ | https://calamares.io/ |
+| Flatpak | LGPL-2.1+ | https://flatpak.org/ |
+| PySide6 / Qt | LGPL-3.0 / GPL-3.0 | https://code.qt.io/ |
+| Firmware blobs | Vendor licenses, redistributed by Debian | `/usr/share/doc/firmware-*/copyright` |
 
-- Copyright files: `/usr/share/doc/<package>/copyright` on an installed system.
-- Package sources: <https://deb.debian.org/debian/> and
-  <https://sources.debian.org/>.
-- Debian license information: <https://www.debian.org/legal/licenses/>.
+Every installed package's copyright file is at
+`/usr/share/doc/<package>/copyright`. Where a third-party license grants rights
+that conflict with the CLL License, the third-party license controls for that
+component (section 9 of the CLL License).
 
-Canyon Lake Labs does not relicense Debian packages. Where the GPL requires
-source availability, the corresponding Debian source packages are available from
-Debian mirrors and `sources.debian.org`; Aureon's own GPL-covered components (if
-any are added later) will be published in the BaseOS repository.
+## Proprietary software that is not shipped
 
-## KDE
+Aureon does **not** redistribute NVIDIA drivers, CUDA, Steam, Discord, Heroic,
+Bottles, or other proprietary applications. They are installed by the user:
 
-KDE Plasma, Frameworks, and Gear applications are distributed under LGPL-2.1+,
-GPL-2.0+, and compatible licenses. Sources: <https://invent.kde.org/>. Aureon's
-theme files that derive from Breeze (cursor and icon themes) retain the Breeze
-licenses and attribution; see the copyright files installed by
-`breeze-cursor-theme` and `kf6-breeze-icon-theme`.
+- **NVIDIA / CUDA** — Debian `non-free`, after accepting NVIDIA's license.
+- **Steam** — Debian `non-free` `steam-installer`; the client is downloaded from
+  Valve under the Steam Subscriber Agreement.
+- **Discord, Heroic, Bottles** — Flathub, opt-in, under their own terms.
 
-## Firmware
-
-`firmware-linux` and related packages contain proprietary firmware blobs
-redistributed by Debian under the vendors' permission. They are installed by
-default because without them many Wi-Fi, GPU, and audio devices do not work.
-Their licenses are in `/usr/share/doc/firmware-*/copyright`. They are not
-Canyon Lake Labs software.
-
-## NVIDIA
-
-The NVIDIA driver, CUDA toolkit, and userspace libraries are proprietary and
-governed by NVIDIA's license. **Aureon does not ship them in the ISO.** The
-Welcome Center, Gaming Center, and `aureon drivers` install them from Debian
-`non-free` only after the user accepts the license. The open kernel modules are
-open source, but the userspace driver remains proprietary.
-
-## Steam
-
-`steam-installer` is in Debian `non-free`. It installs Valve's launcher, which
-downloads the Steam client from Valve at first run under the Steam Subscriber
-Agreement. Aureon does not redistribute the Steam client or game content.
-
-## Discord, Heroic, Bottles, and Flathub
-
-These are installed from **Flathub** only if the user enables it. Each
-application has its own license (Discord is proprietary; Heroic and Bottles are
-open source). Flathub's terms and each app's license apply. Aureon does not
-redistribute these applications in the ISO.
+The ISO includes proprietary **firmware** because Debian redistributes it with
+permission and many devices do not work without it. Those blobs are not Canyon
+Lake Labs software.
 
 ## Codecs
 
-Aureon includes Debian's `gstreamer1.0-plugins-*` and `ffmpeg` packages. Patent
-and license terms for codecs vary by jurisdiction. The optional
-`libavcodec-extra` package adds encoders; installing it is the user's choice.
+Debian's GStreamer and FFmpeg packages are included under their upstream
+licenses. Patent terms vary by jurisdiction. The optional `libavcodec-extra`
+package is the user's choice.
+
+## Contributing and feedback
+
+The license does not accept contributions (section 11). Do not send patches,
+pull requests, or confidential information. Bug reports, hardware reports, and
+security reports are welcome under the feedback license in section 10.
 
 ## Export control
 
-Cryptography and some media/driver software may be subject to export control
+Cryptography and some media/driver software may be subject to export-control
 laws. You are responsible for compliance in your jurisdiction.
 
 ## Reporting a licensing problem
 
-If you believe Aureon distributes something it should not, contact
-`legal@canyonlakelabs.com` with the package name and evidence. We will remove or
-correct it promptly.
+Contact `legal@canyonlakelabs.com` with the package or file and evidence. We will
+correct genuine mistakes promptly.

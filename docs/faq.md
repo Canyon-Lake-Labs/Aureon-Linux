@@ -64,11 +64,10 @@ comfortable with 4 GiB.
 No. Use GitHub issues and include `aureon doctor` output manually.
 
 **Can I rebrand or redistribute it?**
-The code is MIT and the art is CC BY-SA, but the Aureon name/logo are trademarks.
-Modified builds must not be presented as official. See `TRADEMARK.md`.
+The original work is source-available under the Canyon Lake Labs License 2.0, not open source. You may redistribute an exact, unmodified copy for free with the Complete Source and attribution; commercial use, AI use, public forks, and modified distributions are prohibited. The Aureon name and logo are trademarks. See `LICENSE`, `NOTICE.md`, and `TRADEMARK.md`.
 
 **Where is the source?**
-<https://github.com/Canyon-Lake-Labs/BaseOS> and
+<https://github.com/Canyon-Lake-Labs/Aureon-Linux> and
 <https://github.com/Canyon-Lake-Labs/software>. Debian sources are at
 <https://sources.debian.org/>.
 

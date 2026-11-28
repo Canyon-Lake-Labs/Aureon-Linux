@@ -1,6 +1,6 @@
 [Unit]
 Description=Daily Aureon Linux update check
-Documentation=https://github.com/Canyon-Lake-Labs/BaseOS
+Documentation=https://github.com/Canyon-Lake-Labs/Aureon-Linux
 
 [Timer]
 OnCalendar=daily

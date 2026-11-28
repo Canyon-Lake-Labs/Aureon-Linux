@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
 # Validate an Aureon ISO without booting it.
 #   ./scripts/validate-iso.sh out/aureon-linux-1.0-cascade-amd64.iso
 # Requires: xorriso, squashfs-tools, file, sha256sum. Run inside the build

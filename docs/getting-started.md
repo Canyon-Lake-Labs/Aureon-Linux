@@ -98,6 +98,6 @@ See [troubleshooting.md](troubleshooting.md#btrfs-rollback) before rolling back.
 ## Getting help
 
 - `aureon doctor` prints actionable checks.
-- Documentation: <https://github.com/Canyon-Lake-Labs/BaseOS/tree/main/docs>
-- Issues: <https://github.com/Canyon-Lake-Labs/BaseOS/issues>
+- Documentation: <https://github.com/Canyon-Lake-Labs/Aureon-Linux/tree/main/docs>
+- Issues: <https://github.com/Canyon-Lake-Labs/Aureon-Linux/issues>
 - Security reports: see [security.md](security.md).

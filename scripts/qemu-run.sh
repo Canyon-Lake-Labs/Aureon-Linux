@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
 # Boot an Aureon ISO under QEMU/KVM and capture a screenshot.
 # Runs inside the aureon-qemu container (see qemu-smoke-test.sh).
 set -Eeuo pipefail

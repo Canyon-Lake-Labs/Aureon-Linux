@@ -27,7 +27,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          path: BaseOS
+          path: Aureon-Linux
 
       - uses: actions/checkout@v4
         with:
@@ -51,7 +51,7 @@ jobs:
           AUREON_OUT_DIR: ${{ github.workspace }}/out
           AUREON_GPG_PRIVATE_KEY: ${{ secrets.AUREON_GPG_PRIVATE_KEY }}
         run: |
-          cd BaseOS
+          cd Aureon-Linux
           ./build/build-iso.sh
 
       - name: Validate ISO
@@ -59,7 +59,7 @@ jobs:
           ISO=$(ls "$GITHUB_WORKSPACE"/out/*.iso | head -1)
           docker run --rm \
             -v "$GITHUB_WORKSPACE/out":/out:ro \
-            -v "$GITHUB_WORKSPACE/BaseOS":/src:ro \
+            -v "$GITHUB_WORKSPACE/Aureon Linux":/src:ro \
             aureon-builder:1.0.0 \
             /src/scripts/validate-iso.sh "/out/$(basename "$ISO")"
 
@@ -70,5 +70,5 @@ jobs:
           TAG="${GITHUB_REF#refs/tags/}"
           gh release create "$TAG" \
             --title "Aureon Linux ${TAG#v}" \
-            --notes-file BaseOS/docs/release-notes.md \
+            --notes-file Aureon-Linux/docs/release-notes.md \
             out/*.iso out/*.sha256 out/*build-info.json out/*packages.txt

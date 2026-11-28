@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
 # Aureon Linux — host-side ISO build entry point.
 #
 # Builds inside a disposable, privileged Debian container so the host does not
@@ -24,7 +26,7 @@ MIRROR="${AUREON_MIRROR:-https://mirror.rackspace.com/debian}"
 
 if [[ -z "${SOFTWARE}" || ! -d "${SOFTWARE}" ]]; then
     echo "error: software repository not found." >&2
-    echo "       clone https://github.com/Canyon-Lake-Labs/software next to BaseOS," >&2
+    echo "       clone https://github.com/Canyon-Lake-Labs/software next to Aureon Linux," >&2
     echo "       or set AUREON_SOFTWARE_DIR." >&2
     exit 2
 fi
@@ -41,7 +43,7 @@ else
 fi
 
 echo "==> Aureon Linux ${AUREON_VERSION} (${AUREON_CODENAME})"
-echo "    BaseOS:   $BASE"
+echo "    Aureon Linux:   $BASE"
 echo "    software: $SOFTWARE"
 echo "    output:   $OUT"
 echo "    mirror:   $MIRROR"

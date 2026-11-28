@@ -7,13 +7,13 @@ Debian mirror. No root privileges are required on the host.
 ## Quick start
 
 ```bash
-git clone https://github.com/Canyon-Lake-Labs/BaseOS.git
+git clone https://github.com/Canyon-Lake-Labs/Aureon-Linux.git
 git clone https://github.com/Canyon-Lake-Labs/software.git
-cd BaseOS
+cd Aureon-Linux
 ./build/build-iso.sh
 ```
 
-The software repository must be next to `BaseOS`, or set
+The software repository must be next to `Aureon Linux`, or set
 `AUREON_SOFTWARE_DIR=/path/to/software`.
 
 Outputs in `out/`:

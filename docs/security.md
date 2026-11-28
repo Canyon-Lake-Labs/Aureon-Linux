@@ -97,7 +97,7 @@ is documented rather than hidden; signing the ISO is on the roadmap.
 Do **not** open a public issue. Use GitHub's private vulnerability reporting for
 the affected repository:
 
-- <https://github.com/Canyon-Lake-Labs/BaseOS/security/advisories/new>
+- <https://github.com/Canyon-Lake-Labs/Aureon-Linux/security/advisories/new>
 - <https://github.com/Canyon-Lake-Labs/software/security/advisories/new>
 
 Include the affected version, a reproduction, and impact. Canyon Lake Labs will

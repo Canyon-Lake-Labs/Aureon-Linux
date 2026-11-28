@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
 # Aureon Linux first-login setup. Applies the branded desktop defaults exactly
 # once per user. Every step is best-effort: a failure never blocks the session.
 set -u

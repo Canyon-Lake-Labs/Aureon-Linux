@@ -1,82 +1,42 @@
-# Contributing to Aureon Linux
+# Reporting and contributing
 
-Thank you for helping. Aureon is a small, independent distribution; clear reports
-and focused patches are more valuable than volume.
+Aureon Linux is **not open for external code contributions**. Section 11 of the
+Canyon Lake Labs License 2.0 states that we do not accept contributions, and
+section 8 prohibits public forks, patches, and derivatives. Do not send pull
+requests, patches, or confidential information.
 
-## Before you start
+We do welcome:
 
-- Read [docs/architecture.md](docs/architecture.md) and
-  [docs/building.md](docs/building.md).
-- Search existing issues and pull requests.
-- For security issues, **do not open a public issue** — see [SECURITY.md](SECURITY.md).
-- For large features, open a proposal first so we can agree on scope.
+- **Bug reports** with reproducible steps.
+- **Hardware reports** with `aureon doctor`, `aureon hardware`, and `lspci -nnk`.
+- **Security reports** sent privately per [SECURITY.md](SECURITY.md).
+- **Documentation corrections** as issue reports (not patches).
+- **Licensing questions** to `legal@canyonlakelabs.com`.
 
-## Ways to contribute
+## Before you report
 
-- **Hardware reports** — the most valuable contribution at 1.0. Include
-  `aureon doctor`, `aureon hardware`, `lspci -nnk`, and whether the system is
-  physical or virtual.
-- **Bug reports** — include the Aureon version, the exact steps, expected vs
-  actual behaviour, and relevant logs. Redact personal data.
-- **Packaging fixes** — keep Debian compatibility; do not fork Debian libraries.
-- **Documentation** — corrections and clarifications are welcome.
-- **Translations** — the applications are English-first at 1.0; translation
-  infrastructure is planned.
+- Read [docs/index.md](docs/index.md), especially troubleshooting and FAQ.
+- Search existing issues.
+- Remove passwords, tokens, serial numbers, and personal data.
+- Never include a private key or a full `~/.config` archive.
 
-## Development setup
+## What makes a good report
 
-```bash
-git clone https://github.com/Canyon-Lake-Labs/BaseOS.git
-git clone https://github.com/Canyon-Lake-Labs/software.git
-cd BaseOS
-./build/build-iso.sh          # full ISO (Docker, ~25 GB free)
-```
+1. Aureon version (`cat /etc/os-release`).
+2. Physical or virtual machine, CPU/GPU, UEFI or BIOS.
+3. Exact steps, expected behaviour, actual behaviour.
+4. `aureon doctor` output and relevant `journalctl -b -p warning` lines.
+5. Whether the issue also occurs on a stock Debian 13 live image.
 
-For software-only work:
+Maintainers may close reports that cannot be reproduced, that concern
+unsupported hardware, or that ask us to violate the license.
 
-```bash
-cd software
-python3 -m pytest -q
-./packages/build-debs.sh out/
-```
+## Feedback license
 
-## Coding standards
-
-- Shell: `bash`, `set -Eeuo pipefail`, quote variables, no unquoted globs.
-- Python: 3.11+, type hints where practical, no new heavy dependencies without
-  discussion. GUI code uses PySide6.
-- Configuration: keep comments explaining *why*, not restating the obvious.
-- Branding: use the palette and assets in `config/branding/`; do not introduce
-  unrelated colors or third-party logos.
-- Never commit secrets, signing keys, tokens, passwords, or proprietary binaries.
-
-## Pull requests
-
-1. One logical change per PR.
-2. Describe what changed and how you tested it.
-3. Update documentation when behaviour changes.
-4. Run `./scripts/validate-iso.sh` if you changed the ISO.
-5. Do not bump the version or edit release notes unless asked.
-
-Maintainers review for correctness, security, licensing, and coherence with the
-distribution's identity. We may ask for changes; that is normal.
-
-## Commit messages
-
-Use an imperative subject under 72 characters, then a body explaining the reason.
-Examples:
-
-```
-Fix NVIDIA detection when the audio controller follows the GPU
-Add Btrfs snapshot guidance to the troubleshooting guide
-```
-
-## Licensing
-
-By contributing, you agree that code is licensed under MIT and artwork and
-documentation under CC BY-SA 4.0, and that you have the right to submit it. Do not
-copy code or assets from projects with incompatible licenses. Preserve upstream
-attribution.
+By sending a report or suggestion, you grant Canyon Lake Labs the perpetual,
+irrevocable, worldwide, royalty-free license described in section 10 of the CLL
+License to use it for any purpose, with no credit or payment. Do not send
+anything you need to keep confidential.
 
 ## Code of conduct
 

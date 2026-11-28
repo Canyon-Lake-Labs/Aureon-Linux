@@ -11,7 +11,7 @@
 
 **Do not open a public issue.** Use GitHub's private vulnerability reporting:
 
-- BaseOS: <https://github.com/Canyon-Lake-Labs/BaseOS/security/advisories/new>
+- Aureon Linux: <https://github.com/Canyon-Lake-Labs/Aureon-Linux/security/advisories/new>
 - Software: <https://github.com/Canyon-Lake-Labs/software/security/advisories/new>
 
 Or email `security@canyonlakelabs.com` with the subject `Aureon security`.

@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
 # Build Aureon metapackages, the archive keyring, and the APT source package.
 # Called from scripts/build-iso-inner.sh as root inside the builder container.
 set -Eeuo pipefail

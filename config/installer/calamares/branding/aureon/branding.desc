@@ -15,9 +15,9 @@ strings:
     shortVersionedName:  Aureon 1.0
     bootloaderEntryName: Aureon Linux
     productUrl:          https://canyonlakelabs.com/aureon
-    supportUrl:          https://github.com/Canyon-Lake-Labs/BaseOS/issues
-    knownIssuesUrl:      https://github.com/Canyon-Lake-Labs/BaseOS/issues
-    releaseNotesUrl:     https://github.com/Canyon-Lake-Labs/BaseOS/blob/main/docs/release-notes.md
+    supportUrl:          https://github.com/Canyon-Lake-Labs/Aureon-Linux/issues
+    knownIssuesUrl:      https://github.com/Canyon-Lake-Labs/Aureon-Linux/issues
+    releaseNotesUrl:     https://github.com/Canyon-Lake-Labs/Aureon-Linux/blob/main/docs/release-notes.md
     donateUrl:           https://canyonlakelabs.com/aureon
 
 sidebar: widget

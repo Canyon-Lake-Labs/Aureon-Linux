@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
 """Generate the Aureon Linux visual assets.
 
 This script is the canonical source for every raster asset shipped by the

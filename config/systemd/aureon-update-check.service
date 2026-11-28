@@ -1,6 +1,6 @@
 [Unit]
 Description=Aureon Linux update availability check
-Documentation=https://github.com/Canyon-Lake-Labs/BaseOS
+Documentation=https://github.com/Canyon-Lake-Labs/Aureon-Linux
 After=network-online.target
 Wants=network-online.target
 ConditionPathExists=/usr/bin/aureon

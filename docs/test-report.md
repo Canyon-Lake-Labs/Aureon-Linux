@@ -164,3 +164,20 @@ after the rebuild.
 - Gamescope is not packaged in Debian 13.
 - The final image checksum and the exact installer result are completed after
   the final build.
+
+## 1.2.1 maintenance build
+
+| Field | Value |
+|---|---|
+| ISO | `aureon-linux-1.2.1-aurora-amd64.iso` |
+| Size | 1,894,275,072 bytes |
+| SHA-256 | `80142f2c8b22d4c6f8254055135dac82ebf5aa976800ef37ee45e971594d4b8d` |
+| Validation | `ISO validation PASSED` |
+
+- Fastfetch displays the new plain ASCII mark and system modules with
+  `brightColor=false` and logo colors set to the terminal default.
+- `/etc/apt/sources.list.d/aureon.sources` contains both the GitHub Pages
+  archive and the jsDelivr mirror; `apt update` contacted both successfully in
+  the live image.
+- The `aureon-repo` package was bumped to 1.2.1 and published, so existing
+  1.2.x installs can receive the dual-mirror source configuration.

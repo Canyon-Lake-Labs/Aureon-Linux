@@ -5,7 +5,7 @@
 Aureon uses KDE Plasma 6 on Wayland by default, with an X11 session available
 from the login screen (choose “Plasma (X11)”). The bottom panel contains the
 application launcher, icon tasks, system tray, clock, and show-desktop button.
-The default theme is **Aureon Dark** with an aurora-teal accent. **Aureon Light**
+The default theme is **Aureon Dark** with an aurora-cyan accent. **Aureon Light**
 is one click away in the Welcome Center or System Settings.
 
 Every application has a keyboard-friendly interface. `Meta` opens the launcher;
@@ -15,10 +15,14 @@ Every application has a keyboard-friendly interface. `Meta` opens the launcher;
 
 | App | Open it from | Use it for |
 |---|---|---|
-| Welcome Center | Launcher → Welcome | Setup, drivers, recommended software, themes |
+| Control Center | Launcher → Control Center | Profiles, security/power status, every tool |
+| Laptop Manager | Launcher → Laptop Manager | Battery, brightness, radios, power, thermals |
+| Hardware Center | Launcher → Hardware Center | CPU, GPU, storage, SMART, memory, sensors |
+| Performance Tuner | Launcher → Performance Tuner | Capability-gated CPU/power tuning |
+| Network Manager | Launcher → Network Manager | Wi-Fi, DNS, interfaces, connectivity |
+| Backup / Recovery | Launcher → Backup / Recovery | `.tar.zst` archives; diagnostics and repairs |
 | Software Center | Launcher → Software | Install/remove APT and Flatpak apps |
-| System Manager | Launcher → System | Hardware, storage, services, startup, repairs |
-| Update Manager | Launcher → Updates | Security and package updates, history |
+| Update Center | Launcher → Updates | Security and package updates, history |
 | Gaming Center | Launcher → Gaming | Steam, Proton, profiles, Vulkan, drivers |
 
 The same functionality is available in a terminal:
@@ -34,7 +38,7 @@ aureon doctor
 
 Aureon applies **security** updates automatically every day through
 `unattended-upgrades`. Feature updates and driver changes are never forced.
-Open the Update Manager to review and install everything, or run:
+Open the Update Center to review and install everything, or run:
 
 ```bash
 aureon update --check
@@ -71,7 +75,7 @@ users can install the proprietary driver after accepting NVIDIA's license. See
 **Welcome Center → Appearance** applies:
 
 - Aureon Dark / Aureon Light color schemes.
-- Five wallpapers (Cascade, Cascade Light, Aurora, Canyon, Minimal).
+- Five wallpapers (Aurora, Aurora Light, Aurora, Canyon, Minimal).
 - Seven accent colors, including Aurora Teal and Canyon Gold.
 
 The same controls exist in System Settings → Colors & Themes. Changes apply to

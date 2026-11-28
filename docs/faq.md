@@ -42,18 +42,18 @@ Yes. The Aureon archive is additive. Debian packages and repositories work
 unchanged.
 
 **How do I update?**
-Security updates are automatic. Use the Update Manager or
+Security updates are automatic. Use the Update Center or
 `sudo aureon update --install` for everything. See [updates.md](updates.md).
 
 **Does Aureon support Secure Boot?**
-Not on the 1.0 ISO. The installed system can use Debian's shim, and NVIDIA
+Not on the 1.2 ISO. The installed system can use Debian's shim, and NVIDIA
 modules require MOK enrollment. Signed ISO artifacts are planned.
 
 **Is Btrfs required?**
 No. ext4 is the default; Btrfs is offered with Snapper. XFS is also available.
 
 **Can I install on a laptop with hybrid graphics?**
-Yes, but PRIME offload is documented rather than hardware-tested at 1.0. See
+Yes, but PRIME offload is documented rather than hardware-tested at 1.2. See
 [nvidia.md](nvidia.md#prime-and-hybrid-laptops).
 
 **How much RAM do I need?**

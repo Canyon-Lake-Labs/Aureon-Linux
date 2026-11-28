@@ -1,0 +1,11 @@
+[SddmGreeterTheme]
+Name=Aureon
+Description=Aureon Linux login
+Author=Canyon Lake Labs
+Copyright=Canyon Lake Labs
+License=LicenseRef-CLL-2.0
+Type=image
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

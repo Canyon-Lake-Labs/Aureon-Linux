@@ -1,0 +1,4 @@
+# Aureon low-memory default: 25% of RAM, zstd, prefer zram before disk swap.
+ALGO=zstd
+PERCENT=25
+PRIORITY=100

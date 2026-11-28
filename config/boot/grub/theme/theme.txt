@@ -21,9 +21,9 @@ terminal-font: "DejaVu Sans Mono Regular 14"
     top = 21%
     width = 38%
     align = "center"
-    color = "#1FD1C7"
+    color = "#38E1FF"
     font = "DejaVu Sans 14"
-    text = "1.0  ·  CASCADE  ·  CANYON LAKE LABS"
+    text = "1.2  ·  AURORA  ·  CANYON LAKE LABS"
 }
 
 + boot_menu {
@@ -59,7 +59,7 @@ terminal-font: "DejaVu Sans Mono Regular 14"
     show_text = true
     font = "DejaVu Sans 14"
     text_color = "#8FA3B8"
-    fg_color = "#1FD1C7"
+    fg_color = "#38E1FF"
     bg_color = "#16212E"
     border_color = "#243244"
 }

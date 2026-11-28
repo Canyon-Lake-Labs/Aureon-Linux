@@ -44,7 +44,7 @@ Calamares supports LUKS2 full-disk encryption. The passphrase is chosen during
 installation and is never stored by Aureon. Encryption protects data at rest; it
 does not protect a running, unlocked session.
 
-Hibernation with encrypted swap is not configured by default at 1.0.
+Hibernation with encrypted swap is not configured by default at 1.2.
 
 ## Firewall
 
@@ -87,7 +87,7 @@ review its settings.
 
 ## Secure Boot
 
-The 1.0 ISO is not signed by Canyon Lake Labs. Secure Boot must be disabled to
+The 1.2 ISO is not signed by Canyon Lake Labs. Secure Boot must be disabled to
 boot the ISO, or the Debian shim can be enrolled for an installed system. The
 NVIDIA proprietary module requires MOK enrollment or Secure Boot disabled. This
 is documented rather than hidden; signing the ISO is on the roadmap.

@@ -4,7 +4,7 @@
 
 | Version | Supported |
 |---|---|
-| 1.0.x (Cascade) | Yes |
+| 1.2.x (Aurora) | Yes |
 | Development / testing builds | Best effort, not for production |
 
 ## Reporting a vulnerability

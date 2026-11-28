@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-CLL-2.0
 # Copyright (c) 2026 Canyon Lake Labs
 # Host-side QEMU/KVM smoke test for an Aureon ISO.
-#   ./scripts/qemu-smoke-test.sh out/aureon-linux-1.0-cascade-amd64.iso [OUTDIR]
+#   ./scripts/qemu-smoke-test.sh out/aureon-linux-1.2-aurora-amd64.iso [OUTDIR]
 set -Eeuo pipefail
 
 ISO="${1:?usage: qemu-smoke-test.sh ISO [OUTDIR]}"

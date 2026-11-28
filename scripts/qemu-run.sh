@@ -43,7 +43,7 @@ qemu-system-x86_64 \
     "${VARS_ARGS[@]}" \
     -drive file="$ISO",media=cdrom,readonly=on,if=ide \
     -boot d \
-    -device VGA,edid=on,xres=1600,yres=900 \
+    -device VGA,edid=on,xres=1280,yres=800 \
     -vnc 127.0.0.1:1 \
     -monitor unix:"$OUT/monitor.sock",server,nowait \
     -serial file:"$OUT/serial.log" \

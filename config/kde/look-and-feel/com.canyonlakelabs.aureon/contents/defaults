@@ -3,7 +3,7 @@ layout=aureon
 
 [kdeglobals][General]
 ColorScheme=AureonDark
-AccentColor=31,209,199
+AccentColor=56,225,255
 LookAndFeelPackage=com.canyonlakelabs.aureon
 BrowserApplication=firefox-esr.desktop
 SingleClick=false

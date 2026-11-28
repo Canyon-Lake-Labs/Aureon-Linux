@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the Aureon live benchmark after the desktop settles
+
+[Timer]
+OnBootSec=55s
+AccuracySec=5s
+Unit=aureon-benchmark.service
+
+[Install]
+WantedBy=timers.target

@@ -113,7 +113,7 @@ exit, quit Big Picture or press `Alt+F4`.
 
 Handheld-friendly use: enable Steam Big Picture, set KDE's display scaling, and
 use the on-screen keyboard. A dedicated handheld image is **not** provided at
-1.0.
+1.2.
 
 ## Vulkan diagnostics
 

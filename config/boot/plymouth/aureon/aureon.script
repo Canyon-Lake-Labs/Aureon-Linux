@@ -14,7 +14,7 @@ name_sprite = Sprite(name_image);
 name_sprite.SetX((Window.GetWidth() - name_image.GetWidth()) / 2);
 name_sprite.SetY(Window.GetHeight() / 2 + 70);
 
-tag_image = Image.Text("Cascade", 0.12, 0.82, 0.78);
+tag_image = Image.Text("Aurora", 0.12, 0.82, 0.78);
 tag_sprite = Sprite(tag_image);
 tag_sprite.SetX((Window.GetWidth() - tag_image.GetWidth()) / 2);
 tag_sprite.SetY(Window.GetHeight() / 2 + 100);
@@ -35,7 +35,7 @@ pulse = 0;
 
 fun refresh_callback() {
     pulse = pulse + 0.012;
-    if (pulse > 1.0) {
+    if (pulse > 1.2) {
         pulse = 0.0;
     }
     # Indeterminate sweep: 25% wide bar travelling across the track.

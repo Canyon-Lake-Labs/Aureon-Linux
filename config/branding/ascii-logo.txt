@@ -1,5 +1,5 @@
          ▄▄▄▄▄
-      ▄█████████▄        AUREON LINUX 1.0 "Cascade"
+      ▄█████████▄        AUREON LINUX 1.2 "Aurora"
     ▄███▀     ▀███▄      ─────────────────────────────
    ███   ▄▄▄▄▄   ███     Debian 13 · KDE Plasma 6 · Wayland
   ██▀   ███████   ▀██    Canyon Lake Labs

@@ -1,0 +1,3 @@
+# Aureon early OOM defaults. Keep a small reserve so the desktop remains
+# responsive on 2–4 GiB laptops; the kernel OOM killer remains the last resort.
+EARLYOOM_ARGS="-m 5 -s 3 --avoid '(^|/)(init|systemd|Xorg|kwin_wayland|plasmashell)$' --prefer '(^|/)(firefox|chromium|steam|wine.*)$'"

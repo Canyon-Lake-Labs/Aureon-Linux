@@ -1,26 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Aureon Linux wordmark — Canyon Lake Labs. LicenseRef-CLL-2.0. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-label="Aureon Linux">
+<?xml version="1.2" encoding="UTF-8"?>
+<!-- Aureon Linux 1.2 "Aurora" wordmark — Canyon Lake Labs. CC BY-SA 4.0. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="320" viewBox="0 0 980 320" role="img" aria-label="Aureon Linux">
   <defs>
-    <linearGradient id="wmg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#E6EDF3"/>
+    <linearGradient id="text" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F8FAFC"/>
       <stop offset="0.62" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#8FF5EC"/>
+      <stop offset="1" stop-color="#38E1FF"/>
     </linearGradient>
   </defs>
-  <g fill="none">
-    <g transform="translate(40,58) scale(0.36)">
-      <rect x="16" y="16" width="480" height="480" rx="112" fill="#0A0F1A"/>
-      <path d="M104 404 L232 118 C244 92 268 92 280 118 L408 404 L340 404 L300 310 L212 310 L172 404 Z" fill="#1FD1C7"/>
-      <path d="M256 186 L292 276 L220 276 Z" fill="#0A0F1A"/>
-      <circle cx="256" cy="300" r="34" fill="#E8A33D"/>
-      <rect x="120" y="300" width="272" height="7" rx="3.5" fill="#F7E2B4"/>
-    </g>
+  <g transform="translate(36,54) scale(0.40)">
+    <circle cx="256" cy="256" r="248" fill="#05070D"/>
+    <circle cx="256" cy="256" r="236" fill="#08101C"/>
+    <path d="M128 392 C150 206 206 128 256 128 C306 128 362 206 384 392" fill="none" stroke="#38E1FF" stroke-width="54" stroke-linecap="round"/>
+    <path d="M188 392 C200 252 224 196 256 196 C288 196 312 252 324 392" fill="none" stroke="#8B5CF6" stroke-width="10" stroke-linecap="round"/>
+    <path d="M150 316 H362" stroke="#A5F3FC" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="256" cy="316" r="30" fill="#38E1FF"/>
+    <circle cx="256" cy="316" r="12" fill="#FFFFFF"/>
   </g>
-  <text x="250" y="168" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="122" font-weight="700"
-        letter-spacing="18" fill="url(#wmg)">AUREON</text>
-  <text x="256" y="222" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="38" font-weight="500"
-        letter-spacing="26" fill="#1FD1C7">L I N U X</text>
-  <text x="258" y="262" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="20" font-weight="400"
-        letter-spacing="4" fill="#8FA3B8">by Canyon Lake Labs</text>
+  <text x="238" y="170" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="112" font-weight="700"
+        letter-spacing="18" fill="url(#text)">AUREON</text>
+  <text x="244" y="224" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="34" font-weight="500"
+        letter-spacing="24" fill="#38E1FF">L I N U X</text>
+  <text x="246" y="266" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="19"
+        letter-spacing="4" fill="#8A9BB0">1.2  ·  AURORA  ·  CANYON LAKE LABS</text>
 </svg>

@@ -8,7 +8,7 @@
 - **Minor** — features and applications without a base transition.
 - **Patch** — image refreshes, security rollups, installer fixes.
 
-Aureon 1.0 “Cascade” is based on Debian 13 (trixie). Aureon never upgrades the
+Aureon 1.2 “Aurora” is based on Debian 13 (trixie). Aureon never upgrades the
 Debian base release automatically; a base transition requires a deliberate,
 tested release.
 
@@ -45,7 +45,7 @@ aureon update --check
 sudo aureon update --install
 ```
 
-Or use **Update Manager**, or the classic commands:
+Or use **Update Center**, or the classic commands:
 
 ```bash
 sudo apt update
@@ -56,7 +56,7 @@ sudo apt full-upgrade
 `full-upgrade` may install or remove dependencies; read the summary before
 confirming. Reboot after a kernel, Mesa, or NVIDIA update.
 
-## Update Manager
+## Update Center
 
 - **Updates** — list, check, install, full upgrade.
 - **History** — `/var/log/apt/history.log`, rotated logs included.
@@ -70,7 +70,7 @@ confirming. Reboot after a kernel, Mesa, or NVIDIA update.
 
 Release notes live in [release-notes.md](release-notes.md). Security advisories
 are published as GitHub Security Advisories for the affected repository and in
-the release notes. There is no separate CVE feed at 1.0; Debian's security
+the release notes. There is no separate CVE feed at 1.2; Debian's security
 tracker remains authoritative for Debian packages.
 
 ## Pinning and holds
@@ -88,5 +88,5 @@ fixes.
 ## Downgrades
 
 Debian does not guarantee downgrades. Prefer reinstalling the previous version
-from `snapshot.debian.org`, or roll back a Btrfs snapshot. The Update Manager
+from `snapshot.debian.org`, or roll back a Btrfs snapshot. The Update Center
 explains both and never performs an automatic rollback.

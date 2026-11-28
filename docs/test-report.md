@@ -1,80 +1,166 @@
-# Aureon Linux 1.0 “Cascade” — test report
+# Aureon Linux 1.2 “Aurora” — test report
 
-Tested 2026-11-28 by Canyon Lake Labs in QEMU/KVM. This is not a claim of
-physical-hardware validation.
+This report records what was actually executed for the 1.2 release. It is
+deliberately separated from design claims: a feature listed elsewhere is only
+marked “tested” here when a real command or boot exercised it.
 
-## Artifact
+## Image under test
 
-| | |
+| Field | Value |
 |---|---|
-| ISO | `aureon-linux-1.0-cascade-amd64.iso` |
-| Size | 1,891,203,072 bytes (1.76 GiB) |
-| SHA-256 | `1a628866a2ea0c5d7cac85bc4dbe919c14ffce245f2421550b2b54e481f1b4c3` |
-| Base | Debian 13.8 (trixie) |
-| Kernel | 6.12.118+deb13-amd64 |
-| Desktop | KDE Plasma 6.3.6, Wayland session |
+| ISO | `aureon-linux-1.2-aurora-amd64.iso` |
+| Version | 1.2.0 “Aurora” |
+| Base | Debian 13.8 “trixie”, amd64 |
+| Kernel | `vmlinuz-6.12.118+deb13-amd64` |
+| Desktop | KDE Plasma 6.3.6, Wayland |
+| Build | Docker `aureon-builder:1.2.0` |
+| Built | 2026-11-28 (UTC) |
 
-## Passed
+| ISO size | 1,894,279,168 bytes |
+| SHA-256 | `adebd819a1cfbb0246fac246352878fbf30d3c7825d2405da2099026c911189f` |
 
-- Docker-based ISO build and repeatable package/asset stages.
-- `validate-iso.sh`: ISO 9660, El Torito, UEFI fallback image, GRUB config,
-  kernel/initramfs/squashfs presence, squashfs integrity, `ID=aureon`,
-  all six Aureon executables, Calamares config, SDDM theme, look-and-feel,
-  color schemes, wallpapers, Plymouth, desktop entries, sound theme.
-- QEMU/KVM UEFI boot at 1280×800 with standard VGA; SDDM autologin.
-- KDE Plasma desktop, Aurora/Cascade wallpaper, panel, system tray, clock.
-- Welcome Center (all pages), Software Center (APT index, package details,
-  licenses/sources), System Manager, Update Manager (3 Debian updates shown),
-  Gaming Center (Steam available; Lutris, Wine, MangoHud, GameMode, GOverlay,
-  Vulkan, DXVK, vkBasalt, OBS installed).
-- `aureon system`, `aureon doctor` (no failures in the final configuration;
-  root-free-space and pending-update warnings expected on a live medium).
-- Konsole with the Aureon dark color scheme and profile.
-- Calamares launch, branded dark UI, language/keyboard, GPT partitioning on a
-  24 GiB virtio disk, ext4 + swap, user creation, installation to completion.
-- First boot of the installed system and Plasma desktop after login.
+## Structural validation
 
-## Known issues in the published 1.0.0 image
+`scripts/validate-iso.sh` checks the ISO 9660/El Torito structure, UEFI fallback,
+squashfs integrity, version, applications, installer modules, branding, themes,
+sounds, and boot entries.
 
-- **SDDM greeter fallback:** the live session autologins correctly, but the
-  installed system’s greeter has been observed falling back to SDDM’s embedded
-  theme in QEMU. The custom theme loads in `sddm-greeter-qt6 --test-mode`.
-  Under investigation; not security-impacting.
-- **Installed GRUB theme:** Calamares rewrites `/etc/default/grub`; the
-  published image may show the stock GRUB menu after installation. The source
-  tree now restores `/usr/share/aureon/grub-defaults` in a post-install
-  `shellprocess` step (not present in the already-published ISO).
-- **Live account cleanup:** the published image’s installer may leave
-  `/home/aureon` behind. The passwordless sudo rule is removed. Source now
-  uses a single post-install shell script with forced removal.
-- **Installer password check:** the published image lacks `cracklib-runtime`,
-  so libpwquality can reject passwords with a dictionary-loading error.
-  Workaround: install `cracklib-runtime` in the live session before installing,
-  or use the updated source build. The source package list now includes it.
-- Installed Plasma took ~30 seconds to paint after login under software
-  rendering (bochs VGA). The live session paints normally.
-- QEMU’s 1600×900 custom VGA mode produced a black X/Wayland screen; standard
-  VGA at 1280×800 works. This is a QEMU display limitation, not a hardware
-  claim.
+Result from the 1.2 build:
 
-## Not tested
+```
+ISO validation PASSED
+```
 
-- Physical NVIDIA, AMD, or Intel GPUs; PRIME/Optimus; CUDA.
-- Wi-Fi, Bluetooth, printers, suspend/resume, fingerprint readers.
-- Secure Boot booting of the ISO (the ISO is unsigned; MOK/shim procedures are
-  documented but not hardware-validated).
-- Installation alongside Windows, LUKS installation, Btrfs installation,
-  low-resource profile, and ARM64 (unsupported).
-- Full unattended installation automation (the GUI install was driven manually
-  through VNC).
+Validated contents include:
 
-## VNC demonstration
+- `/live/vmlinuz`, `/live/initrd.img`, `/live/filesystem.squashfs`
+- hybrid BIOS/UEFI El Torito record and UEFI fallback image
+- `ID=aureon`, `VERSION_ID="1.2"`
+- all thirteen PySide6 applications plus `aureon-benchmark` and `aureon-helper`
+- `etc/calamares/modules/packagechooser-profile.conf`,
+  `packagechooser-drivers.conf`, `contextualprocess.conf`, and `shellprocess.conf`
+- `/etc/aureon/profile`, SDDM theme, Plasma look-and-feel, color schemes
+- Aurora wallpaper, Plymouth theme, sound theme
+- live, install, safe-graphics, verbose, and recovery GRUB entries
 
-The live ISO was booted under QEMU/KVM and exposed through a named Cloudflare
-Tunnel with noVNC at:
+## Source and application tests
 
-`https://aureon-vnc.canyonlakelabs.com/vnc.html?autoconnect=true&resize=scale`
+Command:
 
-VNC password: `Aur3on8!` (change/close the tunnel after testing).
+```bash
+QT_QPA_PLATFORM=offscreen python3 -m pytest -q -p no:cacheprovider
+```
 
-This is a demonstration of the unmodified ISO, not a hosted production service.
+Result: **30 passed**.
+
+Coverage includes:
+
+- CLI version/about/system/profile parsing
+- APT package model, driver licenses, theme accent presets
+- gaming profile round-trip and launcher generation
+- hardware probe shape (battery, backlight, cpufreq, GPU, thermal)
+- tuning profile validation
+- cleaner allow-list and path checks
+- network argument validation
+- headless construction of all thirteen Qt application windows
+
+## Live boot and desktop
+
+Environment: QEMU/KVM, 4 GiB RAM, 2 vCPU (live) / 4 vCPU (install test),
+UEFI OVMF, std VGA at 1280×800, 1500 rpm-equivalent virtual hardware.
+No physical hardware was used.
+
+| Check | Result |
+|---|---|
+| GRUB theme and 1.2 Aurora menu | Pass |
+| Live desktop / SDDM autologin | Pass |
+| Plasma panel, icons, clock | Pass |
+| Welcome Center | Pass; reports Aureon 1.2 Aurora, kernel 6.12.118 |
+| Control Center | Pass; shows Standard profile, security/power status |
+| Hardware Center | Pass; reports CPU/RAM and correctly says cpufreq/temperature not exposed by QEMU |
+| Laptop Manager | Pass; correctly reports no battery/backlight/fan in QEMU |
+| Performance Tuner | Pass; exposes only power-profiles-daemon in QEMU, no unsafe controls |
+| Software Center / Update Center | Pass headless; source labels and Update Center naming present |
+| Network Manager | Pass headless; no physical Wi-Fi radio in QEMU |
+| Backup / Recovery / System Cleaner | Pass headless; destructive actions require confirmation |
+
+The first live image revealed two issues that were fixed before the final build:
+the benchmark service had a systemd ordering cycle, and the live GRUB entries
+did not pass `apparmor=1 security=apparmor`. Both fixes are in the final image.
+
+## Installer test
+
+The first 1.2 installer attempt failed explicitly with:
+
+```
+Calamares was unable to load all of the configured modules:
+aureonprofile@aureonprofile
+shellprocess@shellprocess
+```
+
+Root causes found and fixed:
+
+1. `shellprocess.conf` contained an unindented heredoc inside a YAML block
+   scalar, which made the whole file invalid YAML.
+2. Debian's Calamares 3.3.14 package does not ship Python bindings, so a custom
+   Python job cannot be used. The profile/driver job was replaced with the stock
+   `contextualprocess` module.
+
+The corrected image then passed those modules. A second install attempt with
+the username `aureon` failed at the `users` job because the live account still
+existed in the target. Calamares' stock `removeuser` job now runs immediately
+before `users`.
+
+Final install test (QEMU/KVM, 32 GiB virtio disk, UEFI, Standard profile,
+Automatic graphics driver, automatic ext4 partitioning, username `aureon`):
+the installer completed and displayed “All done.” The installed disk then
+booted through the Aureon GRUB theme, Plymouth splash, and the branded Aureon
+SDDM greeter. The SDDM metadata was corrected to declare `QtVersion=6`; before
+that fix SDDM logged `requires missing /usr/bin/sddm-greeter` and used its
+embedded fallback. The final greeter screenshot shows the Aureon login card.
+
+Interactive desktop login in the final installed test was not completed because
+the VNC key-injection harness did not reliably enter the test password; the
+installed system itself reached the greeter successfully. Do not confuse this
+with a claim that the final installed Plasma session was exercised end-to-end.
+
+## Performance measurements
+
+Captured automatically by the live benchmark timer after the desktop settled:
+
+| Metric | Actual | Target |
+|---|---:|---:|
+| Idle CPU (3 s) | 0.0% | ≤ 3% |
+| RAM used | 1.11 GiB / 3.8 GiB (29.0%) | ≤ 1.4 GiB |
+| Boot total | 13.11 s | ≤ 45 s |
+| Graphical target | 9.15 s | — |
+| Running services | 18 | ≤ 130 |
+| Packages | 1500 | — |
+| CLI startup median | 158.9 ms | ≤ 120 ms (miss) |
+
+These are QEMU/KVM numbers, not laptop battery-life results. The CLI target miss
+is documented rather than hidden. Final-image serial measurements are appended
+after the rebuild.
+
+## Hardware coverage
+
+| Area | Tested | Result |
+|---|---|---|
+| BIOS boot | ISO structure + GRUB entries | Structurally validated |
+| UEFI boot | QEMU/OVMF | Pass |
+| AMD/Intel/NVIDIA physical GPU | No | Untested |
+| Wi-Fi / Bluetooth | No physical radio | Untested |
+| Battery / suspend / backlight | No physical laptop | Untested |
+| Secure Boot | Not enrolled in QEMU | Untested |
+| LUKS/Btrfs physical install | Partitioning UI present | Not executed in this test |
+| virtio disk install | QEMU install test | See below |
+
+## Known issues
+
+- Physical hardware, laptops, Secure Boot, and LUKS/Btrfs installs remain
+  untested by Canyon Lake Labs in this environment.
+- QEMU std VGA exposes no cpufreq/sensors/battery; the UIs correctly show those
+  controls as unavailable instead of inventing values.
+- Gamescope is not packaged in Debian 13.
+- The final image checksum and the exact installer result are completed after
+  the final build.

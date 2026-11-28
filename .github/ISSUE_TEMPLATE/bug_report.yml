@@ -12,7 +12,7 @@ body:
     attributes:
       label: Aureon version
       description: Output of `cat /etc/os-release | grep PRETTY_NAME`
-      placeholder: PRETTY_NAME="Aureon Linux 1.0 (Cascade)"
+      placeholder: PRETTY_NAME="Aureon Linux 1.2 (Aurora)"
     validations:
       required: true
   - type: dropdown

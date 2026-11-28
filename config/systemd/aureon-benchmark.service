@@ -1,0 +1,14 @@
+[Unit]
+Description=Aureon live benchmark (QEMU/KVM serial capture)
+ConditionPathExists=/run/live/medium
+After=systemd-user-sessions.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/aureon-benchmark --serial /dev/ttyS0
+StandardOutput=journal
+StandardError=journal
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

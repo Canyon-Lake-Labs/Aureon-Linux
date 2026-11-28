@@ -46,6 +46,11 @@ bluez
 bluedevil
 upower
 power-profiles-daemon
+zram-tools
+earlyoom
+rfkill
+ethtool
+iputils-ping
 curl
 wget
 ca-certificates

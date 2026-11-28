@@ -19,10 +19,10 @@ The software repository must be next to `Aureon Linux`, or set
 Outputs in `out/`:
 
 ```
-aureon-linux-1.0-cascade-amd64.iso
-aureon-linux-1.0-cascade-amd64.iso.sha256
-aureon-1.0.0-packages.txt          # full package inventory
-aureon-1.0.0-build-info.json       # versions, kernel, timestamp
+aureon-linux-1.2-aurora-amd64.iso
+aureon-linux-1.2-aurora-amd64.iso.sha256
+aureon-1.2.0-packages.txt          # full package inventory
+aureon-1.2.0-build-info.json       # versions, kernel, timestamp
 repo/                              # signed APT repository metadata + debs
 build.log
 ```
@@ -87,8 +87,8 @@ that are clearly labelled and never published as Stable.
 ## Validation
 
 ```bash
-./scripts/validate-iso.sh out/aureon-linux-1.0-cascade-amd64.iso
-./scripts/qemu-smoke-test.sh out/aureon-linux-1.0-cascade-amd64.iso
+./scripts/validate-iso.sh out/aureon-linux-1.2-aurora-amd64.iso
+./scripts/qemu-smoke-test.sh out/aureon-linux-1.2-aurora-amd64.iso
 ```
 
 `validate-iso.sh` checks the checksum, ISO 9660/El Torito structures, EFI boot
@@ -113,4 +113,4 @@ tests, not a full ISO build, to conserve runner minutes.
 - The Debian base is not snapshot-pinned.
 - ARM64 is not supported.
 - Building without network access requires a pre-populated apt cache and is not
-  documented at 1.0.
+  documented at 1.2.

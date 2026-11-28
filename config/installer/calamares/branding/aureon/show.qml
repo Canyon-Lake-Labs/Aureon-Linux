@@ -33,14 +33,14 @@ Item {
         }
 
         Text {
-            text: "1.0  ·  CASCADE"
-            color: "#1FD1C7"
+            text: "1.2  ·  AURORA"
+            color: "#38E1FF"
             font.family: "Noto Sans"
             font.pixelSize: 16
             font.letterSpacing: 4
         }
 
-        Rectangle { width: 120; height: 3; color: "#1FD1C7"; radius: 1.5 }
+        Rectangle { width: 120; height: 3; color: "#38E1FF"; radius: 1.5 }
 
         Text {
             width: 520
@@ -65,7 +65,7 @@ Item {
         anchors.bottom: parent.bottom
         anchors.margins: 28
         text: "Canyon Lake Labs"
-        color: "#E8A33D"
+        color: "#F0C674"
         font.family: "Noto Sans"
         font.pixelSize: 13
         font.weight: Font.DemiBold

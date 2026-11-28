@@ -56,7 +56,7 @@ rm -rf "$TESTHOME"
 # 1. Visual assets
 ########################################################################
 log "Generating visual assets"
-python3 "$SRC/config/branding/generate-assets.py" --out "$ASSETS"
+python3 "$SRC/config/branding/generate-assets-v2.py" --out "$ASSETS"
 
 # Plymouth bar textures are tiny and generated here so the theme stays
 # self-contained without committing binaries to git.
@@ -69,7 +69,7 @@ out.mkdir(parents=True, exist_ok=True)
 bg = Image.new("RGBA", (360, 6), (36, 50, 68, 255))
 fg = Image.new("RGBA", (96, 6), (0, 0, 0, 0))
 d = ImageDraw.Draw(fg)
-d.rounded_rectangle((0, 0, 95, 5), radius=3, fill=(31, 209, 199, 255))
+d.rounded_rectangle((0, 0, 95, 5), radius=3, fill=(56, 225, 255, 255))
 bg.save(out / "bar-bg.png")
 fg.save(out / "bar-fg.png")
 PY
@@ -199,11 +199,11 @@ install -Dm644 "$ASSETS/logo/aureon-mark.png" "$ROOT/usr/share/icons/hicolor/256
 
 # ---- wallpapers (KDE wallpaper packages) ----
 declare -A WALLS=(
-    [aureon-cascade]="aureon-cascade-dark.png|Aureon Cascade|The default Cascade canyon at dusk"
-    [aureon-cascade-light]="aureon-cascade-light.png|Aureon Cascade Light|A bright canyon morning"
-    [aureon-aurora]="aureon-aurora.png|Aureon Aurora|Teal night sky over the lake"
-    [aureon-canyon]="aureon-canyon.png|Aureon Canyon|Warm gold canyon light"
-    [aureon-minimal]="aureon-minimal.png|Aureon Minimal|Focused mark on obsidian"
+    [aureon-aurora]="aureon-aurora.png|Aureon Aurora|The default Aurora night sky"
+    [aureon-aurora-light]="aureon-aurora-light.png|Aureon Aurora Light|A bright arctic morning"
+    [aureon-nebula]="aureon-nebula.png|Aureon Nebula|Plasma clouds over the observatory"
+    [aureon-quantum]="aureon-quantum.png|Aureon Quantum|Orbital telemetry on obsidian"
+    [aureon-minimal]="aureon-minimal.png|Aureon Minimal|Focused mark on deep space"
 )
 for id in "${!WALLS[@]}"; do
     IFS='|' read -r file name desc <<< "${WALLS[$id]}"
@@ -218,7 +218,7 @@ for id in "${!WALLS[@]}"; do
     "Description": "$desc",
     "Authors": [{"Name": "Canyon Lake Labs"}],
     "License": "LicenseRef-CLL-2.0",
-    "Version": "1.0"
+    "Version": "1.2"
   }
 }
 EOF
@@ -251,7 +251,7 @@ d.rounded_rectangle((46, 96, 466, 170), radius=26, fill=accent)
 img.save(out)
 PY
 }
-make_folder_icon "$ICONROOT/scalable/places/folder.svg.png" "#1F7F7A"
+make_folder_icon "$ICONROOT/scalable/places/folder.svg.png" "#0E8FA8"
 cat > "$ICONROOT/index.theme" <<'EOF'
 [Icon Theme]
 Name=Aureon
@@ -284,8 +284,8 @@ if [[ -d "$ROOT/usr/share/icons/breeze_cursors" ]]; then
     # Recolour the scalable (Wayland) cursors; X11 binaries stay Breeze-shaped.
     if [[ -d "$ROOT/usr/share/icons/Aureon/cursors_scalable" ]]; then
         find "$ROOT/usr/share/icons/Aureon/cursors_scalable" -name '*.svg' -print0 |
-            xargs -0 sed -i -e 's/#3daee9/#1FD1C7/gI' -e 's/#46a7ac/#1FD1C7/gI' \
-                              -e 's/#d4497f/#E8A33D/gI' -e 's/#f67400/#E8A33D/gI' || true
+            xargs -0 sed -i -e 's/#3daee9/#38E1FF/gI' -e 's/#46a7ac/#38E1FF/gI' \
+                              -e 's/#d4497f/#F0C674/gI' -e 's/#f67400/#F0C674/gI' || true
     fi
     cat > "$ROOT/usr/share/icons/Aureon/index.theme" <<'EOF'
 [Icon Theme]
@@ -361,7 +361,14 @@ Theme=com.canyonlakelabs.aureon
 Engine=QML
 EOF
 
-# ---- first-login defaults ----
+# ---- Aureon system markers and first-login defaults ----
+install -d "$ROOT/etc/aureon"
+printf 'standard\n' > "$ROOT/etc/aureon/profile"
+cat > "$ROOT/etc/aureon/README" <<'EOF'
+Aureon installation profile marker.
+Change it from Control Center or with: sudo aureon-helper profile-set standard
+EOF
+
 install -m755 "$SRC/config/kde/first-login/aureon-first-login" "$ROOT/usr/bin/aureon-first-login"
 install -m644 "$SRC/config/kde/first-login/aureon-first-login.desktop" \
     "$ROOT/etc/xdg/autostart/aureon-first-login.desktop"
@@ -413,10 +420,14 @@ for unit in "$SRC"/config/systemd/*.service "$SRC"/config/systemd/*.timer; do
     install -m644 "$unit" "$ROOT/etc/systemd/system/$(basename "$unit")"
 done
 # enable units that ship .wants symlinks in the repo layout
-for unit in aureon-firstboot.service aureon-update-check.timer aureon-gaming-setup.service; do
+for unit in aureon-firstboot.service aureon-update-check.timer aureon-gaming-setup.service aureon-benchmark.timer; do
     [[ -f "$ROOT/etc/systemd/system/$unit" ]] || continue
     chroot "$ROOT" systemctl enable "$unit" >/dev/null 2>&1 || true
 done
+
+# ---- lightweight memory defaults ----
+install -Dm644 "$SRC/config/system/zramswap" "$ROOT/etc/default/zramswap"
+install -Dm644 "$SRC/config/system/earlyoom" "$ROOT/etc/default/earlyoom"
 
 # ---- security defaults ----
 install -d "$ROOT/etc/ufw" "$ROOT/etc/apparmor.d" "$ROOT/etc/sysctl.d" \
@@ -560,7 +571,9 @@ EOF
 log "Finalising live system"
 
 # Enable display manager, networking, audio, portals
-chroot "$ROOT" systemctl enable sddm NetworkManager bluetooth pipewire wireplumber >/dev/null 2>&1 || true
+chroot "$ROOT" systemctl enable sddm NetworkManager bluetooth pipewire wireplumber power-profiles-daemon zramswap earlyoom >/dev/null 2>&1 || true
+# Lightweight boot: do not block on a network wait when NetworkManager is enough.
+chroot "$ROOT" systemctl disable NetworkManager-wait-online.service >/dev/null 2>&1 || true
 chroot "$ROOT" systemctl set-default graphical.target >/dev/null 2>&1 || true
 chroot "$ROOT" systemctl enable systemd-timesyncd >/dev/null 2>&1 || true
 
@@ -639,7 +652,7 @@ EOF
 log "Building hybrid BIOS/UEFI ISO"
 grub-mkrescue -o "$OUT/$ISO_NAME" "$ISOROOT" \
     --modules="part_gpt part_msdos fat ext2 normal linux search search_label all_video gfxterm png" \
-    -- -volid "AUREON_CASCADE" 2>&1 | tail -20
+    -- -volid "AUREON_AURORA" 2>&1 | tail -20
 
 cp -a "$REPO" "$OUT/repo"
 

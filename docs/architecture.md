@@ -27,21 +27,27 @@ line. Plymouth shows the Aureon splash.
 
 ## Installer
 
-Calamares 3.3.14 with the upstream module set (no Debian-specific modules):
+Calamares 3.3.14 with the upstream module set plus one local Python job:
 
 ```
+welcome → locale → keyboard → profile packagechooser → driver packagechooser
+→ partition → users → summary
 partition → mount → unpackfs → machineid → fstab → locale → keyboard →
-localecfg → users → displaymanager → networkcfg → hwclock →
+localecfg → removeuser → users → displaymanager → networkcfg → hwclock →
 services-systemd → bootloader-config → grubcfg → bootloader → packages →
-initramfs → shellprocess → umount
+contextualprocess → initramfs → shellprocess → umount
 ```
 
 - `unpackfs` reads `/run/live/medium/live/filesystem.squashfs`.
 - `partition` supports ext4, Btrfs, LUKS2, swap partitions/files.
 - `bootloader` installs GRUB for UEFI and BIOS.
 - `packages` removes `live-boot` and `calamares` from the target.
+- The stock `contextualprocess` job writes `/etc/aureon/profile` and `/etc/aureon/driver-choice`,
+  removes optional gaming packages for Minimal/Standard, and attempts the
+  opt-in NVIDIA driver install without failing the install on a network error.
 - `shellprocess` deletes the live account, its sudo rule, the live autologin
-  file, and installer-only autostart entries.
+  file, and installer-only autostart entries, then restores the Aureon GRUB and
+  SDDM configuration.
 
 ## Filesystem layout
 
@@ -57,6 +63,7 @@ initramfs → shellprocess → umount
 /usr/share/sddm/themes/aureon
 /usr/share/plymouth/themes/aureon
 /etc/calamares
+/etc/aureon/profile          minimal | standard | gaming
 ```
 
 ## Identity and first boot
@@ -76,11 +83,31 @@ GUI / CLI  ──►  pkexec (installed)  ──►  /usr/libexec/aureon-helper
                                           ├─ apt-get install/remove/upgrade/fix
                                           ├─ driver packages (nvidia, cuda)
                                           ├─ flatpak install/remove/Flathub
-                                          └─ systemctl start/stop for known units
+                                          ├─ backlight/LED, CPU governor/EPP
+                                          ├─ power-profile selection
+                                          ├─ SMART, journal vacuum, APT clean
+                                          ├─ GRUB refresh, initramfs rebuild
+                                          └─ systemctl start/stop/restart for known units
 ```
 
 Arguments are validated; no shell is invoked. The polkit action is
 `org.canyonlakelabs.aureon.helper` and requires administrator authentication.
+
+## Applications and profiles
+
+The `software` repository provides thirteen PySide6 applications and a terminal
+launcher. All privileged writes go through the helper; read-only probes use
+`/sys`, `/proc`, `lspci`, `lsblk`, `smartctl`, `nvidia-smi`, and NetworkManager.
+
+Profiles are package selections plus `/etc/aureon/profile`. The live ISO carries
+the superset; the installer removes gaming packages for Minimal/Standard. Control
+Center and `aureon profile` can change the marker and packages later. A profile
+change never removes core, security, or desktop packages.
+
+Laptop power policy has one owner by default: power-profiles-daemon + upower.
+TLP, tuned, thermald, and auto-cpufreq are detected but not enabled together.
+Performance Tuner captures the pre-change governor/EPP/power profile once and can
+restore it; no tuning profile is applied at boot.
 
 ## Repositories
 
@@ -96,7 +123,7 @@ Arguments are validated; no shell is invoked. The polkit action is
   `/var/lib/aureon/update-status.json`.
 - `unattended-upgrades` applies Debian security updates and Aureon archive
   updates; drivers and Steam are blacklisted from automatic changes.
-- The Update Manager performs explicit full upgrades and never rolls back
+- The Update Center performs explicit full upgrades and never rolls back
   automatically.
 
 ## Why Debian stable

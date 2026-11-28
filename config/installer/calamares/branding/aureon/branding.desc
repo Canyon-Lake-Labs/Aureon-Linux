@@ -9,10 +9,10 @@ windowPlacement: center
 strings:
     productName:         Aureon Linux
     shortProductName:    Aureon
-    version:             1.0
-    shortVersion:        1.0
-    versionedName:       Aureon Linux 1.0 "Cascade"
-    shortVersionedName:  Aureon 1.0
+    version:             1.2
+    shortVersion:        1.2
+    versionedName:       Aureon Linux 1.2 "Aurora"
+    shortVersionedName:  Aureon 1.2
     bootloaderEntryName: Aureon Linux
     productUrl:          https://canyonlakelabs.com/aureon
     supportUrl:          https://github.com/Canyon-Lake-Labs/Aureon-Linux/issues
@@ -36,4 +36,4 @@ style:
    SidebarText:              "#C9D6E2"
    SidebarTextCurrent:       "#FFFFFF"
    SidebarBackgroundCurrent: "#123A44"
-   sidebarTextSelect:        "#1FD1C7"
+   sidebarTextSelect:        "#38E1FF"

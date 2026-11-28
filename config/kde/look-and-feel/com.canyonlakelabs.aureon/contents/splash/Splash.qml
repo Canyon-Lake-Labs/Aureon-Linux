@@ -39,8 +39,8 @@ Rectangle {
 
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: "L I N U X   ·   C A S C A D E"
-            color: "#1FD1C7"
+            text: "L I N U X   ·   A U R O R A"
+            color: "#38E1FF"
             font.family: "Noto Sans"
             font.pixelSize: 12
             font.letterSpacing: 4
@@ -60,7 +60,7 @@ Rectangle {
                 width: 90
                 height: 3
                 radius: 1.5
-                color: "#1FD1C7"
+                color: "#38E1FF"
                 x: 0
 
                 SequentialAnimation on x {
@@ -70,8 +70,8 @@ Rectangle {
                 }
                 SequentialAnimation on opacity {
                     loops: Animation.Infinite
-                    NumberAnimation { from: 0.55; to: 1.0; duration: 900 }
-                    NumberAnimation { from: 1.0; to: 0.55; duration: 900 }
+                    NumberAnimation { from: 0.55; to: 1.2; duration: 900 }
+                    NumberAnimation { from: 1.2; to: 0.55; duration: 900 }
                 }
             }
         }

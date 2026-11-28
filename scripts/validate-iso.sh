@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-CLL-2.0
 # Copyright (c) 2026 Canyon Lake Labs
 # Validate an Aureon ISO without booting it.
-#   ./scripts/validate-iso.sh out/aureon-linux-1.0-cascade-amd64.iso
+#   ./scripts/validate-iso.sh out/aureon-linux-1.2-aurora-amd64.iso
 # Requires: xorriso, squashfs-tools, file, sha256sum. Run inside the build
 # container if the host does not have them.
 set -Eeuo pipefail
@@ -81,6 +81,11 @@ if xorriso -osirrox on -indev "$ISO" -extract /live/filesystem.squashfs "$WORK/f
     else
         bad "os-release is missing or not Aureon"
     fi
+    if unsquashfs -cat "$WORK/fs.squashfs" etc/os-release 2>/dev/null | grep -q 'VERSION_ID="1.2"'; then
+        ok "os-release is version 1.2"
+    else
+        bad "os-release does not identify version 1.2"
+    fi
     for f in \
         usr/bin/aureon \
         usr/bin/aureon-welcome \
@@ -88,16 +93,37 @@ if xorriso -osirrox on -indev "$ISO" -extract /live/filesystem.squashfs "$WORK/f
         usr/bin/aureon-system \
         usr/bin/aureon-updates \
         usr/bin/aureon-gaming \
+        usr/bin/aureon-control-center \
+        usr/bin/aureon-laptop-manager \
+        usr/bin/aureon-hardware-center \
+        usr/bin/aureon-performance-tuner \
+        usr/bin/aureon-network-manager \
+        usr/bin/aureon-backup \
+        usr/bin/aureon-recovery \
+        usr/bin/aureon-system-cleaner \
+        usr/bin/aureon-terminal \
+        usr/bin/aureon-benchmark \
         usr/libexec/aureon-helper \
         etc/calamares/settings.conf \
+        etc/calamares/modules/packagechooser-profile.conf \
+        etc/calamares/modules/packagechooser-drivers.conf \
+        etc/calamares/modules/contextualprocess.conf \
+        etc/calamares/modules/removeuser.conf \
         etc/calamares/branding/aureon/branding.desc \
+        etc/aureon/profile \
+        etc/systemd/system/aureon-benchmark.service \
+        etc/systemd/system/aureon-benchmark.timer \
         usr/share/sddm/themes/aureon/Main.qml \
         usr/share/plasma/look-and-feel/com.canyonlakelabs.aureon/contents/defaults \
         usr/share/color-schemes/AureonDark.colors \
-        usr/share/wallpapers/aureon-cascade/contents/images/3840x2160.png \
+        usr/share/wallpapers/aureon-aurora/contents/images/3840x2160.png \
         usr/share/plymouth/themes/aureon/aureon.script \
         usr/share/applications/aureon-welcome.desktop \
-        usr/share/applications/aureon-gaming.desktop; do
+        usr/share/applications/aureon-gaming.desktop \
+        usr/share/applications/aureon-control-center.desktop \
+        usr/share/applications/aureon-laptop-manager.desktop \
+        usr/share/applications/aureon-hardware-center.desktop \
+        usr/share/applications/aureon-performance-tuner.desktop; do
         if grep -q "squashfs-root/$f$" <<<"$SQUASH_LIST"; then
             ok "rootfs: $f"
         else
@@ -124,6 +150,11 @@ if xorriso -osirrox on -indev "$ISO" -extract /boot/grub/grub.cfg "$WORK/grub.cf
         ok "Aureon live boot entries present"
     else
         bad "GRUB menu entries look wrong"
+    fi
+    if grep -q "Recovery Console" "$WORK/grub.cfg" && grep -q "Safe Graphics" "$WORK/grub.cfg"; then
+        ok "recovery and safe-graphics boot entries present"
+    else
+        bad "recovery/safe-graphics boot entries missing"
     fi
 fi
 

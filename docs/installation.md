@@ -2,11 +2,11 @@
 
 ## 1. Download and verify
 
-Download `aureon-linux-1.0-cascade-amd64.iso` and its `.sha256` file from the
+Download `aureon-linux-1.2-aurora-amd64.iso` and its `.sha256` file from the
 release page. Verify before writing:
 
 ```bash
-sha256sum -c aureon-linux-1.0-cascade-amd64.iso.sha256
+sha256sum -c aureon-linux-1.2-aurora-amd64.iso.sha256
 ```
 
 The ISO is a hybrid image: it boots on UEFI and legacy BIOS systems.
@@ -17,7 +17,7 @@ Use a drive of at least 4 GB. **This erases the drive.**
 
 ```bash
 # Linux — replace /dev/sdX with the USB device, not a partition
-sudo dd if=aureon-linux-1.0-cascade-amd64.iso of=/dev/sdX bs=8M status=progress oflag=sync
+sudo dd if=aureon-linux-1.2-aurora-amd64.iso of=/dev/sdX bs=8M status=progress oflag=sync
 
 # Or use a graphical tool
 sudo apt install mintstick     # then open "USB Image Writer"
@@ -132,7 +132,7 @@ fwupdmgr update
 The live ISO needs about 4 GiB of RAM to run comfortably; the installed system
 runs KDE Plasma on 2 GiB with the low-resource profile.
 
-## Unsupported at 1.0
+## Unsupported at 1.2
 
 - Secure Boot validation on physical hardware (see above).
 - arm64, RISC-V, and 32-bit x86.

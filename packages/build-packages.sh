@@ -99,6 +99,15 @@ build_deb aureon-gaming "$AUREON_VERSION" all \
 build_deb aureon-nvidia "$AUREON_VERSION" all \
   "nvidia-driver, nvidia-smi, nvidia-settings" \
   "NVIDIA proprietary driver metapackage (accepts the NVIDIA EULA)" metapackages
+build_deb aureon-profile-minimal "$AUREON_VERSION" all \
+  "aureon-base, aureon-desktop, aureon-tools, aureon-software-center, aureon-update-manager, firefox-esr" \
+  "Aureon Linux Minimal profile metapackage" metapackages
+build_deb aureon-profile-standard "$AUREON_VERSION" all \
+  "aureon-profile-minimal, aureon-welcome, aureon-control-center, aureon-hardware-center, aureon-laptop-manager, aureon-network-manager, aureon-backup, aureon-recovery, aureon-system-cleaner, aureon-terminal" \
+  "Aureon Linux Standard profile metapackage" metapackages
+build_deb aureon-profile-gaming "$AUREON_VERSION" all \
+  "aureon-profile-standard, aureon-gaming, aureon-gaming-center" \
+  "Aureon Linux Gaming profile metapackage" metapackages
 build_deb aureon-lowresource "$AUREON_VERSION" all \
   "aureon-base, plasma-desktop, kwin-x11, sddm" \
   "Aureon Linux low-resource profile metapackage" metapackages

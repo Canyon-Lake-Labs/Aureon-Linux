@@ -2,7 +2,7 @@
 
 Aureon targets modern x86-64 desktops, laptops, and gaming PCs, plus virtual
 machines. Support is provided by Debian's kernel, firmware, Mesa, and vendor
-drivers; Canyon Lake Labs does not patch hardware support into the kernel at 1.0.
+drivers; Canyon Lake Labs does not patch hardware support into the kernel at 1.2.
 
 ## Baseline
 
@@ -27,20 +27,23 @@ drivers; Canyon Lake Labs does not patch hardware support into the kernel at 1.0
 | NVIDIA | `nvidia-open-kernel-dkms` | Turing (RTX 20xx) and newer |
 | VirtualBox | `vboxvideo` | Basic; 3D acceleration not tested |
 | VMware | `vmwgfx` | Basic |
-| QEMU/KVM | virtio-gpu, std VGA | Tested (Cascade ISO smoke test) |
+| QEMU/KVM | virtio-gpu, std VGA | Tested (Aurora ISO smoke test) |
 | Software | `llvmpipe` / `lavapipe` | Works; slow |
 
 ## What Canyon Lake Labs has actually tested
 
-At the 1.0 release:
+At the 1.2 release:
 
 - ISO generation on Debian 13 inside Docker.
 - ISO structure, hybrid BIOS/UEFI boot records, squashfs integrity, checksums.
-- QEMU/KVM boot with UEFI (OVMF) and BIOS, live desktop reachability, SDDM
-  autologin, Plasma startup, installer launch, and the Aureon applications.
+- QEMU/KVM boot with UEFI (OVMF), live desktop reachability, SDDM autologin,
+  Plasma startup, installer launch, and the Aureon applications.
 - APT, Flatpak detection, and the `aureon` CLI inside the built root filesystem.
+- v1.2 additions are tested in the build/test report: profile parsing, helper
+  whitelist rejection, application headless startup, and the live benchmark
+  service. Physical hardware results are still required.
 
-**Not tested on physical hardware by Canyon Lake Labs at 1.0:** NVIDIA GPUs,
+**Not tested on physical hardware by Canyon Lake Labs at 1.2:** NVIDIA GPUs,
 AMD GPUs, Intel GPUs, Wi-Fi cards, Bluetooth, printers, suspend/resume, Secure
 Boot, and firmware updates. Do not treat the matrix above as a guarantee.
 Community reports are essential; open an issue with `lspci -nnk`, `aureon
@@ -67,17 +70,16 @@ doctor`, and `dmesg`.
 `fwupdmgr get-devices` and `fwupdmgr update` for supported firmware. Firmware
 updates carry real risk; read the vendor notes first.
 
-## Low-resource profile
+## Profiles
 
-The `aureon-lowresource` metapackage installs a lighter Plasma set and X11
-session. For very old hardware, consider:
+The installer offers **Minimal**, **Standard**, and **Gaming**. Minimal keeps
+the Plasma desktop, audio, networking, browser, and essential tools. Standard
+adds the original management applications. Gaming adds MangoHud, GameMode,
+Lutris, Wine, and OBS; Steam is still opt-in.
 
-```bash
-sudo apt install aureon-lowresource
-```
-
-and disable desktop effects in System Settings → Desktop & Wallpaper/Compositor.
-The standard KDE desktop remains usable on 2 GiB with effects reduced.
+The older `aureon-lowresource` metapackage installs a lighter Plasma set and X11
+session for very old hardware. On 2 GiB systems, zram and earlyoom are enabled
+and compositor blur/contrast are off by default.
 
 ## Reporting hardware
 

@@ -5,7 +5,7 @@
 Unattended-Upgrade::Origins-Pattern {
         "origin=Debian,codename=${distro_codename},label=Debian-Security";
         "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
-        "origin=Aureon Linux,codename=cascade,label=Aureon Linux";
+        "origin=Aureon Linux,codename=aurora,label=Aureon Linux";
 };
 
 Unattended-Upgrade::Package-Blacklist {

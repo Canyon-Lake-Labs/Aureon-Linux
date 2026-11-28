@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aureon Linux — Clarity. Performance. Freedom.</title>
-<meta name="description" content="Aureon Linux 1.0 Cascade: a Debian-based KDE Plasma desktop with a curated gaming stack, original tools, and honest proprietary support. Published by Canyon Lake Labs.">
+<meta name="description" content="Aureon Linux 1.2 Aurora: a Debian-based KDE Plasma desktop with a curated gaming stack, original tools, and honest proprietary support. Published by Canyon Lake Labs.">
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" href="assets/aureon-mark.svg" type="image/svg+xml">
 </head>
@@ -34,15 +34,15 @@
     <h1>AUREON <span>LINUX</span></h1>
     <p class="tagline">Clarity. Performance. Freedom.</p>
     <p class="lede">
-      A Debian-based desktop that is quiet where it should be and capable where it
-      matters. KDE Plasma 6, a real gaming stack, and tools written for this system —
-      not reskinned defaults.
+      A lighter, faster Debian desktop for laptops and gaming PCs. KDE Plasma 6,
+      three installation profiles, real hardware controls, and an original software
+      suite — not a reskinned default.
     </p>
     <div class="badges">
-      <span>Version 1.0</span><span>Codename Cascade</span><span>Debian 13</span><span>Plasma 6</span><span>amd64</span>
+      <span>Version 1.2</span><span>Codename Aurora</span><span>Debian 13</span><span>Plasma 6</span><span>amd64</span>
     </div>
     <div class="cta">
-      <a class="btn primary" href="#download">Download 1.0</a>
+      <a class="btn primary" href="#download">Download 1.2</a>
       <a class="btn" href="https://github.com/Canyon-Lake-Labs/Aureon-Linux/tree/main/docs/installation.md">Installation guide</a>
     </div>
   </div>
@@ -60,24 +60,28 @@
         adds a signed, additive archive — never forks of shared libraries.</p>
       </article>
       <article>
-        <h3>Plasma 6, considered</h3>
-        <p>Wayland by default with an X11 fallback. Dark by default, light when you want
-        it, seven accent colors, five wallpapers, and a panel that stays out of the way.</p>
+        <h3>Light by design</h3>
+        <p>Wayland by default, faster animations, no decorative compositor effects,
+        zram and early-OOM protection on low-memory machines, and a 200 MiB journal cap.
+        Security features stay on.</p>
       </article>
       <article>
         <h3>Games without ceremony</h3>
-        <p>MangoHud, GameMode, Vulkan, DXVK, Wine, Lutris, and OBS are ready. Steam,
-        Heroic, Bottles, and Discord are one deliberate click away.</p>
+        <p>The Gaming profile adds MangoHud, GameMode, Vulkan, DXVK, Wine, Lutris, and
+        OBS. Steam, Heroic, Bottles, and Discord remain deliberate opt-ins from Gaming
+        Center; the KDE desktop always stays available.</p>
       </article>
       <article>
         <h3>Drivers told honestly</h3>
-        <p>AMD and Intel use open Mesa drivers. NVIDIA is opt-in from Debian non-free,
-        with the license, Secure Boot implications, and reboot shown before install.</p>
+        <p>AMD and Intel use open Mesa drivers. NVIDIA is opt-in from Debian non-free
+        during installation, with the license, network requirement, Secure Boot
+        implications, and reboot shown before install.</p>
       </article>
       <article>
-        <h3>Original tools</h3>
-        <p>Welcome Center, Software Center, System Manager, Update Manager, Gaming
-        Center, and the <code>aureon</code> CLI. Real backends, no fake buttons.</p>
+        <h3>Laptop-first hardware</h3>
+        <p>Laptop Manager reports real battery health, brightness, keyboard backlight,
+        radios, thermals, and fan sensors. Hardware Center covers CPU, GPU, storage,
+        SMART, and memory; Performance Tuner only exposes interfaces the kernel declares.</p>
       </article>
       <article>
         <h3>Security by default</h3>
@@ -107,7 +111,7 @@
       <div class="bar"><i></i><i></i><i></i><span>aureon</span></div>
       <pre><span class="dim">$</span> aureon system
 <span class="teal">System</span>
-  Distribution   Aureon Linux 1.0 (Cascade)
+  Distribution   Aureon Linux 1.2 (Aurora)
   Kernel         6.12.x-amd64
   CPU            AMD Ryzen 5 · 6C/12T
   Memory         7.2 GiB / 16.0 GiB
@@ -126,13 +130,13 @@
 
 <section class="band alt" id="download">
   <div class="wrap">
-    <h2>Download Aureon Linux 1.0 “Cascade”</h2>
+    <h2>Download Aureon Linux 1.2 “Aurora”</h2>
     <p class="sub">amd64 · hybrid BIOS/UEFI · live desktop with Calamares installer ·
     approximately 2–3 GB</p>
     <div class="download-grid">
       <div class="dl-card">
         <h3>ISO image</h3>
-        <p><code>aureon-linux-1.0-cascade-amd64.iso</code></p>
+        <p><code>aureon-linux-1.2-aurora-amd64.iso</code></p>
         <a class="btn primary" href="https://github.com/Canyon-Lake-Labs/Aureon-Linux/releases">Get the release</a>
         <p class="fine">Verify the SHA-256 checksum before writing. Release assets may be
         split into parts if the image exceeds GitHub's per-file limit.</p>
@@ -162,9 +166,10 @@
     <tr><th>Desktop</th><td>KDE Plasma 6.3 · Wayland default · X11 fallback</td></tr>
     <tr><th>Kernel</th><td>Linux 6.12 LTS (Debian)</td></tr>
     <tr><th>Audio</th><td>PipeWire + WirePlumber</td></tr>
-    <tr><th>Installer</th><td>Calamares 3.3 · ext4/Btrfs/XFS · LUKS2 · UEFI/BIOS</td></tr>
+    <tr><th>Installer</th><td>Calamares 3.3 · Minimal/Standard/Gaming · driver opt-in · ext4/Btrfs/XFS · LUKS2 · UEFI/BIOS</td></tr>
     <tr><th>Packages</th><td>APT + dpkg · optional Flatpak/Flathub</td></tr>
-    <tr><th>Publisher</th><td>Canyon Lake Labs</td></tr>
+    <tr><th>Original apps</th><td>Control Center, Laptop Manager, Hardware Center, Performance Tuner, Network Manager, Backup, Recovery, System Cleaner, Software Center, Update Center, Gaming Center</td></tr>
+  <tr><th>Publisher</th><td>Canyon Lake Labs</td></tr>
   </table>
 </section>
 

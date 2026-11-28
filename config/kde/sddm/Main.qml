@@ -20,7 +20,7 @@ Rectangle {
         gradient: Gradient {
             GradientStop { position: 0.0; color: "#B3060B14" }
             GradientStop { position: 0.55; color: "#66060B14" }
-            GradientStop { position: 1.0; color: "#CC060B14" }
+            GradientStop { position: 1.2; color: "#CC060B14" }
         }
     }
 
@@ -49,8 +49,8 @@ Rectangle {
                 font.letterSpacing: 7
             }
             Text {
-                text: "LINUX 1.0  ·  CASCADE"
-                color: "#1FD1C7"
+                text: "LINUX 1.2  ·  AURORA"
+                color: "#38E1FF"
                 font.family: "Noto Sans"
                 font.pixelSize: 10
                 font.letterSpacing: 3
@@ -98,7 +98,7 @@ Rectangle {
                 radius: 9
                 color: "#141F2E"
                 border.width: 1
-                border.color: userInput.activeFocus ? "#1FD1C7" : "#243244"
+                border.color: userInput.activeFocus ? "#38E1FF" : "#243244"
 
                 Text {
                     anchors.left: parent.left
@@ -118,7 +118,7 @@ Rectangle {
                     anchors.rightMargin: 14
                     verticalAlignment: TextInput.AlignVCenter
                     color: "#E6EDF3"
-                    selectionColor: "#1FD1C7"
+                    selectionColor: "#38E1FF"
                     selectedTextColor: "#061014"
                     font.family: "Noto Sans"
                     font.pixelSize: 14
@@ -134,7 +134,7 @@ Rectangle {
                 radius: 9
                 color: "#141F2E"
                 border.width: 1
-                border.color: passInput.activeFocus ? "#1FD1C7" : "#243244"
+                border.color: passInput.activeFocus ? "#38E1FF" : "#243244"
 
                 Text {
                     anchors.left: parent.left
@@ -154,7 +154,7 @@ Rectangle {
                     anchors.rightMargin: 14
                     verticalAlignment: TextInput.AlignVCenter
                     color: "#E6EDF3"
-                    selectionColor: "#1FD1C7"
+                    selectionColor: "#38E1FF"
                     selectedTextColor: "#061014"
                     font.family: "Noto Sans"
                     font.pixelSize: 14
@@ -180,7 +180,7 @@ Rectangle {
                 Layout.fillWidth: true
                 height: 44
                 radius: 9
-                color: loginMouse.pressed ? "#18B3A9" : (loginMouse.containsMouse ? "#3FE0D6" : "#1FD1C7")
+                color: loginMouse.pressed ? "#1CB6D6" : (loginMouse.containsMouse ? "#7DEFFF" : "#38E1FF")
 
                 Text {
                     anchors.centerIn: parent

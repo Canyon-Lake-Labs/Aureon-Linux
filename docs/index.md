@@ -11,7 +11,8 @@ Aureon Linux 1.2 “Aurora” — published by Canyon Lake Labs.
 | [AMD](amd.md) | amdgpu, Mesa, RADV, Vulkan |
 | [Intel](intel.md) | i915/xe, Mesa, ANV, hardware video |
 | [Updates](updates.md) | Channels, automatic security updates, rollback |
-| [Repositories](repositories.md) | Debian, the signed Aureon archive, Flathub, pinning |
+| [Repositories](repositories.md) | Debian, signed Aureon archive, Cloudflare CDN, Flathub, pinning |
+| [CDN](cdn.md) | Self-hosted signed APT/ISO mirror behind Cloudflare Tunnel |
 | [Security](security.md) | AppArmor, firewall, LUKS, Flatpak, privacy, reporting |
 | [Troubleshooting](troubleshooting.md) | Boot, graphics, audio, network, package repair |
 | [Installer](installer.md) | Calamares flow, profiles, driver opt-in, post-install cleanup |

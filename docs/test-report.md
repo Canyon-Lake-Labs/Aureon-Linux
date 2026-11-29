@@ -240,8 +240,8 @@ after the rebuild.
 | Field | Value |
 |---|---|
 | ISO | `aureon-linux-1.3-delfino-amd64.iso` |
-| Size | 1,998,815,232 bytes |
-| SHA-256 | `6b6fce3bf31a5b21110bd2eb9995f6b4273446acd9be4a966e5655ea319e36ab` |
+| Size | 2,000,240,640 bytes |
+| SHA-256 | `de4cd126aead65d722008409c1b15827fd7d598d38ffb62b3fbdd46f6013b8d8` |
 | Validation | PASSED (`scripts/validate-iso.sh`) |
 
 The validation now checks the eight-theme catalog, Theme Manager, Accounts
@@ -261,7 +261,8 @@ desktop entry, Delfino wallpaper, and the Gemini Lake SOF compatibility link.
 | SDDM account selection | PASSED with a regular test user: account card, password field, session name, Other user, power controls |
 | Plymouth startup | `plymouth-start.service` reported active/success and theme `aureon` selected; the VNC console did not capture the graphical splash frame |
 | Audio/network services | `wpa_supplicant`, NetworkManager and accounts-daemon started in the live boot |
-| Automated tests | 92 passed in the builder container with the full theme catalog mounted |
+| Network diagnostics | PASSED: `aureon network diagnose` reports connected/NetworkManager PASS; no Wi-Fi hardware is expected in QEMU |
+| Automated tests | 93 passed in the builder container with the full theme catalog mounted |
 
 ### Not verified
 

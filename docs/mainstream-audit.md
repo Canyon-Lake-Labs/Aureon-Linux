@@ -6,7 +6,7 @@ Source of truth: the verified-facts file prepared for this audit. Licenses below
 
 ## Action tags
 
-- `[DIRECT_MIT_USE]`: permissively licensed (Apache-2.0 only in this set). Direct use is allowed, subject to the obligations below. The tag name is a project convention. The actual license is Apache-2.0, not MIT.
+- `[DIRECT_MIT_USE]`: permissively licensed and cleared for direct use, subject to attribution obligations. No repository in this pass qualifies. The tag name is a project convention; an actual direct-use item would be licensed under its stated permissive license, not necessarily MIT.
 - `[CLEAN_ROOM_MIRROR]`: copyleft (GPL, AGPL, LGPL, CC-BY-SA). Do not copy code, themes, icons, configs, or text. Aureon re-implements the observed behavior from original specifications (see `clean-room-specs.md`).
 
 ## Verified repositories
@@ -34,7 +34,7 @@ Source of truth: the verified-facts file prepared for this audit. Licenses below
 | Kali Linux: https://gitlab.com/kalilinux/packages/kali-themes | Theme package | GPL-3.0+ | [CLEAN_ROOM_MIRROR] |
 | Kali Linux: https://gitlab.com/kalilinux/packages/kali-meta | Metapackage structure | GPL-3.0+ | [CLEAN_ROOM_MIRROR] |
 | Kali Linux: https://gitlab.com/kalilinux/build-scripts/kali-installer | Installer build scripts | GPL-2.0 | [CLEAN_ROOM_MIRROR] |
-| MX Linux: https://github.com/MX-Linux/mx-installer | GUI installer | Apache-2.0 | [DIRECT_MIT_USE] |
+| MX Linux: https://github.com/MX-Linux/mx-installer | GUI installer | Apache-2.0 (`LICENSE`/`NOTICE`) but GPL-2+ in `debian/copyright`; mixed/conflicting | [CLEAN_ROOM_MIRROR] |
 | MX Linux: https://github.com/MX-Linux/mx-tools | Configuration tools | GPL-3.0 | [CLEAN_ROOM_MIRROR] |
 | MX Linux: https://github.com/MX-Linux/build-iso-mx | ISO build system | GPL-3.0 | [CLEAN_ROOM_MIRROR] |
 | MX Linux: https://github.com/MX-Linux/plasma-look-and-feel-theme-mx | Plasma look-and-feel | GPL-3.0 | [CLEAN_ROOM_MIRROR] |
@@ -42,7 +42,7 @@ Source of truth: the verified-facts file prepared for this audit. Licenses below
 | Debian: https://salsa.debian.org/live-team/live-build | Live build | GPL-3+ | [CLEAN_ROOM_MIRROR] |
 | Debian: https://salsa.debian.org/installer-team/debian-installer | Installer build system | GPL-2+ | [CLEAN_ROOM_MIRROR] |
 
-Row count: 28 (1 `[DIRECT_MIT_USE]`, 27 `[CLEAN_ROOM_MIRROR]`).
+Row count: 28 (0 `[DIRECT_MIT_USE]`, 28 `[CLEAN_ROOM_MIRROR]`). No component in this pass is cleared for direct use.
 
 Debian's Salsa instance is the authoritative source. GitHub mirrors of Debian projects are not.
 
@@ -63,17 +63,27 @@ The welcome/first-run area (spec G) is written purely from observable behavior o
 
 ## Direct-use obligations
 
-The only direct-use repository is MX-Linux/mx-installer (Apache-2.0). If Aureon incorporates any of it:
+**No repository in this pass is cleared for direct use.** The apparent
+Apache-2.0 candidate, MX-Linux/mx-installer, is not clean enough to import:
 
-1. **License text.** Ship a copy of the Apache-2.0 license with the incorporated files.
-2. **NOTICE.** If the upstream repository contains a NOTICE file, carry its attribution content forward in Aureon's own NOTICE file, in whatever location Aureon's distribution uses for third-party notices. Retain all copyright, patent, trademark, and attribution notices in the source files.
-3. **Modified-file notices.** Every file Aureon changes must carry a prominent notice stating that it was changed, by whom, and when.
-4. **Separation from CLL-2.0.** Incorporated Apache-2.0 files keep their own license header and are not relicensed to CLL-2.0. Aureon-authored additions may be CLL-2.0, and the boundary must be clear per file.
-5. **Exact integration files.** None has been selected. Before any import, record the upstream commit, the file list, and the per-file license headers in a tracking note. This audit does not claim anything has been imported.
-6. **No GPL contamination.** mx-installer must be checked for vendored or linked GPL code, including bundled helper scripts, translations, and assets. Anything under a different license is excluded from the import and mirrored clean-room instead. No GPL code may be copied from any other MX Linux, Ubuntu, Mint, Pop!_OS, elementary, Zorin, Kali, or Debian repo into the same files. This includes mx-tools and build-iso-mx, which share the MX organization but are GPL-3.0.
-7. **Trademarks.** Apache-2.0 grants no trademark rights. Remove or replace MX Linux names and branding.
+- Its top-level `LICENSE` and `NOTICE` say Apache-2.0.
+- Its `debian/copyright` says GPL-2 or later.
+- It also contains a `MEPIS_Collective_Work_License` file.
+- The Apache-2.0 and GPL-2+ statements cannot both be assumed to cover the
+  same files. Until the copyright holder clarifies the per-file licensing,
+  Aureon treats the whole repository as clean-room only.
 
-## What Aureon should adopt
+Therefore no exact files are selected for import. If a future written
+clarification clears a specific commit, the import would need a per-file audit
+of `LICENSE`, `NOTICE`, `debian/copyright`, `MEPIS_Collective_Work_License`,
+and every source/header before any file is copied. The default remains: do not
+import it.
+
+No GPL, AGPL, LGPL, or CC-BY-SA code, themes, icons, configuration, or text may
+enter CLL-licensed files. Debian packages are installed unmodified as the base
+OS foundation, with versions recorded in the package manifest.
+
+## What Aureon should adopt## What Aureon should adopt
 
 Each item is a behavior idea only. Aureon implements it from its own specification, not from the cited project's implementation.
 

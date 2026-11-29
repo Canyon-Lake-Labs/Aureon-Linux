@@ -4,6 +4,8 @@ Branch (both repositories): `aureon-linux-1.3-delfino`
 
 Status: `TODO` · `IN PROGRESS` · `REVIEW` · `BLOCKED` · `DONE`
 
+Current target: **1.3.1-beta1**. All eight themes and all 13 variants were applied in QEMU and captured at 1280x800; verification records and badges are in the beta build.
+
 ## Ownership
 
 | Area | Owner |
@@ -28,10 +30,10 @@ Status: `TODO` · `IN PROGRESS` · `REVIEW` · `BLOCKED` · `DONE`
 |---|---|---|---|
 | 1.1 | 8-theme catalog and generated assets | Claude | IN PROGRESS |
 | 1.2 | Apply/restore/import/export backend | Claude | IN PROGRESS |
-| 1.3 | Theme Manager GUI and package | Claude | IN PROGRESS |
-| 1.4 | Theme unit/offscreen tests | Claude | IN PROGRESS |
-| 1.5 | Build-time theme installation | DeepSeek | TODO |
-| 1.6 | First-login default Aureon Aero application | DeepSeek | TODO |
+| 1.3 | Theme Manager GUI and package | Claude | DONE |
+| 1.4 | Theme unit/offscreen tests | Claude | DONE (112 suite) |
+| 1.5 | Build-time theme installation | DeepSeek | DONE |
+| 1.6 | First-login default Aureon Aero application | DeepSeek | DONE |
 
 ## Phase 2 — boot, login, accounts
 
@@ -43,7 +45,7 @@ Status: `TODO` · `IN PROGRESS` · `REVIEW` · `BLOCKED` · `DONE`
 | 2.4 | SDDM account selector, Other User, show password, session selector | DeepSeek | DONE |
 | 2.5 | KDE user manager package and Control Center entry | DeepSeek | DONE |
 | 2.6 | Autologin remains explicit/off by default | DeepSeek | DONE |
-| 2.7 | QEMU SDDM account-selection test | DeepSeek | TODO |
+| 2.7 | QEMU SDDM account-selection test | DeepSeek | DONE |
 
 ## Phase 3 — hardware and services
 
@@ -69,12 +71,12 @@ Status: `TODO` · `IN PROGRESS` · `REVIEW` · `BLOCKED` · `DONE`
 
 | # | Task | Owner | Status |
 |---|---|---|---|
-| 5.1 | Package manifest validation | DeepSeek | TODO |
-| 5.2 | Build 1.3.0 ISO | DeepSeek | TODO |
-| 5.3 | ISO structure validation | DeepSeek | TODO |
-| 5.4 | QEMU live desktop and theme switching | DeepSeek | TODO |
-| 5.5 | QEMU installer regression | DeepSeek | TODO |
-| 5.6 | Document tested vs untested | DeepSeek | TODO |
+| 5.1 | Package manifest validation | DeepSeek | DONE |
+| 5.2 | Build 1.3.1-beta1 ISO | DeepSeek | DONE |
+| 5.3 | ISO structure validation | DeepSeek | DONE |
+| 5.4 | QEMU live desktop and all 13 theme variants | DeepSeek | DONE |
+| 5.5 | QEMU installer regression | DeepSeek | TODO (not re-run for beta) |
+| 5.6 | Document tested vs untested | DeepSeek | DONE |
 
 ## Known limits
 

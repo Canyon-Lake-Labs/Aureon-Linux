@@ -6,7 +6,6 @@
 live-boot
 live-tools
 systemd-sysv
-systemd-timesyncd
 dbus
 locales
 console-setup

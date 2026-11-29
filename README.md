@@ -43,10 +43,14 @@ security rollups. Every release carries a lake-inspired codename — Delfino is 
 
 - **A coherent identity** — one palette, one logo system, GRUB, Plymouth, SDDM, Plasma,
   wallpapers, sounds, cursors, icons, installer, and documentation designed together.
-- **Delfino experiences** — eight selectable desktop experiences built on Plasma 6:
-  Aureon XP, Aureon 7 (default Aero), Aureon 10, Aureon 11, three Ubuntu-inspired
-  layouts, and the native Aureon KDE fallback. Each changes panels, launcher,
-  window decoration, colours, icons, cursors, sounds, wallpaper and effects.
+- **Delfino experiences** — eight selectable Plasma 6 experiences, with
+  **Aureon KDE as the default and flagship**: Aureon XP, Aureon 7, Aureon 10,
+  Aureon 11, three Ubuntu-inspired layouts, and Aureon KDE. Each changes panels,
+  launcher, window decoration, colours, icons, cursors, sounds, wallpaper and
+  effects.
+- **Optional real sessions** — Xfce 4 and an Ubuntu-style GNOME session can be
+  installed from Theme Manager. They are separate Debian sessions selected at
+  SDDM, not fake Plasma layouts, and KDE remains the default.
 - **A real desktop** — Plasma 6 on Wayland with PipeWire, WirePlumber, NetworkManager,
   portal integration, and an X11 fallback session.
 - **Gaming without compromise** — MangoHud, GameMode, GOverlay, Vulkan tools, DXVK,
@@ -115,6 +119,7 @@ To validate an ISO:
 | Installation | [docs/installation.md](docs/installation.md) |
 | Getting started | [docs/getting-started.md](docs/getting-started.md) |
 | Delfino themes | [docs/delfino.md](docs/delfino.md) |
+| Desktop sessions | [docs/sessions.md](docs/sessions.md) |
 | Gaming | [docs/gaming.md](docs/gaming.md) |
 | NVIDIA | [docs/nvidia.md](docs/nvidia.md) |
 | AMD | [docs/amd.md](docs/amd.md) |

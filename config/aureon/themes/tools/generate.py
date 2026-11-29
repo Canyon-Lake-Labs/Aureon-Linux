@@ -23,8 +23,8 @@ from definitions import THEMES  # noqa: E402
 
 ROOT = HERE.parent
 VERSION = "1.3.0"
-START_KIND = {"xp": "pill", "7": "orb", "10": "grid", "11": "round",
-              "ubuntu": "dots", "ubuntu-unity": "ring", "ubuntu-classic": "gear", "kde": "ring"}
+START_KIND = {"xp": "pill", "7": "orb", "10": "tiles", "11": "petal",
+              "ubuntu": "dots", "ubuntu-unity": "hex", "ubuntu-classic": "gear", "kde": "hex"}
 PINNED = ["applications:systemsettings.desktop", "applications:org.kde.dolphin.desktop",
           "applications:firefox-esr.desktop", "applications:aureon-software.desktop"]
 PLACES = ["file:///$HOME", "file:///$HOME/Documents", "file:///$HOME/Downloads",
@@ -62,11 +62,11 @@ def build(tid, t):
         sn = scheme_name(t, vid)
         write(d / "colors" / f"{sn}.colors", assets.colors_file(sn, p))
         wp = d / "wallpapers" / f"{vid}.svg"
-        write(wp, assets.wallpaper_svg(tid + vid, p))
+        write(wp, assets.wallpaper_svg(tid, p))
         render_png(wp, wp.with_suffix(".png"), 1920, 1080)
         write(d / "icons" / f"start-{vid}.svg", assets.start_icon_svg(p, START_KIND[tid]))
         pv = d / "previews" / f"{vid}.svg"
-        write(pv, assets.preview_svg(t, vid, p))
+        write(pv, assets.preview_svg(tid, t, vid, p))
         render_png(pv, pv.with_suffix(".png"), 640, 360)
         dt = f"aureon-{tid}-{vid}"
         write(d / "plasma/desktoptheme" / dt / "metadata.json", json.dumps({
@@ -106,7 +106,7 @@ def build(tid, t):
         "schema": 1, "id": tid, "name": t["name"], "family": t["family"], "order": t["order"],
         "version": VERSION, "license": "LicenseRef-CLL-2.0", "author": "Canyon Lake Labs",
         "description": t["description"], "resource_level": t["resource"],
-        "default": tid == "7",
+        "default": tid == "kde",
         "default_variant": t["default_variant"], "variants": variants,
         "requires": {
             "tools": ["kwriteconfig6", "kreadconfig6", "plasma-apply-colorscheme",
@@ -140,24 +140,17 @@ def build(tid, t):
             "config": [dict(file=f, group=g, key=k, value=v) for f, g, k, v in cfg],
         },
     }
-    live_variants = []
-    for vid, v in theme["variants"].items():
-        live = d / "previews" / f"live-{vid}.png"
-        if live.is_file():
-            v["preview"] = f"previews/{live.name}"
-            v["preview_kind"] = "qemu-live-screenshot"
-            live_variants.append(vid)
-    if live_variants and len(live_variants) == len(theme["variants"]):
-        theme["verification"] = {
-            "status": "live-tested",
-            "tested_on": "2026-11-29",
-            "environment": "QEMU/KVM, 4 vCPU, 4 GiB RAM, 1280x800 VNC, Plasma 6 Wayland",
-            "variants": live_variants,
-            "notes": ("Captured from a running live Aureon Delfino Plasma session in QEMU. "
-                      "The screenshot is a real desktop capture, not an illustration. "
-                      "It was recorded on the pre-beta development image; the same theme "
-                      "code is included in 1.3.1-beta2. Physical hardware is not covered."),
-        }
+    # The live-*.png captures predate the visual refresh. They stay on disk as
+    # historical references but are neither shipped as the preview nor certified.
+    theme["verification"] = {
+        "status": "partial",
+        "tested_on": "2026-11-29",
+        "environment": "Generator output only; QEMU/KVM Plasma 6 captures predate this redesign",
+        "variants": list(theme["variants"]),
+        "notes": ("Visual refresh not yet captured. Previews are generated Aureon illustrations, "
+                  "not screenshots. Fresh QEMU captures are needed before this theme can be "
+                  "marked live-tested; earlier live-*.png files are historical only."),
+    }
     write(d / "theme.json", json.dumps(theme, indent=2) + "\n")
 
 

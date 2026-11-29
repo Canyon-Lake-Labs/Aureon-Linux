@@ -89,7 +89,7 @@ ForegroundVisited=155,89,182
 
 [Colors:Header]
 BackgroundAlternate=202,212,226
-BackgroundNormal=40,80,120
+BackgroundNormal=22,58,104
 DecorationFocus=51,153,255
 DecorationHover=122,189,255
 ForegroundActive=42,114,188
@@ -102,7 +102,7 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Header][Inactive]
-BackgroundNormal=127,152,179
+BackgroundNormal=118,141,171
 ForegroundNormal=100,110,125
 
 [WM]

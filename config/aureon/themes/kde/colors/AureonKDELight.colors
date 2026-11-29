@@ -4,16 +4,16 @@ Name=AureonKDELight
 shadeSortColumn=true
 
 [Colors:Button]
-BackgroundAlternate=225,229,235
-BackgroundNormal=228,234,242
+BackgroundAlternate=225,230,236
+BackgroundNormal=228,236,244
 DecorationFocus=0,140,170
 DecorationHover=89,180,200
-ForegroundActive=6,107,132
-ForegroundInactive=100,115,130
+ForegroundActive=5,107,132
+ForegroundInactive=100,118,134
 ForegroundLink=0,120,204
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
-ForegroundNormal=20,30,42
+ForegroundNormal=18,30,44
 ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
@@ -23,7 +23,7 @@ BackgroundNormal=0,140,170
 DecorationFocus=0,140,170
 DecorationHover=89,180,200
 ForegroundActive=76,174,196
-ForegroundInactive=100,115,130
+ForegroundInactive=100,118,134
 ForegroundLink=0,120,204
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
@@ -32,16 +32,16 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Tooltip]
-BackgroundAlternate=225,229,235
-BackgroundNormal=241,244,248
+BackgroundAlternate=225,230,236
+BackgroundNormal=241,245,249
 DecorationFocus=0,140,170
 DecorationHover=89,180,200
-ForegroundActive=6,107,132
-ForegroundInactive=100,115,130
+ForegroundActive=5,107,132
+ForegroundInactive=100,118,134
 ForegroundLink=0,120,204
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
-ForegroundNormal=20,30,42
+ForegroundNormal=18,30,44
 ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
@@ -50,36 +50,36 @@ BackgroundAlternate=243,244,244
 BackgroundNormal=255,255,255
 DecorationFocus=0,140,170
 DecorationHover=89,180,200
-ForegroundActive=6,107,132
-ForegroundInactive=100,115,130
+ForegroundActive=5,107,132
+ForegroundInactive=100,118,134
 ForegroundLink=0,120,204
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
-ForegroundNormal=20,30,42
+ForegroundNormal=18,30,44
 ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Window]
-BackgroundAlternate=225,229,235
-BackgroundNormal=238,242,247
+BackgroundAlternate=225,230,236
+BackgroundNormal=238,243,248
 DecorationFocus=0,140,170
 DecorationHover=89,180,200
-ForegroundActive=6,107,132
-ForegroundInactive=100,115,130
+ForegroundActive=5,107,132
+ForegroundInactive=100,118,134
 ForegroundLink=0,120,204
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
-ForegroundNormal=20,30,42
+ForegroundNormal=18,30,44
 ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Complementary]
-BackgroundAlternate=225,229,235
-BackgroundNormal=167,169,173
+BackgroundAlternate=225,230,236
+BackgroundNormal=167,170,174
 DecorationFocus=0,140,170
 DecorationHover=89,180,200
 ForegroundActive=72,170,191
-ForegroundInactive=100,115,130
+ForegroundInactive=100,118,134
 ForegroundLink=0,120,204
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
@@ -88,27 +88,27 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Header]
-BackgroundAlternate=225,229,235
-BackgroundNormal=225,232,241
+BackgroundAlternate=225,230,236
+BackgroundNormal=226,236,246
 DecorationFocus=0,140,170
 DecorationHover=89,180,200
-ForegroundActive=6,107,132
-ForegroundInactive=100,115,130
+ForegroundActive=5,107,132
+ForegroundInactive=100,118,134
 ForegroundLink=0,120,204
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
-ForegroundNormal=20,30,42
+ForegroundNormal=18,30,44
 ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Header][Inactive]
-BackgroundNormal=232,237,244
-ForegroundNormal=100,115,130
+BackgroundNormal=232,240,247
+ForegroundNormal=100,118,134
 
 [WM]
 activeBackground=0,140,170
 activeForeground=240,240,240
-inactiveBackground=219,223,227
-inactiveForeground=100,115,130
+inactiveBackground=219,224,228
+inactiveForeground=100,118,134
 activeBlend=0,140,170
-inactiveBlend=100,115,130
+inactiveBlend=100,118,134

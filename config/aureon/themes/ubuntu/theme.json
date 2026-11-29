@@ -7,7 +7,7 @@
   "version": "1.3.0",
   "license": "LicenseRef-CLL-2.0",
   "author": "Canyon Lake Labs",
-  "description": "GNOME-inspired workflow: a top bar with an Activities launcher, centred clock and system tray, plus a bottom dock of pinned applications. Dark, warm-purple palette.",
+  "description": "GNOME-inspired workflow: a slim top bar with an Activities launcher, centred clock and system tray, plus a generously rounded bottom dock of pinned applications. Aubergine and warm-grey surfaces, orange accent.",
   "resource_level": "medium",
   "default": false,
   "default_variant": "dark",
@@ -20,10 +20,9 @@
       "plasma_style_dir": "plasma/desktoptheme/aureon-ubuntu-dark",
       "wallpaper": "wallpapers/dark.png",
       "start_icon": "icons/start-dark.svg",
-      "preview": "previews/live-dark.png",
+      "preview": "previews/dark.png",
       "preview_svg": "previews/dark.svg",
-      "dark": true,
-      "preview_kind": "qemu-live-screenshot"
+      "dark": true
     }
   },
   "requires": {
@@ -157,12 +156,12 @@
     ]
   },
   "verification": {
-    "status": "live-tested",
+    "status": "partial",
     "tested_on": "2026-11-29",
-    "environment": "QEMU/KVM, 4 vCPU, 4 GiB RAM, 1280x800 VNC, Plasma 6 Wayland",
+    "environment": "Generator output only; QEMU/KVM Plasma 6 captures predate this redesign",
     "variants": [
       "dark"
     ],
-    "notes": "Captured from a running live Aureon Delfino Plasma session in QEMU. The screenshot is a real desktop capture, not an illustration. It was recorded on the pre-beta development image; the same theme code is included in 1.3.1-beta2. Physical hardware is not covered."
+    "notes": "Visual refresh not yet captured. Previews are generated Aureon illustrations, not screenshots. Fresh QEMU captures are needed before this theme can be marked live-tested; earlier live-*.png files are historical only."
   }
 }

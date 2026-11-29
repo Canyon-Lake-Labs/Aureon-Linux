@@ -1,17 +1,17 @@
 [Colors:Window]
-BackgroundNormal=30,26,34
+BackgroundNormal=28,18,28
 ForegroundNormal=245,245,245
-DecorationHover=233,120,60
-DecorationFocus=233,120,60
+DecorationHover=238,112,52
+DecorationFocus=238,112,52
 
 [Colors:Button]
-BackgroundNormal=64,60,70
-ForegroundNormal=240,238,242
-DecorationHover=233,120,60
-DecorationFocus=233,120,60
+BackgroundNormal=70,60,70
+ForegroundNormal=242,238,240
+DecorationHover=238,112,52
+DecorationFocus=238,112,52
 
 [Colors:View]
-BackgroundNormal=36,33,40
-ForegroundNormal=240,238,242
-DecorationHover=233,120,60
-DecorationFocus=233,120,60
+BackgroundNormal=38,32,38
+ForegroundNormal=242,238,240
+DecorationHover=238,112,52
+DecorationFocus=238,112,52

@@ -1,6 +1,6 @@
 # Aureon Linux documentation
 
-Aureon Linux 1.3.1-beta1 “Delfino” — published by Canyon Lake Labs.
+Aureon Linux 1.3.1-beta3 “Delfino” — published by Canyon Lake Labs.
 
 | Guide | What it covers |
 |---|---|
@@ -18,7 +18,8 @@ Aureon Linux 1.3.1-beta1 “Delfino” — published by Canyon Lake Labs.
 | [Installer](installer.md) | Calamares flow, profiles, driver opt-in, post-install cleanup |
 | [Fastfetch](fastfetch.md) | Plain ASCII logo and system information config |
 | [Driver Fetcher](driver-fetcher.md) | Hardware-driven firmware/driver planning |
-| [Delfino themes](delfino.md) | Eight selectable desktop experiences and Theme Manager |
+| [Delfino themes](delfino.md) | Eight selectable Plasma experiences, KDE default, Theme Manager |
+| [Desktop sessions](sessions.md) | Optional Xfce 4 and Ubuntu-style GNOME sessions |
 | [Wi-Fi and Ethernet](wifi.md) | Firmware bundle, diagnostics and Wi-Fi repair |
 | [Laptops](laptop.md) | Battery, power profiles, brightness, radios, test status |
 | [Performance](performance.md) | Targets, lightweight defaults, real measurement method |

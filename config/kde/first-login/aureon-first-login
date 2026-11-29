@@ -27,12 +27,12 @@ if command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
     plasma-apply-lookandfeel --apply com.canyonlakelabs.aureon >/dev/null 2>&1 || true
 fi
 
-# Delfino's default experience is Aureon Aero. The Theme Manager applies the
-# panel layout through Plasma's supported scripting interface and records the
-# per-user selection. If it cannot run, the Aurora look-and-feel above remains
-# a usable fallback.
+# KDE Plasma is Aureon's primary desktop. The Theme Manager applies the
+# flagship "Aureon KDE" experience through Plasma's supported scripting
+# interface and records the per-user selection. Xfce 4 and Ubuntu-style GNOME
+# are separate on-demand sessions, selected at the SDDM login screen.
 if [ ! -e "$HOME/.config/aureon/theme.json" ] && command -v aureon-theme-manager >/dev/null 2>&1; then
-    aureon-theme-manager --apply 7 --variant aero >/dev/null 2>&1 || true
+    aureon-theme-manager --apply kde --variant dark >/dev/null 2>&1 || true
 fi
 
 touch "$MARKER"

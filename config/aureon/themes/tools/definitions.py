@@ -12,9 +12,9 @@ previews and sound themes. All artwork is original Aureon work.
 THEMES = {
     "xp": dict(
         name="Aureon Luna", family="windows", order=10, resource="low",
-        description="Classic bright-blue desktop: a tall bottom taskbar, a green Start "
-                    "button on the left, text task buttons and a left-side title-bar "
-                    "icon layout. Blue, Silver and Olive variants.",
+        description="Warm, glossy blue desktop: a tall bottom taskbar with a clear green "
+                    "Start area on the left, text task buttons, a rich blue title bar "
+                    "and a left-side title-bar icon layout. Blue, Silver and Olive variants.",
         launcher="kicker", alignment="left", position="bottom",
         decoration=dict(library="org.kde.breeze", theme="Breeze", border="Normal",
                         left="M", right="IAX"),
@@ -25,10 +25,10 @@ THEMES = {
         default_variant="blue",
         variants=dict(
             blue=dict(name="Blue", win=(236, 233, 216), view=(255, 255, 255), text=(0, 0, 0),
-                      dim=(110, 110, 110), accent=(49, 106, 197), accent_text=(255, 255, 255),
-                      btn=(236, 233, 216), panel=(36, 94, 220), panel2=(30, 120, 255),
+                      dim=(110, 110, 110), accent=(0, 84, 227), accent_text=(255, 255, 255),
+                      btn=(236, 233, 216), panel=(0, 84, 227), panel2=(70, 150, 255),
                       sky=((58, 110, 210), (150, 200, 250)), ground=((70, 150, 40), (40, 110, 30)),
-                      start=(60, 160, 60), dark=False),
+                      start=(56, 168, 48), dark=False),
             silver=dict(name="Silver", win=(238, 238, 244), view=(255, 255, 255), text=(0, 0, 0),
                         dim=(110, 110, 120), accent=(120, 130, 160), accent_text=(255, 255, 255),
                         btn=(238, 238, 244), panel=(150, 155, 180), panel2=(190, 195, 215),
@@ -42,9 +42,9 @@ THEMES = {
     ),
     "7": dict(
         name="Aureon Aero", family="windows", order=20, resource="medium",
-        description="Glassy translucent taskbar with large icon-only task buttons, a "
-                    "round Start orb on the left, blurred window backgrounds and a "
-                    "show-desktop sliver at the right. The default Delfino experience.",
+        description="Glassy, elevated desktop: a rounded translucent taskbar with blue glow "
+                    "under spaced icon-only task buttons, a round Start orb on the left, "
+                    "blurred window backgrounds and a show-desktop sliver at the right.",
         launcher="kickoff", alignment="left", position="bottom",
         decoration=dict(library="org.kde.breeze", theme="Breeze", border="Normal",
                         left="", right="IAX"),
@@ -56,15 +56,15 @@ THEMES = {
         variants=dict(
             aero=dict(name="Aero", win=(214, 224, 238), view=(255, 255, 255), text=(20, 24, 32),
                       dim=(100, 110, 125), accent=(51, 153, 255), accent_text=(255, 255, 255),
-                      btn=(228, 235, 245), panel=(40, 80, 120), panel2=(90, 170, 230),
+                      btn=(228, 235, 245), panel=(22, 58, 104), panel2=(90, 170, 240),
                       sky=((20, 90, 160), (120, 210, 240)), ground=((20, 120, 90), (10, 70, 60)),
                       start=(40, 140, 230), dark=False)),
     ),
     "10": dict(
         name="Aureon Metro", family="windows", order=30, resource="low",
-        description="Flat, square design: dark taskbar with a search-style launcher, "
-                    "flat Start menu, no blur and minimal animation. Accent-coloured "
-                    "title bars and squared controls.",
+        description="Flat, high-contrast design: a dark taskbar with a solid accent launcher "
+                    "tile and search-style strip, sharp square controls, no blur and "
+                    "minimal animation. Accent-coloured title bars.",
         launcher="kickoff", alignment="left", position="bottom",
         decoration=dict(library="org.kde.breeze", theme="Breeze", border="None",
                         left="", right="IAX"),
@@ -75,16 +75,16 @@ THEMES = {
         default_variant="dark",
         variants=dict(
             dark=dict(name="Dark", win=(32, 32, 32), view=(24, 24, 24), text=(240, 240, 240),
-                      dim=(150, 150, 150), accent=(0, 120, 215), accent_text=(255, 255, 255),
-                      btn=(51, 51, 51), panel=(20, 20, 20), panel2=(40, 90, 150),
+                      dim=(150, 150, 150), accent=(0, 142, 255), accent_text=(255, 255, 255),
+                      btn=(51, 51, 51), panel=(14, 14, 14), panel2=(40, 90, 150),
                       sky=((10, 40, 90), (0, 120, 215)), ground=((0, 60, 120), (0, 30, 70)),
-                      start=(0, 120, 215), dark=True)),
+                      start=(0, 142, 255), dark=True)),
     ),
     "11": dict(
         name="Aureon Fluent", family="windows", order=40, resource="medium",
-        description="Rounded, softly translucent design with a floating taskbar. "
-                    "Icons and the Start button are centred by default; a "
-                    "left-aligned option is provided.",
+        description="Soft, rounded surfaces with a floating Mica-style translucent dock. "
+                    "Icons and the launcher are centred by default; a left-aligned "
+                    "option and a dark variant are provided.",
         launcher="kickoff", alignment="center", position="bottom",
         decoration=dict(library="org.kde.breeze", theme="Breeze", border="None",
                         left="", right="IAX"),
@@ -106,15 +106,15 @@ THEMES = {
                       ground=((70, 90, 200), (40, 50, 140)), start=(0, 103, 192), dark=False),
             dark=dict(name="Dark centered", align="center", win=(32, 32, 32), view=(28, 28, 28),
                       text=(245, 245, 245), dim=(150, 150, 150), accent=(96, 165, 250),
-                      accent_text=(10, 10, 10), btn=(45, 45, 45), panel=(30, 32, 40),
+                      accent_text=(10, 10, 10), btn=(45, 45, 45), panel=(32, 34, 46),
                       panel2=(40, 50, 110), sky=((20, 24, 70), (110, 70, 190)),
                       ground=((30, 30, 90), (15, 15, 50)), start=(96, 165, 250), dark=True)),
     ),
     "ubuntu": dict(
         name="Aureon Ubuntu", family="ubuntu", order=50, resource="medium",
-        description="GNOME-inspired workflow: a top bar with an Activities launcher, "
-                    "centred clock and system tray, plus a bottom dock of pinned "
-                    "applications. Dark, warm-purple palette.",
+        description="GNOME-inspired workflow: a slim top bar with an Activities launcher, "
+                    "centred clock and system tray, plus a generously rounded bottom dock "
+                    "of pinned applications. Aubergine and warm-grey surfaces, orange accent.",
         launcher="kickerdash", alignment="center", position="top",
         decoration=dict(library="org.kde.breeze", theme="Breeze", border="None",
                         left="", right="IAX"),
@@ -124,16 +124,17 @@ THEMES = {
         panel_height=2.0, task_text=False, tray_extra="full",
         default_variant="dark",
         variants=dict(
-            dark=dict(name="Dark", win=(48, 44, 52), view=(36, 33, 40), text=(240, 238, 242),
-                      dim=(160, 155, 165), accent=(233, 120, 60), accent_text=(255, 255, 255),
-                      btn=(64, 60, 70), panel=(30, 26, 34), panel2=(90, 40, 100),
-                      sky=((70, 30, 90), (220, 110, 70)), ground=((60, 25, 70), (30, 12, 40)),
-                      start=(233, 120, 60), dark=True)),
+            dark=dict(name="Dark", win=(52, 44, 52), view=(38, 32, 38), text=(242, 238, 240),
+                      dim=(168, 158, 164), accent=(238, 112, 52), accent_text=(255, 255, 255),
+                      btn=(70, 60, 70), panel=(28, 18, 28), panel2=(100, 36, 90),
+                      sky=((52, 10, 44), (224, 104, 58)), ground=((70, 22, 64), (34, 10, 34)),
+                      start=(238, 112, 52), dark=True)),
     ),
     "ubuntu-unity": dict(
         name="Aureon Unity", family="ubuntu", order=60, resource="medium",
-        description="Vertical launcher bar pinned to the left edge, global menu in a "
-                    "slim top bar and a full-screen dash for applications.",
+        description="Vertical launcher bar pinned to the left edge with a gradient aubergine "
+                    "finish, a global menu in a slim top bar and a full-screen dash for "
+                    "applications.",
         launcher="kickerdash", alignment="left", position="left",
         decoration=dict(library="org.kde.breeze", theme="Breeze", border="None",
                         left="", right="IAX"),
@@ -151,9 +152,9 @@ THEMES = {
     ),
     "ubuntu-classic": dict(
         name="Aureon Classic", family="ubuntu", order=70, resource="low",
-        description="Traditional two-panel desktop: top panel with Applications, "
-                    "Places and System menus, clock and tray; bottom panel with a "
-                    "window list and workspace switcher.",
+        description="Traditional two-panel desktop with bevelled warm-grey panels: top panel "
+                    "with Applications, Places and System menus, clock and tray; bottom "
+                    "panel with a window list and workspace switcher.",
         launcher="kicker", alignment="left", position="top",
         decoration=dict(library="org.kde.breeze", theme="Breeze", border="Normal",
                         left="", right="IAX"),
@@ -170,28 +171,29 @@ THEMES = {
                        start=(215, 110, 50), dark=False)),
     ),
     "kde": dict(
-        name="Aureon KDE", family="native", order=80, resource="low",
-        description="Native Plasma fallback: the stock Plasma panel layout with the "
-                    "Aureon colour scheme and wallpaper. Lowest risk; recommended if "
-                    "another experience misbehaves.",
+        name="Aureon KDE", family="native", order=0, resource="medium",
+        description="The flagship Aureon desktop and the default: a polished Plasma "
+                    "experience with a deep navy and teal palette, cyan accent, a "
+                    "floating rounded bottom panel with tasteful translucency, crisp "
+                    "task icons and a clean tray-and-clock group. Dark and light variants.",
         launcher="kickoff", alignment="left", position="bottom",
         decoration=dict(library="org.kde.breeze", theme="Breeze", border="Normal",
                         left="M", right="IAX"),
         plasma_style="breeze", icons=["Aureon", "breeze"],
         cursors=["breeze_cursors", "Breeze_Snow"], cursor_size=24,
-        anim=0.6, single_click=False, blur=False, translucent=False, floating=False,
-        panel_height=2.6, task_text=False, tray_extra="full",
+        anim=0.6, single_click=False, blur=True, translucent=True, floating=True,
+        panel_height=2.8, task_text=False, tray_extra="full",
         default_variant="dark",
         variants=dict(
-            dark=dict(name="Aureon Dark", win=(24, 36, 52), view=(14, 22, 34), text=(230, 237, 243),
-                      dim=(143, 163, 184), accent=(56, 225, 255), accent_text=(5, 15, 25),
-                      btn=(19, 29, 44), panel=(14, 22, 34), panel2=(21, 120, 116),
-                      sky=((10, 30, 60), (30, 170, 190)), ground=((10, 50, 70), (5, 25, 40)),
+            dark=dict(name="Aureon Dark", win=(18, 30, 46), view=(10, 18, 30), text=(230, 238, 245),
+                      dim=(143, 168, 190), accent=(56, 225, 255), accent_text=(5, 15, 25),
+                      btn=(20, 34, 52), panel=(10, 20, 36), panel2=(21, 120, 116),
+                      sky=((6, 16, 40), (24, 160, 176)), ground=((8, 40, 62), (4, 18, 34)),
                       start=(56, 225, 255), dark=True),
-            light=dict(name="Aureon Light", win=(238, 242, 247), view=(255, 255, 255), text=(20, 30, 42),
-                       dim=(100, 115, 130), accent=(0, 140, 170), accent_text=(255, 255, 255),
-                       btn=(228, 234, 242), panel=(225, 232, 241), panel2=(120, 200, 215),
-                       sky=((90, 160, 200), (220, 240, 245)), ground=((50, 130, 140), (30, 90, 100)),
+            light=dict(name="Aureon Light", win=(238, 243, 248), view=(255, 255, 255), text=(18, 30, 44),
+                       dim=(100, 118, 134), accent=(0, 140, 170), accent_text=(255, 255, 255),
+                       btn=(228, 236, 244), panel=(226, 236, 246), panel2=(120, 200, 215),
+                       sky=((96, 168, 206), (226, 244, 248)), ground=((50, 134, 146), (30, 92, 104)),
                        start=(0, 140, 170), dark=False)),
     ),
 }

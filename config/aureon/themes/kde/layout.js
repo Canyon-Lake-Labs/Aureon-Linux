@@ -78,6 +78,7 @@ function quicklaunch(panel, urls) {
 
 clearPanels();
 var bar = newPanel("bottom", AUREON.panel_height);
+styleBar(bar);
 bar.alignment = "left";
 addLauncher(bar, "org.kde.plasma.kickoff", false);
 addTasks(bar, false);

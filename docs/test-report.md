@@ -1,4 +1,4 @@
-# Aureon Linux 1.2 “Aurora” — test report
+# Aureon Linux test report — 1.3 Delfino (with 1.2 history)
 
 This report records what was actually executed for the 1.2 release. It is
 deliberately separated from design claims: a feature listed elsewhere is only
@@ -232,3 +232,46 @@ after the rebuild.
 - Installer/update tests: 12 unit tests pass; package/build syntax checks pass.
 - Not tested: UEFI shim/MOK, LUKS and separate-home layouts, physical Wi-Fi,
   Cockpit browser login, RAID/LVM, Secure Boot.
+
+## 1.3 Delfino — development build validation
+
+### Image
+
+| Field | Value |
+|---|---|
+| ISO | `aureon-linux-1.3-delfino-amd64.iso` |
+| Size | 1,998,815,232 bytes |
+| SHA-256 | `6b6fce3bf31a5b21110bd2eb9995f6b4273446acd9be4a966e5655ea319e36ab` |
+| Validation | PASSED (`scripts/validate-iso.sh`) |
+
+The validation now checks the eight-theme catalog, Theme Manager, Accounts
+desktop entry, Delfino wallpaper, and the Gemini Lake SOF compatibility link.
+
+### QEMU/KVM
+
+| Test | Result |
+|---|---|
+| BIOS GRUB menu | PASSED: Delfino branding, live/install/safe/verbose/recovery entries |
+| Live autologin to Plasma | PASSED |
+| First-login default Aero | PASSED: Theme Manager reports Aureon Aero active |
+| Theme Manager GUI | PASSED: eight experiences, previews, dependency state, scrollable detail |
+| Apply Aero through Theme Manager | PASSED in QEMU; real tool output and selection saved |
+| Apply Aureon Luna through the CLI | PASSED in QEMU; taskbar became text buttons, XP wallpaper/colour scheme applied |
+| Accounts application | PASSED: window opens, lists accounts through AccountsService |
+| SDDM account selection | PASSED with a regular test user: account card, password field, session name, Other user, power controls |
+| Plymouth startup | `plymouth-start.service` reported active/success and theme `aureon` selected; the VNC console did not capture the graphical splash frame |
+| Audio/network services | `wpa_supplicant`, NetworkManager and accounts-daemon started in the live boot |
+| Automated tests | 92 passed in the builder container with the full theme catalog mounted |
+
+### Not verified
+
+- Physical Chromebook Wi-Fi, Bluetooth, audio codec/topology, suspend/resume.
+- Account creation through AccountsService on a real installed administrator
+  session; the QEMU live account has no polkit administrator password, so the
+  create dialog waited for authorization instead of completing.
+- Theme Manager import/export against hostile archives beyond the unit tests.
+- UEFI Secure Boot/shim, LUKS installs, separate `/home`, multi-monitor.
+- Installer profile/theme-preview flow; only the existing Calamares flow and
+  Delfino branding were built.
+
+QEMU proves the Plasma/QML and package plumbing, not physical hardware support.

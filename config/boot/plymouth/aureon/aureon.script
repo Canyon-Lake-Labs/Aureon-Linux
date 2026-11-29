@@ -1,53 +1,94 @@
-# Aureon Linux Plymouth splash — Canyon Lake Labs.
-# Minimal, dependency-free Plymouth script theme.
+# Aureon Linux 1.3 "Delfino" Plymouth splash — Canyon Lake Labs.
+# Keep this theme dependency-free and readable at 1024x768 and 1920x1080.
 
-Window.SetBackgroundTopColor(0.020, 0.031, 0.051);
-Window.SetBackgroundBottomColor(0.039, 0.078, 0.106);
+Window.SetBackgroundTopColor(0.016, 0.031, 0.051);
+Window.SetBackgroundBottomColor(0.035, 0.095, 0.110);
 
 logo_image = Image("logo.png");
 logo_sprite = Sprite(logo_image);
 logo_sprite.SetX((Window.GetWidth() - logo_image.GetWidth()) / 2);
-logo_sprite.SetY(Window.GetHeight() / 2 - logo_image.GetHeight() / 2 - 40);
+logo_sprite.SetY(Window.GetHeight() / 2 - logo_image.GetHeight() / 2 - 54);
 
-name_image = Image.Text("AUREON LINUX", 0.90, 0.93, 0.95);
+name_image = Image.Text("AUREON LINUX", 0.91, 0.96, 0.98);
 name_sprite = Sprite(name_image);
 name_sprite.SetX((Window.GetWidth() - name_image.GetWidth()) / 2);
-name_sprite.SetY(Window.GetHeight() / 2 + 70);
+name_sprite.SetY(Window.GetHeight() / 2 + 58);
 
-tag_image = Image.Text("Aurora", 0.12, 0.82, 0.78);
+tag_image = Image.Text("1.3  DELFINO", 0.33, 0.84, 0.78);
 tag_sprite = Sprite(tag_image);
 tag_sprite.SetX((Window.GetWidth() - tag_image.GetWidth()) / 2);
-tag_sprite.SetY(Window.GetHeight() / 2 + 100);
+tag_sprite.SetY(Window.GetHeight() / 2 + 88);
 
-bar_bg = Image.Text(" ", 0.08, 0.13, 0.18);
+mode = Plymouth.GetMode();
+initial_status = "Starting Aureon Linux";
+if (mode == "shutdown") {
+    initial_status = "Shutting down safely";
+}
+status_image = Image.Text(initial_status, 0.56, 0.66, 0.72);
+status_sprite = Sprite(status_image);
+status_sprite.SetX((Window.GetWidth() - status_image.GetWidth()) / 2);
+status_sprite.SetY(Window.GetHeight() / 2 + 122);
+
 bar_bg_sprite = Sprite();
 bar_bg_sprite.SetImage(Image("bar-bg.png"));
 bar_bg_sprite.SetX((Window.GetWidth() - 360) / 2);
-bar_bg_sprite.SetY(Window.GetHeight() / 2 + 150);
+bar_bg_sprite.SetY(Window.GetHeight() / 2 + 158);
 
 bar_fg_sprite = Sprite();
 bar_fg_sprite.SetImage(Image("bar-fg.png"));
 bar_fg_sprite.SetX((Window.GetWidth() - 360) / 2);
-bar_fg_sprite.SetY(Window.GetHeight() / 2 + 150);
+bar_fg_sprite.SetY(Window.GetHeight() / 2 + 158);
 
-progress = 0;
 pulse = 0;
+dots = 0;
+refresh_count = 0;
 
 fun refresh_callback() {
-    pulse = pulse + 0.012;
-    if (pulse > 1.2) {
+    pulse = pulse + 0.009;
+    if (pulse > 1.0) {
         pulse = 0.0;
     }
-    # Indeterminate sweep: 25% wide bar travelling across the track.
-    x = (Window.GetWidth() - 360) / 2 + pulse * 260;
+    # Indeterminate sweep: a short highlight travels across the track.
+    x = (Window.GetWidth() - 360) / 2 + pulse * 250;
     bar_fg_sprite.SetX(x);
-    bar_fg_sprite.SetOpacity(0.55 + 0.35 * Math.Sin(pulse * 6.283));
+    bar_fg_sprite.SetOpacity(0.45 + 0.35 * Math.Sin(pulse * 6.283));
+
+    refresh_count = refresh_count + 1;
+    if (refresh_count > 24) {
+        refresh_count = 0;
+        dots = dots + 1;
+        if (dots > 3) {
+            dots = 0;
+        }
+        text = initial_status;
+        if (dots == 1) { text = text + " ."; }
+        if (dots == 2) { text = text + " . ."; }
+        if (dots == 3) { text = text + " . . ."; }
+        status_sprite.SetImage(Image.Text(text, 0.56, 0.66, 0.72));
+        status_sprite.SetX((Window.GetWidth() - status_sprite.GetWidth()) / 2);
+    }
 }
 
 Plymouth.SetRefreshFunction(refresh_callback);
 
+fun status_callback(text) {
+    # Plymouth hands us genuine boot/status messages; show them rather than
+    # claiming that startup succeeded. Keep long messages clipped naturally.
+    if (text != "") {
+        status_sprite.SetImage(Image.Text(text, 0.56, 0.66, 0.72));
+        status_sprite.SetX((Window.GetWidth() - status_sprite.GetWidth()) / 2);
+    }
+}
+
+Plymouth.SetUpdateStatusFunction(status_callback);
+
 fun quit_callback() {
     bar_fg_sprite.SetOpacity(0);
+    logo_sprite.SetOpacity(0);
+    name_sprite.SetOpacity(0);
+    tag_sprite.SetOpacity(0);
+    status_sprite.SetOpacity(0);
+    bar_bg_sprite.SetOpacity(0);
 }
 
 Plymouth.SetQuitFunction(quit_callback);

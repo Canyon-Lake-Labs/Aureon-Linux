@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "id": "kde",
+  "name": "Aureon KDE",
+  "family": "native",
+  "order": 80,
+  "version": "1.3.0",
+  "license": "LicenseRef-CLL-2.0",
+  "author": "Canyon Lake Labs",
+  "description": "Native Plasma fallback: the stock Plasma panel layout with the Aureon colour scheme and wallpaper. Lowest risk; recommended if another experience misbehaves.",
+  "resource_level": "low",
+  "default": false,
+  "default_variant": "dark",
+  "variants": {
+    "dark": {
+      "name": "Aureon Dark",
+      "color_scheme": "AureonKDEDark",
+      "color_scheme_file": "colors/AureonKDEDark.colors",
+      "plasma_style": "aureon-kde-dark",
+      "plasma_style_dir": "plasma/desktoptheme/aureon-kde-dark",
+      "wallpaper": "wallpapers/dark.png",
+      "start_icon": "icons/start-dark.svg",
+      "preview": "previews/dark.png",
+      "preview_svg": "previews/dark.svg",
+      "dark": true
+    },
+    "light": {
+      "name": "Aureon Light",
+      "color_scheme": "AureonKDELight",
+      "color_scheme_file": "colors/AureonKDELight.colors",
+      "plasma_style": "aureon-kde-light",
+      "plasma_style_dir": "plasma/desktoptheme/aureon-kde-light",
+      "wallpaper": "wallpapers/light.png",
+      "start_icon": "icons/start-light.svg",
+      "preview": "previews/light.png",
+      "preview_svg": "previews/light.svg",
+      "dark": false
+    }
+  },
+  "requires": {
+    "tools": [
+      "kwriteconfig6",
+      "kreadconfig6",
+      "plasma-apply-colorscheme",
+      "plasma-apply-desktoptheme",
+      "plasma-apply-wallpaperimage",
+      "plasma-apply-cursortheme",
+      [
+        "qdbus6",
+        "qdbus-qt6",
+        "qdbus"
+      ]
+    ],
+    "optional_tools": [
+      "kquitapp6",
+      "kstart",
+      "systemctl"
+    ],
+    "plasmoids": [
+      "org.kde.plasma.digitalclock",
+      "org.kde.plasma.icontasks",
+      "org.kde.plasma.kickoff",
+      "org.kde.plasma.systemtray",
+      "org.kde.plasma.taskmanager"
+    ],
+    "optional_plasmoids": [],
+    "plasma_min": "6.0"
+  },
+  "appearance": {
+    "window_decoration": {
+      "library": "org.kde.breeze",
+      "theme": "Breeze"
+    },
+    "icons": [
+      "Aureon",
+      "breeze"
+    ],
+    "cursor": {
+      "candidates": [
+        "breeze_cursors",
+        "Breeze_Snow"
+      ],
+      "size": 24
+    },
+    "sounds": {
+      "theme": "aureon-kde",
+      "dir": "sounds/aureon-kde"
+    },
+    "plasma_style_base": "breeze"
+  },
+  "layout": {
+    "script": "layout.js",
+    "launcher": "kickoff",
+    "alignment": "left",
+    "position": "bottom",
+    "panel_height": 2.6,
+    "floating": false,
+    "translucent": false,
+    "task_text": false,
+    "tray": "full",
+    "pinned": [
+      "applications:systemsettings.desktop",
+      "applications:org.kde.dolphin.desktop",
+      "applications:firefox-esr.desktop",
+      "applications:aureon-software.desktop"
+    ],
+    "places": [
+      "file:///$HOME",
+      "file:///$HOME/Documents",
+      "file:///$HOME/Downloads",
+      "file:///$HOME/Pictures"
+    ]
+  },
+  "behavior": {
+    "animation_factor": 0.6,
+    "single_click": false,
+    "blur": false,
+    "config": [
+      {
+        "file": "kdeglobals",
+        "group": "KDE",
+        "key": "AnimationDurationFactor",
+        "value": "0.6"
+      },
+      {
+        "file": "kdeglobals",
+        "group": "KDE",
+        "key": "SingleClick",
+        "value": "false"
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "ButtonsOnLeft",
+        "value": "M"
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "ButtonsOnRight",
+        "value": "IAX"
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "BorderSize",
+        "value": "Normal"
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "BorderSizeAuto",
+        "value": "false"
+      },
+      {
+        "file": "kwinrc",
+        "group": "Plugins",
+        "key": "blurEnabled",
+        "value": "false"
+      },
+      {
+        "file": "kwinrc",
+        "group": "Plugins",
+        "key": "contrastEnabled",
+        "value": "false"
+      }
+    ]
+  }
+}

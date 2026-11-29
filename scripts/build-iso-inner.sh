@@ -79,7 +79,7 @@ PY
 ########################################################################
 log "Building Aureon .deb packages"
 if [[ -x "$SOFTWARE/packages/build-debs.sh" ]]; then
-    "$SOFTWARE/packages/build-debs.sh" "$DEBS"
+    THEMES_SRC="$SRC/config/aureon/themes" "$SOFTWARE/packages/build-debs.sh" "$DEBS"
 else
     warn "software/packages/build-debs.sh missing — ISO will not include Aureon apps"
 fi
@@ -199,7 +199,8 @@ install -Dm644 "$ASSETS/logo/aureon-mark.png" "$ROOT/usr/share/icons/hicolor/256
 
 # ---- wallpapers (KDE wallpaper packages) ----
 declare -A WALLS=(
-    [aureon-aurora]="aureon-aurora.png|Aureon Aurora|The default Aurora night sky"
+    [aureon-delfino]="aureon-delfino.png|Aureon Delfino|The default Delfino lake at first light"
+    [aureon-aurora]="aureon-aurora.png|Aureon Aurora|An Aurora night sky"
     [aureon-aurora-light]="aureon-aurora-light.png|Aureon Aurora Light|A bright arctic morning"
     [aureon-nebula]="aureon-nebula.png|Aureon Nebula|Plasma clouds over the observatory"
     [aureon-quantum]="aureon-quantum.png|Aureon Quantum|Orbital telemetry on obsidian"
@@ -218,7 +219,7 @@ for id in "${!WALLS[@]}"; do
     "Description": "$desc",
     "Authors": [{"Name": "Canyon Lake Labs"}],
     "License": "LicenseRef-CLL-2.0",
-    "Version": "1.2"
+    "Version": "$AUREON_VERSION"
   }
 }
 EOF
@@ -318,6 +319,28 @@ install -d "$ROOT/usr/share/color-schemes" "$ROOT/usr/share/plasma/look-and-feel
           "$ROOT/usr/share/sddm/themes"
 cp -a "$SRC/config/kde/color-schemes/." "$ROOT/usr/share/color-schemes/"
 cp -a "$SRC/config/kde/look-and-feel/." "$ROOT/usr/share/plasma/look-and-feel/"
+
+# ---- Delfino desktop experiences / themes ----
+if [[ -d "$SRC/config/aureon/themes" ]]; then
+    install -d "$ROOT/usr/share/aureon/themes" "$ROOT/usr/share/plasma/desktoptheme"               "$ROOT/usr/share/sounds"
+    for theme_dir in "$SRC"/config/aureon/themes/*/; do
+        [[ -f "$theme_dir/theme.json" ]] || continue
+        id="$(basename "$theme_dir")"
+        install -d "$ROOT/usr/share/aureon/themes/$id"
+        cp -a "$theme_dir/." "$ROOT/usr/share/aureon/themes/$id/"
+        if [[ -d "$theme_dir/colors" ]]; then
+            cp -a "$theme_dir/colors/." "$ROOT/usr/share/color-schemes/"
+        fi
+        if [[ -d "$theme_dir/plasma/desktoptheme" ]]; then
+            cp -a "$theme_dir/plasma/desktoptheme/." "$ROOT/usr/share/plasma/desktoptheme/"
+        fi
+        if [[ -d "$theme_dir/sounds" ]]; then
+            cp -a "$theme_dir/sounds/." "$ROOT/usr/share/sounds/"
+        fi
+    done
+    # The generator and its bytecode are build-time tools, not runtime data.
+    rm -rf "$ROOT/usr/share/aureon/themes/tools"
+fi
 
 # Splash artwork (the QML references images/background.png and images/logo.png)
 SPLASH="$ROOT/usr/share/plasma/look-and-feel/com.canyonlakelabs.aureon/contents/splash"
@@ -548,6 +571,13 @@ done
 if compgen -G "$ROOT/tmp/aureon-debs/*.deb" >/dev/null; then
     chroot "$ROOT" bash -c 'dpkg -i /tmp/aureon-debs/*.deb' || die "Aureon package installation failed"
     rm -rf "$ROOT/tmp/aureon-debs"
+fi
+
+# Gemini Lake SOF compatibility link. Debian ships community/sof-apl.ri and the
+# GLK topologies but omits the upstream-compatible community/sof-glk.ri name.
+SOF_COMMUNITY="$ROOT/usr/lib/firmware/intel/sof/community"
+if [[ -f "$SOF_COMMUNITY/sof-apl.ri" ]]; then
+    ln -sfn sof-apl.ri "$SOF_COMMUNITY/sof-glk.ri"
 fi
 
 # Online Aureon repository (signed). Added after all package operations.

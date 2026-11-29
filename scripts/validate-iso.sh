@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-CLL-2.0
 # Copyright (c) 2026 Canyon Lake Labs
 # Validate an Aureon ISO without booting it.
-#   ./scripts/validate-iso.sh out/aureon-linux-1.2-aurora-amd64.iso
+#   ./scripts/validate-iso.sh out/aureon-linux-1.3-delfino-amd64.iso
 # Requires: xorriso, squashfs-tools, file, sha256sum. Run inside the build
 # container if the host does not have them.
 set -Eeuo pipefail
@@ -81,10 +81,10 @@ if xorriso -osirrox on -indev "$ISO" -extract /live/filesystem.squashfs "$WORK/f
     else
         bad "os-release is missing or not Aureon"
     fi
-    if unsquashfs -cat "$WORK/fs.squashfs" etc/os-release 2>/dev/null | grep -q 'VERSION_ID="1.2'; then
-        ok "os-release is version 1.2"
+    if unsquashfs -cat "$WORK/fs.squashfs" etc/os-release 2>/dev/null | grep -q 'VERSION_ID="1.3'; then
+        ok "os-release is version 1.3"
     else
-        bad "os-release does not identify version 1.2"
+        bad "os-release does not identify version 1.3"
     fi
     for f in \
         usr/bin/aureon \
@@ -94,6 +94,8 @@ if xorriso -osirrox on -indev "$ISO" -extract /live/filesystem.squashfs "$WORK/f
         usr/bin/aureon-updates \
         usr/bin/aureon-gaming \
         usr/bin/aureon-control-center \
+        usr/bin/aureon-theme-manager \
+        usr/bin/aureon-accounts \
         usr/bin/aureon-laptop-manager \
         usr/bin/aureon-hardware-center \
         usr/bin/aureon-performance-tuner \
@@ -116,20 +118,34 @@ if xorriso -osirrox on -indev "$ISO" -extract /live/filesystem.squashfs "$WORK/f
         usr/share/sddm/themes/aureon/Main.qml \
         usr/share/plasma/look-and-feel/com.canyonlakelabs.aureon/contents/defaults \
         usr/share/color-schemes/AureonDark.colors \
-        usr/share/wallpapers/aureon-aurora/contents/images/3840x2160.png \
+        usr/share/wallpapers/aureon-delfino/contents/images/3840x2160.png \
+        usr/share/aureon/themes/7/theme.json \
+        usr/share/aureon/themes/xp/previews/blue.png \
         usr/share/plymouth/themes/aureon/aureon.script \
         usr/share/applications/aureon-welcome.desktop \
         usr/share/applications/aureon-gaming.desktop \
         usr/share/applications/aureon-control-center.desktop \
         usr/share/applications/aureon-laptop-manager.desktop \
         usr/share/applications/aureon-hardware-center.desktop \
-        usr/share/applications/aureon-performance-tuner.desktop; do
+        usr/share/applications/aureon-performance-tuner.desktop \
+        usr/share/applications/aureon-theme-manager.desktop \
+        usr/share/applications/aureon-accounts.desktop; do
         if grep -q "squashfs-root/$f$" <<<"$SQUASH_LIST"; then
             ok "rootfs: $f"
         else
             bad "rootfs missing: $f"
         fi
     done
+    if grep -q 'usr/lib/firmware/intel/sof/community/sof-glk.ri ->' <<<"$SQUASH_LIST"; then
+        ok "Gemini Lake SOF compatibility link present"
+    else
+        bad "Gemini Lake SOF compatibility link missing"
+    fi
+    if grep -q 'usr/share/aureon/themes/ubuntu-unity/theme.json' <<<"$SQUASH_LIST"; then
+        ok "Delfino theme catalog present"
+    else
+        bad "Delfino theme catalog missing"
+    fi
     if grep -q 'usr/share/sounds/Aureon/stereo/' <<<"$SQUASH_LIST"; then
         ok "Aureon sound theme present"
     else

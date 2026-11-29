@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "id": "10",
+  "name": "Aureon Metro",
+  "family": "windows",
+  "order": 30,
+  "version": "1.3.0",
+  "license": "LicenseRef-CLL-2.0",
+  "author": "Canyon Lake Labs",
+  "description": "Flat, square design: dark taskbar with a search-style launcher, flat Start menu, no blur and minimal animation. Accent-coloured title bars and squared controls.",
+  "resource_level": "low",
+  "default": false,
+  "default_variant": "dark",
+  "variants": {
+    "dark": {
+      "name": "Dark",
+      "color_scheme": "AureonMetro",
+      "color_scheme_file": "colors/AureonMetro.colors",
+      "plasma_style": "aureon-10-dark",
+      "plasma_style_dir": "plasma/desktoptheme/aureon-10-dark",
+      "wallpaper": "wallpapers/dark.png",
+      "start_icon": "icons/start-dark.svg",
+      "preview": "previews/dark.png",
+      "preview_svg": "previews/dark.svg",
+      "dark": true
+    }
+  },
+  "requires": {
+    "tools": [
+      "kwriteconfig6",
+      "kreadconfig6",
+      "plasma-apply-colorscheme",
+      "plasma-apply-desktoptheme",
+      "plasma-apply-wallpaperimage",
+      "plasma-apply-cursortheme",
+      [
+        "qdbus6",
+        "qdbus-qt6",
+        "qdbus"
+      ]
+    ],
+    "optional_tools": [
+      "kquitapp6",
+      "kstart",
+      "systemctl"
+    ],
+    "plasmoids": [
+      "org.kde.plasma.digitalclock",
+      "org.kde.plasma.icontasks",
+      "org.kde.plasma.kickoff",
+      "org.kde.plasma.systemtray",
+      "org.kde.plasma.taskmanager"
+    ],
+    "optional_plasmoids": [],
+    "plasma_min": "6.0"
+  },
+  "appearance": {
+    "window_decoration": {
+      "library": "org.kde.breeze",
+      "theme": "Breeze"
+    },
+    "icons": [
+      "Aureon",
+      "breeze-dark",
+      "breeze"
+    ],
+    "cursor": {
+      "candidates": [
+        "Breeze_Snow",
+        "breeze_cursors"
+      ],
+      "size": 24
+    },
+    "sounds": {
+      "theme": "aureon-10",
+      "dir": "sounds/aureon-10"
+    },
+    "plasma_style_base": "breeze-dark"
+  },
+  "layout": {
+    "script": "layout.js",
+    "launcher": "kickoff",
+    "alignment": "left",
+    "position": "bottom",
+    "panel_height": 2.5,
+    "floating": false,
+    "translucent": false,
+    "task_text": false,
+    "tray": "full",
+    "pinned": [
+      "applications:systemsettings.desktop",
+      "applications:org.kde.dolphin.desktop",
+      "applications:firefox-esr.desktop",
+      "applications:aureon-software.desktop"
+    ],
+    "places": [
+      "file:///$HOME",
+      "file:///$HOME/Documents",
+      "file:///$HOME/Downloads",
+      "file:///$HOME/Pictures"
+    ]
+  },
+  "behavior": {
+    "animation_factor": 0.4,
+    "single_click": false,
+    "blur": false,
+    "config": [
+      {
+        "file": "kdeglobals",
+        "group": "KDE",
+        "key": "AnimationDurationFactor",
+        "value": "0.4"
+      },
+      {
+        "file": "kdeglobals",
+        "group": "KDE",
+        "key": "SingleClick",
+        "value": "false"
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "ButtonsOnLeft",
+        "value": ""
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "ButtonsOnRight",
+        "value": "IAX"
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "BorderSize",
+        "value": "None"
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "BorderSizeAuto",
+        "value": "false"
+      },
+      {
+        "file": "kwinrc",
+        "group": "Plugins",
+        "key": "blurEnabled",
+        "value": "false"
+      },
+      {
+        "file": "kwinrc",
+        "group": "Plugins",
+        "key": "contrastEnabled",
+        "value": "false"
+      }
+    ]
+  }
+}

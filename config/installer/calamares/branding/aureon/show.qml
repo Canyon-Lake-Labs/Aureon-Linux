@@ -33,14 +33,14 @@ Item {
         }
 
         Text {
-            text: "1.2.3  ·  AURORA"
-            color: "#38E1FF"
+            text: "1.3  ·  DELFINO"
+            color: "#54D7C6"
             font.family: "Noto Sans"
             font.pixelSize: 16
             font.letterSpacing: 4
         }
 
-        Rectangle { width: 120; height: 3; color: "#38E1FF"; radius: 1.5 }
+        Rectangle { width: 120; height: 3; color: "#54D7C6"; radius: 1.5 }
 
         Text {
             width: 520

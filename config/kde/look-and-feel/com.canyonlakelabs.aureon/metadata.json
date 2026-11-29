@@ -2,8 +2,8 @@
   "KPlugin": {
     "Id": "com.canyonlakelabs.aureon",
     "Name": "Aureon",
-    "Description": "Aureon Linux look and feel — Aurora",
-    "Version": "1.2.0",
+    "Description": "Aureon Linux look and feel — Delfino",
+    "Version": "1.3.0",
     "License": "LicenseRef-CLL-2.0",
     "Authors": [{"Name": "Canyon Lake Labs", "Email": "support@canyonlakelabs.com"}],
     "Website": "https://canyonlakelabs.com/aureon"

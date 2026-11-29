@@ -39,8 +39,8 @@ Rectangle {
 
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: "L I N U X   ·   A U R O R A"
-            color: "#38E1FF"
+            text: "L I N U X   ·   D E L F I N O"
+            color: "#54D7C6"
             font.family: "Noto Sans"
             font.pixelSize: 12
             font.letterSpacing: 4
@@ -60,7 +60,7 @@ Rectangle {
                 width: 90
                 height: 3
                 radius: 1.5
-                color: "#38E1FF"
+                color: "#54D7C6"
                 x: 0
 
                 SequentialAnimation on x {

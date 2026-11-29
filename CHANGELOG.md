@@ -1,3 +1,11 @@
+## 1.3 Delfino — development
+
+- Added eight-theme Delfino catalog, Theme Manager, package split, tests and
+  original theme assets.
+- Added Delfino GRUB/Plymouth branding and SDDM account selection.
+- Added network/audio packages, Gemini Lake SOF link and diagnostics CLI.
+- Updated version metadata and build integration.
+
 # Changelog
 
 All notable changes to Aureon Linux. The application suite has its own

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: LicenseRef-CLL-2.0
 # Copyright (c) 2026 Canyon Lake Labs
-"""Aureon Linux v1.2 "Aurora" asset generator.
+"""Aureon Linux v1.3 "Delfino" asset generator.
 
 Deterministic source for every raster shipped by the distribution. Output
 paths are stable across releases so the ISO/KDE/Calamares configs do not need
@@ -308,12 +308,32 @@ def _wp_minimal(img):
     img.alpha_composite(mark, (int(c[0] - size / 2), int(c[1] - size / 2)))
 
 
+
+def _wp_delfino(img):
+    """Delfino: a quiet lake at first light, with teal water and a warm horizon."""
+    w, h = img.size
+    img.alpha_composite(glow(img.size, (w * .64, h * .30), w * .54, (90, 220, 198), 0.24))
+    img.alpha_composite(glow(img.size, (w * .78, h * .40), w * .24, (246, 196, 112), 0.12))
+    img.alpha_composite(glow(img.size, (w * .20, h * .70), w * .38, (40, 125, 160), 0.16))
+    stars(img, 80, seed=19, top=0.42)
+    soft_aurora(img, [
+        (h * .46, h * .07, h * .08, (90, 220, 198), 21, 36),
+        (h * .55, h * .05, h * .05, (246, 196, 112), 8, 18),
+        (h * .38, h * .04, h * .04, (140, 170, 255), 5, 22),
+    ], blur=48)
+    orbit(img, (w * .64, h * .28), 430, 124, 18, (185, 247, 232), 34, 1.4, nodes=(180,))
+    hills(img, h * .80, h * .08, (7, 38, 50), 11, 190)
+    hills(img, h * .89, h * .06, (4, 24, 34), 4, 220)
+    hills(img, h * 1.02, h * .05, (2, 12, 20), 23)
+
+
 _WP_BASE = {
     "aurora": ((3, 9, 18), (6, 30, 42), _wp_aurora, 0.40),
     "light": ((238, 247, 251), (198, 225, 237), _wp_light, 1.0),
     "nebula": ((8, 5, 18), (22, 9, 40), _wp_nebula, 0.40),
     "quantum": ((3, 8, 15), (7, 22, 36), _wp_quantum, 0.40),
     "minimal": ((4, 8, 15), (9, 26, 38), _wp_minimal, 0.40),
+    "delfino": ((2, 8, 15), (8, 34, 45), _wp_delfino, 0.42),
 }
 
 
@@ -467,14 +487,14 @@ ICONS = {
 
 # ---------------------------------------------------------------- boot art
 def grub_background(size=(1920, 1080)):
-    img = wallpaper("aurora", (3840, 2160)).resize(size, Image.Resampling.LANCZOS)
+    img = wallpaper("delfino", (3840, 2160)).resize(size, Image.Resampling.LANCZOS)
     overlay = Image.new("RGBA", size, (0, 0, 0, 0))
     ImageDraw.Draw(overlay).rectangle((0, 0, size[0] * .64, size[1]), fill=(3, 7, 12, 178))
     return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
 
 
 def login_background(size=(2560, 1440)):
-    img = wallpaper("aurora", (3840, 2160)).resize(size, Image.Resampling.LANCZOS)
+    img = wallpaper("delfino", (3840, 2160)).resize(size, Image.Resampling.LANCZOS)
     return Image.alpha_composite(img.convert("RGBA"), Image.new("RGBA", size, (3, 7, 12, 70))).convert("RGB")
 
 
@@ -495,7 +515,7 @@ def installer_art(size=(1200, 800)):
         d.text((x, h * .50), ch, font=f, fill=STAR)
         x += d.textlength(ch, font=f) + 7
     f2 = font(int(w * .015), bold=True)
-    sub = "LINUX 1.2  ·  AURORA"
+    sub = "LINUX 1.3  ·  DELFINO"
     d.text((w / 2 - d.textlength(sub, font=f2) / 2, h * .565), sub, font=f2, fill=ION)
     f3 = font(int(w * .013))
     line = "A Debian-based desktop by Canyon Lake Labs"
@@ -523,7 +543,7 @@ def iso_cover(size=(1600, 900)):
     d = ImageDraw.Draw(img)
     logomark_draw(d, size[1] * .26, size[0] * .20, size[1] * .42, 1.2)
     d.text((size[0] * .35, size[1] * .34), "AUREON", font=font(int(size[1] * .085), True), fill=STAR)
-    d.text((size[0] * .355, size[1] * .46), "LINUX 1.2  ·  AURORA",
+    d.text((size[0] * .355, size[1] * .46), "LINUX 1.3  ·  DELFINO",
            font=font(int(size[1] * .030), True), fill=ION)
     d.text((size[0] * .355, size[1] * .53),
            "A lighter, faster Debian desktop for laptops and gaming PCs.",
@@ -585,7 +605,8 @@ def main():
     ap.add_argument("--out", default=".")
     args = ap.parse_args()
     out = Path(args.out)
-    print("Aureon 1.2 Aurora asset generation")
+    print("Aureon 1.3 Delfino asset generation")
+    save(wallpaper("delfino"), out / "wallpapers/aureon-delfino.png")
     save(wallpaper("aurora"), out / "wallpapers/aureon-aurora.png")
     save(wallpaper("light"), out / "wallpapers/aureon-aurora-light.png")
     save(wallpaper("nebula"), out / "wallpapers/aureon-nebula.png")

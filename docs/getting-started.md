@@ -75,8 +75,8 @@ users can install the proprietary driver after accepting NVIDIA's license. See
 **Welcome Center → Appearance** applies:
 
 - Aureon Dark / Aureon Light color schemes.
-- Five wallpapers (Aurora, Aurora Light, Aurora, Canyon, Minimal).
-- Seven accent colors, including Aurora Teal and Canyon Gold.
+- Six wallpapers (Delfino, Aurora, Aurora Light, Nebula, Quantum, Minimal).
+- Seven accent colors plus the eight Delfino desktop experiences.
 
 The same controls exist in System Settings → Colors & Themes. Changes apply to
 running applications immediately where the toolkit allows.

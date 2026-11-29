@@ -1,0 +1,7 @@
+[Sound Theme]
+Name=Aureon Luna Sounds
+Comment=Original Aureon tones
+Directories=stereo
+
+[stereo]
+OutputProfile=stereo

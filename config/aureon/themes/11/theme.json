@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "id": "11",
+  "name": "Aureon Fluent",
+  "family": "windows",
+  "order": 40,
+  "version": "1.3.0",
+  "license": "LicenseRef-CLL-2.0",
+  "author": "Canyon Lake Labs",
+  "description": "Rounded, softly translucent design with a floating taskbar. Icons and the Start button are centred by default; a left-aligned option is provided.",
+  "resource_level": "medium",
+  "default": false,
+  "default_variant": "center",
+  "variants": {
+    "center": {
+      "name": "Centered",
+      "color_scheme": "AureonFluentCenter",
+      "color_scheme_file": "colors/AureonFluentCenter.colors",
+      "plasma_style": "aureon-11-center",
+      "plasma_style_dir": "plasma/desktoptheme/aureon-11-center",
+      "wallpaper": "wallpapers/center.png",
+      "start_icon": "icons/start-center.svg",
+      "preview": "previews/center.png",
+      "preview_svg": "previews/center.svg",
+      "dark": false,
+      "alignment": "center"
+    },
+    "left": {
+      "name": "Left aligned",
+      "color_scheme": "AureonFluentLeft",
+      "color_scheme_file": "colors/AureonFluentLeft.colors",
+      "plasma_style": "aureon-11-left",
+      "plasma_style_dir": "plasma/desktoptheme/aureon-11-left",
+      "wallpaper": "wallpapers/left.png",
+      "start_icon": "icons/start-left.svg",
+      "preview": "previews/left.png",
+      "preview_svg": "previews/left.svg",
+      "dark": false,
+      "alignment": "left"
+    },
+    "dark": {
+      "name": "Dark centered",
+      "color_scheme": "AureonFluentDark",
+      "color_scheme_file": "colors/AureonFluentDark.colors",
+      "plasma_style": "aureon-11-dark",
+      "plasma_style_dir": "plasma/desktoptheme/aureon-11-dark",
+      "wallpaper": "wallpapers/dark.png",
+      "start_icon": "icons/start-dark.svg",
+      "preview": "previews/dark.png",
+      "preview_svg": "previews/dark.svg",
+      "dark": true,
+      "alignment": "center"
+    }
+  },
+  "requires": {
+    "tools": [
+      "kwriteconfig6",
+      "kreadconfig6",
+      "plasma-apply-colorscheme",
+      "plasma-apply-desktoptheme",
+      "plasma-apply-wallpaperimage",
+      "plasma-apply-cursortheme",
+      [
+        "qdbus6",
+        "qdbus-qt6",
+        "qdbus"
+      ]
+    ],
+    "optional_tools": [
+      "kquitapp6",
+      "kstart",
+      "systemctl"
+    ],
+    "plasmoids": [
+      "org.kde.plasma.digitalclock",
+      "org.kde.plasma.icontasks",
+      "org.kde.plasma.kickoff",
+      "org.kde.plasma.systemtray",
+      "org.kde.plasma.taskmanager"
+    ],
+    "optional_plasmoids": [],
+    "plasma_min": "6.0"
+  },
+  "appearance": {
+    "window_decoration": {
+      "library": "org.kde.breeze",
+      "theme": "Breeze"
+    },
+    "icons": [
+      "Aureon",
+      "breeze"
+    ],
+    "cursor": {
+      "candidates": [
+        "Breeze_Snow",
+        "breeze_cursors"
+      ],
+      "size": 24
+    },
+    "sounds": {
+      "theme": "aureon-11",
+      "dir": "sounds/aureon-11"
+    },
+    "plasma_style_base": "breeze-light"
+  },
+  "layout": {
+    "script": "layout.js",
+    "launcher": "kickoff",
+    "alignment": "center",
+    "position": "bottom",
+    "panel_height": 2.6,
+    "floating": true,
+    "translucent": true,
+    "task_text": false,
+    "tray": "full",
+    "pinned": [
+      "applications:systemsettings.desktop",
+      "applications:org.kde.dolphin.desktop",
+      "applications:firefox-esr.desktop",
+      "applications:aureon-software.desktop"
+    ],
+    "places": [
+      "file:///$HOME",
+      "file:///$HOME/Documents",
+      "file:///$HOME/Downloads",
+      "file:///$HOME/Pictures"
+    ]
+  },
+  "behavior": {
+    "animation_factor": 0.8,
+    "single_click": false,
+    "blur": true,
+    "config": [
+      {
+        "file": "kdeglobals",
+        "group": "KDE",
+        "key": "AnimationDurationFactor",
+        "value": "0.8"
+      },
+      {
+        "file": "kdeglobals",
+        "group": "KDE",
+        "key": "SingleClick",
+        "value": "false"
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "ButtonsOnLeft",
+        "value": ""
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "ButtonsOnRight",
+        "value": "IAX"
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "BorderSize",
+        "value": "None"
+      },
+      {
+        "file": "kwinrc",
+        "group": "org.kde.kdecoration2",
+        "key": "BorderSizeAuto",
+        "value": "false"
+      },
+      {
+        "file": "kwinrc",
+        "group": "Plugins",
+        "key": "blurEnabled",
+        "value": "true"
+      },
+      {
+        "file": "kwinrc",
+        "group": "Plugins",
+        "key": "contrastEnabled",
+        "value": "true"
+      }
+    ]
+  }
+}

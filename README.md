@@ -9,7 +9,7 @@ A Debian-based desktop operating system by <a href="https://canyonlakelabs.com">
 
 ---
 
-**Aureon Linux 1.2 “Aurora”** is an independently maintained Linux distribution built on
+**Aureon Linux 1.3 “Delfino”** is an independently maintained Linux distribution built on
 Debian 13 (trixie). It pairs Debian's stable package base and security process with a
 carefully configured KDE Plasma 6 desktop, first-class gaming tooling, optional proprietary
 driver support, and the Aureon application suite maintained in the companion
@@ -25,8 +25,8 @@ affiliated with or endorsed by those projects. See [TRADEMARK.md](TRADEMARK.md) 
 |---|---|
 | Distribution | Aureon Linux |
 | Publisher | Canyon Lake Labs |
-| Version | 1.2.0 |
-| Codename | Aurora |
+| Version | 1.3.0 |
+| Codename | Delfino |
 | Base | Debian 13 “trixie” |
 | Desktop | KDE Plasma 6.3 (Wayland default, X11 available) |
 | Kernel | Debian linux-image-amd64 6.12 LTS |
@@ -37,12 +37,16 @@ affiliated with or endorsed by those projects. See [TRADEMARK.md](TRADEMARK.md) 
 
 Versioning is `MAJOR.MINOR.PATCH`. Major releases may change the Debian base; minor
 releases add features without a base transition; patch releases are image refreshes and
-security rollups. Every release carries a lake-inspired codename — Aurora is the second; Cascade remains the 1.0 codename in history.
+security rollups. Every release carries a lake-inspired codename — Delfino is the third; Aurora and Cascade remain in the project history.
 
 ## What makes Aureon different
 
 - **A coherent identity** — one palette, one logo system, GRUB, Plymouth, SDDM, Plasma,
   wallpapers, sounds, cursors, icons, installer, and documentation designed together.
+- **Delfino experiences** — eight selectable desktop experiences built on Plasma 6:
+  Aureon XP, Aureon 7 (default Aero), Aureon 10, Aureon 11, three Ubuntu-inspired
+  layouts, and the native Aureon KDE fallback. Each changes panels, launcher,
+  window decoration, colours, icons, cursors, sounds, wallpaper and effects.
 - **A real desktop** — Plasma 6 on Wayland with PipeWire, WirePlumber, NetworkManager,
   portal integration, and an X11 fallback session.
 - **Gaming without compromise** — MangoHud, GameMode, GOverlay, Vulkan tools, DXVK,
@@ -51,8 +55,9 @@ security rollups. Every release carries a lake-inspired codename — Aurora is t
 - **Honest proprietary support** — non-free firmware and drivers are opt-in, explained,
   and installed from vendor/Debian repositories. Nothing restricted is silently bundled.
 - **Canyon Lake Labs utilities** — Control Center, Laptop Manager, Hardware Center,
-  Performance Tuner, Network Manager, Backup, Recovery, System Cleaner, Terminal,
-  Welcome, Software Center, Update Center, Gaming Center, and the `aureon` CLI.
+  Performance Tuner, Network Manager, Theme Manager, Accounts, Backup, Recovery,
+  System Cleaner, Terminal, Welcome, Software Center, Update Center, Gaming Center,
+  Driver Fetcher, and the `aureon` CLI.
 - **Three real profiles** — Minimal, Standard, and Gaming package selections in the
   installer, with a supported profile change from Control Center or `aureon profile`.
 - **Laptop-first tuning** — battery health, brightness, keyboard backlight, radios,
@@ -92,15 +97,15 @@ cd Aureon-Linux
 ./build/build-iso.sh
 ```
 
-The ISO is written to `out/aureon-linux-1.2-aurora-amd64.iso` with a SHA-256 checksum
+The ISO is written to `out/aureon-linux-1.3-delfino-amd64.iso` with a SHA-256 checksum
 and build manifest beside it. Builds run inside a disposable Debian container; the host
 does not need root and is not modified. See [docs/building.md](docs/building.md).
 
 To validate an ISO:
 
 ```bash
-./scripts/validate-iso.sh out/aureon-linux-1.2-aurora-amd64.iso
-./scripts/qemu-smoke-test.sh out/aureon-linux-1.2-aurora-amd64.iso
+./scripts/validate-iso.sh out/aureon-linux-1.3-delfino-amd64.iso
+./scripts/qemu-smoke-test.sh out/aureon-linux-1.3-delfino-amd64.iso
 ```
 
 ## Documentation
@@ -109,6 +114,7 @@ To validate an ISO:
 |---|---|
 | Installation | [docs/installation.md](docs/installation.md) |
 | Getting started | [docs/getting-started.md](docs/getting-started.md) |
+| Delfino themes | [docs/delfino.md](docs/delfino.md) |
 | Gaming | [docs/gaming.md](docs/gaming.md) |
 | NVIDIA | [docs/nvidia.md](docs/nvidia.md) |
 | AMD | [docs/amd.md](docs/amd.md) |

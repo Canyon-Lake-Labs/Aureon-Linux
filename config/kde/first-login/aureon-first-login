@@ -15,16 +15,24 @@ if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
 fi
 if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
     plasma-apply-wallpaperimage \
-        /usr/share/wallpapers/aureon-aurora/contents/images/3840x2160.png \
+        /usr/share/wallpapers/aureon-delfino/contents/images/3840x2160.png \
         >/dev/null 2>&1 || true
 fi
 if command -v kwriteconfig6 >/dev/null 2>&1; then
-    kwriteconfig6 --file kdeglobals --group General --key AccentColor "56,225,255"
+    kwriteconfig6 --file kdeglobals --group General --key AccentColor "84,215,198"
     kwriteconfig6 --file kdeglobals --group Icons --key Theme "Aureon"
     kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme "Aureon"
 fi
 if command -v plasma-apply-lookandfeel >/dev/null 2>&1; then
     plasma-apply-lookandfeel --apply com.canyonlakelabs.aureon >/dev/null 2>&1 || true
+fi
+
+# Delfino's default experience is Aureon Aero. The Theme Manager applies the
+# panel layout through Plasma's supported scripting interface and records the
+# per-user selection. If it cannot run, the Aurora look-and-feel above remains
+# a usable fallback.
+if [ ! -e "$HOME/.config/aureon/theme.json" ] && command -v aureon-theme-manager >/dev/null 2>&1; then
+    aureon-theme-manager --apply 7 --variant aero >/dev/null 2>&1 || true
 fi
 
 touch "$MARKER"

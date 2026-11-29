@@ -166,3 +166,25 @@ lspci -nnk
 ```
 
 Redact usernames, serial numbers, and any tokens before posting.
+
+
+## Delfino network and audio diagnostics
+
+Run these in a terminal; they read the live system and do not change it:
+
+```bash
+aureon network status
+aureon network diagnose
+aureon audio status
+aureon audio diagnose
+```
+
+`network diagnose` reports NetworkManager, wpa_supplicant, rfkill, the wireless
+interface state and DNS. `audio diagnose` reports ALSA cards, PipeWire devices,
+services, UCM profiles and genuine kernel firmware requests.
+
+For a Gemini Lake Chromebook, the ISO includes `firmware-sof-signed` and creates
+the upstream-compatible `community/sof-glk.ri` link to Debian's `sof-apl.ri`.
+That fixes the missing firmware name; it does not prove that the codec, topology
+and UCM profile on a particular Chromebook are correct. Check `dmesg` and
+`aureon audio diagnose` before changing kernel or codec configuration.

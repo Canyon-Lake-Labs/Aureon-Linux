@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "aureon-7-aero",
+    "Name": "Aureon Aero Aero",
+    "Description": "Panel colours for Aureon Aero",
+    "Version": "1.3.0",
+    "License": "LicenseRef-CLL-2.0",
+    "Authors": [
+      {
+        "Name": "Canyon Lake Labs"
+      }
+    ]
+  }
+}

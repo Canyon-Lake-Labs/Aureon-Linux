@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "aureon-xp-blue",
+    "Name": "Aureon Luna Blue",
+    "Description": "Panel colours for Aureon Luna",
+    "Version": "1.3.0",
+    "License": "LicenseRef-CLL-2.0",
+    "Authors": [
+      {
+        "Name": "Canyon Lake Labs"
+      }
+    ]
+  }
+}

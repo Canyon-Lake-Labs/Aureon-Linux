@@ -27,7 +27,7 @@ drivers; Canyon Lake Labs does not patch hardware support into the kernel at 1.2
 | NVIDIA | `nvidia-open-kernel-dkms` | Turing (RTX 20xx) and newer |
 | VirtualBox | `vboxvideo` | Basic; 3D acceleration not tested |
 | VMware | `vmwgfx` | Basic |
-| QEMU/KVM | virtio-gpu, std VGA | Tested (Aurora ISO smoke test) |
+| QEMU/KVM | virtio-gpu, std VGA | Tested (Delfino ISO smoke test) |
 | Software | `llvmpipe` / `lavapipe` | Works; slow |
 
 ## What Canyon Lake Labs has actually tested

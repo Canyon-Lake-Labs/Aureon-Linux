@@ -1,6 +1,6 @@
 # Performance and resource use
 
-Aureon 1.2 “Aurora” is tuned to stay responsive on 2–4 GiB laptops without
+Aureon 1.3 “Delfino” is tuned to stay responsive on 2–4 GiB laptops without
 removing security features. This page separates **design changes**, **targets**,
 and **measured results**. Numbers are only listed when they came from a real
 boot of the image.

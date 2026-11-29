@@ -1,0 +1,17 @@
+[Colors:Window]
+BackgroundNormal=120,140,70
+ForegroundNormal=245,245,245
+DecorationHover=130,150,80
+DecorationFocus=130,150,80
+
+[Colors:Button]
+BackgroundNormal=236,233,216
+ForegroundNormal=0,0,0
+DecorationHover=130,150,80
+DecorationFocus=130,150,80
+
+[Colors:View]
+BackgroundNormal=255,255,255
+ForegroundNormal=0,0,0
+DecorationHover=130,150,80
+DecorationFocus=130,150,80

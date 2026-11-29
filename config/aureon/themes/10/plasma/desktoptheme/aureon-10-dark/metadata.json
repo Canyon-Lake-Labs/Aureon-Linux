@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "aureon-10-dark",
+    "Name": "Aureon Metro Dark",
+    "Description": "Panel colours for Aureon Metro",
+    "Version": "1.3.0",
+    "License": "LicenseRef-CLL-2.0",
+    "Authors": [
+      {
+        "Name": "Canyon Lake Labs"
+      }
+    ]
+  }
+}

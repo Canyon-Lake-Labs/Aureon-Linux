@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "aureon-11-dark",
+    "Name": "Aureon Fluent Dark centered",
+    "Description": "Panel colours for Aureon Fluent",
+    "Version": "1.3.0",
+    "License": "LicenseRef-CLL-2.0",
+    "Authors": [
+      {
+        "Name": "Canyon Lake Labs"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "KPlugin": {
+    "Id": "aureon-ubuntu-classic-light",
+    "Name": "Aureon Classic Light",
+    "Description": "Panel colours for Aureon Classic",
+    "Version": "1.3.0",
+    "License": "LicenseRef-CLL-2.0",
+    "Authors": [
+      {
+        "Name": "Canyon Lake Labs"
+      }
+    ]
+  }
+}

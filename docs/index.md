@@ -1,6 +1,6 @@
 # Aureon Linux documentation
 
-Aureon Linux 1.2 “Aurora” — published by Canyon Lake Labs.
+Aureon Linux 1.3 “Delfino” — published by Canyon Lake Labs.
 
 | Guide | What it covers |
 |---|---|
@@ -18,13 +18,14 @@ Aureon Linux 1.2 “Aurora” — published by Canyon Lake Labs.
 | [Installer](installer.md) | Calamares flow, profiles, driver opt-in, post-install cleanup |
 | [Fastfetch](fastfetch.md) | Plain ASCII logo and system information config |
 | [Driver Fetcher](driver-fetcher.md) | Hardware-driven firmware/driver planning |
+| [Delfino themes](delfino.md) | Eight selectable desktop experiences and Theme Manager |
 | [Laptops](laptop.md) | Battery, power profiles, brightness, radios, test status |
 | [Performance](performance.md) | Targets, lightweight defaults, real measurement method |
 | [Hardware](hardware.md) | Requirements, supported GPUs, tested configurations |
 | [Building](building.md) | Reproducible ISO pipeline and CI |
 | [Architecture](architecture.md) | Boot flow, layout, privilege model, first boot |
 | [Licensing](licensing.md) | What is open, what is proprietary, what is not shipped |
-| [Release notes](release-notes.md) | 1.2 Aurora changes and known issues |
+| [Release notes](release-notes.md) | 1.3 Delfino changes and known issues |
 | [FAQ](faq.md) | Common questions |
 
 Aureon is an independent distribution based on Debian GNU/Linux. It is **not**

@@ -1,6 +1,36 @@
-# Aureon Linux 1.2 “Aurora” — release notes
+# Aureon Linux 1.3 “Delfino” — release notes
 
-Released 2026-11-28 by Canyon Lake Labs.
+Released 2026-11-29 by Canyon Lake Labs.
+
+## 1.3 Delfino — desktop experiences and account login
+
+- Eight selectable Plasma 6 desktop experiences, all using original Aureon
+  artwork: Aureon Luna (XP-inspired, blue/silver/olive), Aureon Aero (the
+  default Windows 7-inspired experience), Aureon Metro (Windows 10-inspired),
+  Aureon Fluent (Windows 11-inspired, centred or left), Aureon Ubuntu, Aureon
+  Unity, Aureon Classic and native Aureon KDE.
+- New **Aureon Theme Manager** with previews, dependency checks, asynchronous
+  apply with real command output, rollback/restore, reset, and safe
+  import/export of user themes. Per-user selection survives reboot.
+- Aureon Aero is applied by first-login; the native Aureon KDE experience is
+  the fallback if a custom layout cannot load.
+- Delfino GRUB theme, countdown, compatibility/recovery/firmware entries and a
+  new Plymouth animation and status display.
+- SDDM lists local accounts for selection, with an explicit **Other user**
+  manual-username mode, password visibility toggle, session selection and
+  power controls. Automatic login remains opt-in and off by default.
+- **Aureon Accounts** manages local users through AccountsService and
+  PolicyKit: create, remove, display name, password, administrator role and
+  opt-in automatic login. The home directory is retained on deletion.
+- Wi-Fi/audio packaging corrections: `wpasupplicant`, `iw`, `wireless-regdb`,
+  `firmware-sof-signed`, `pipewire-audio`, Bluetooth SPA and `bluez-firmware`.
+  The build creates the upstream-compatible Gemini Lake `community/sof-glk.ri`
+  link to Debian's `sof-apl.ri`; this is a packaging fix, not a claim that
+  every Chromebook codec works.
+- New real diagnostics: `aureon audio status|diagnose` and
+  `aureon network status|diagnose`.
+- Physical Chromebook Wi-Fi/audio, UEFI Secure Boot, LUKS installs and other
+  hardware paths remain release blockers until tested on real hardware.
 
 ## 1.2.3 firmware and Driver Fetcher
 

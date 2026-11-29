@@ -1,6 +1,38 @@
-# Aureon Linux 1.3.1-beta2 “Delfino” — release notes
+# Aureon Linux 1.3.1-beta3 “Delfino” — release notes
 
 Released 2026-11-29 by Canyon Lake Labs.
+
+## 1.3.1-beta3 — KDE-first desktop, sessions and Gaming Hub
+
+- **Aureon KDE is now the default and flagship Plasma experience.** It uses a
+  deep navy/teal palette, cyan accent, floating rounded bottom panel and
+  refreshed original wallpaper. The other seven Plasma experiences remain
+  selectable.
+- Theme artwork and previews were regenerated with Claude from observed
+  Windows 7/10/11, Ubuntu 24.04, Xfce 4.18 and Bazzite references. No upstream
+  artwork or code was copied. Because the old `live-*.png` captures predate the
+  refresh, every theme is honestly recorded as **partially tested** until new
+  QEMU captures are made.
+- **Xfce 4** and an **Ubuntu-style GNOME** session can be installed on demand
+  from Theme Manager → Desktop sessions. They are real Debian sessions
+  selected at SDDM, not Plasma skins. KDE remains installed and selected by
+  default. The Ubuntu option uses GNOME Shell plus Yaru and Ubuntu Dock; it is
+  not Canonical Ubuntu and is not endorsed by Canonical.
+- **Gaming Hub** now has an honest Steam/Proton/overlay/GPU status hero and a
+  clear Install Steam / Launch Gaming Mode action. Steam install uses the
+  dedicated helper path that enables i386, refreshes APT, and installs
+  `steam-installer`; the generic APT path previously bypassed those steps.
+- Fixed APT candidate detection: `Installed: (none)` no longer makes
+  uninstalled Steam, Lutris, Wine and other components look unavailable.
+- Wi-Fi scan fallback: if NetworkManager throttles an immediate rescan, the
+  Network Manager shows the cached scan instead of falsely reporting no
+  networks. The UI now distinguishes Wi-Fi off, no adapter/no results, and a
+  real list.
+- Added the mainstream-distribution license audit and clean-room functional
+  specifications under `docs/`. No GPL/AGPL/CC-BY-SA implementation was copied.
+- Still unverified: physical Chromebook Wi-Fi/Bluetooth/audio, QEMU
+  session-switch test for Xfce/GNOME, fresh theme screenshots, Secure Boot,
+  LUKS and PolicyKit account mutation.
 
 ## 1.3.1-beta2 — Wi-Fi, firmware and repair
 

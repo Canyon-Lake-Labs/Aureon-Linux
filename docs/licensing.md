@@ -58,6 +58,8 @@ licenses. The CLL License does not restrict your rights in them.
 | Calamares | GPL-3.0+ | https://calamares.io/ |
 | Flatpak | LGPL-2.1+ | https://flatpak.org/ |
 | PySide6 / Qt | LGPL-3.0 / GPL-3.0 | https://code.qt.io/ |
+| Xfce 4 packages | GPL/LGPL/BSD, installed from Debian | `/usr/share/doc/xfce4*/copyright` |
+| GNOME Shell, Yaru, Ubuntu wallpapers | GPL/LGPL/CC-BY-SA, installed unmodified from Debian | `/usr/share/doc/<package>/copyright` |
 | Firmware blobs | Vendor licenses, redistributed by Debian | `/usr/share/doc/firmware-*/copyright` |
 
 Every installed package's copyright file is at
@@ -74,6 +76,9 @@ Bottles, or other proprietary applications. They are installed by the user:
 - **Steam** — Debian `non-free` `steam-installer`; the client is downloaded from
   Valve under the Steam Subscriber Agreement.
 - **Discord, Heroic, Bottles** — Flathub, opt-in, under their own terms.
+- **Xfce 4 and Ubuntu-style GNOME** — optional Debian sessions installed from
+  Theme Manager on request. They are not part of the CLL-licensed artwork and
+  retain their upstream licenses.
 
 The ISO includes proprietary **firmware** because Debian redistributes it with
 permission and many devices do not work without it. Those blobs are not Canyon

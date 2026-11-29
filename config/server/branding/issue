@@ -1,6 +1,5 @@
 Aureon Linux Server @VERSION@ (@CODENAME@) \n \l
 
-This is the Aureon Server live/installed console.
-Live medium: accounts are locked. Use the console menu to install.
+An Aureon Linux Server system. Console access is local; SSH and Cockpit are
+enabled only when chosen by the installer.
 Support: https://github.com/Canyon-Lake-Labs/Aureon-Linux/issues
-

@@ -197,3 +197,38 @@ after the rebuild.
 - Five 3840x2160 wallpapers generated from the procedural source.
 - Cloudflare CDN APT and ISO endpoints verified, including a 206 range request.
 - Fastfetch mark updated to match the simplified A/star geometry.
+
+
+## 1.2.3 firmware, Driver Fetcher, and Server edition
+
+### Desktop
+
+| Field | Value |
+|---|---|
+| ISO | `aureon-linux-1.2.3-aurora-amd64.iso` |
+| Size | 1,969,733,632 bytes |
+| SHA-256 | `b2c670406d41a891746c1df2d5d0d6ffb13b8cbd1e9d9501956df5ba73b7212e` |
+| Validation | PASSED |
+
+- Full common Wi-Fi/Ethernet firmware installed in the setup ISO.
+- Driver Fetcher present; live QEMU GUI launched and detected the virtual
+  Intel Ethernet controller, CPU microcode state and kernel restrictions.
+- `aureon-driver-fetcher` 1.2.3 package present in the image.
+
+### Server
+
+| Field | Value |
+|---|---|
+| ISO | `aureon-server-1.2.3-aurora-amd64.iso` |
+| Size | 788,068,352 bytes |
+| SHA-256 | `92469c931cc0047b499d220999cbf0c7d41ae2c7d3b472bd25c1fee8090a6ee8` |
+| Branch | `aureon-linux-server` |
+
+- QEMU BIOS ISO boot reached the Aureon Server console menu and serial console.
+- Interactive installer completed a 16 GiB whole-disk ext4 install with admin
+  user, SSH and Cockpit enabled; the installed disk booted to a login prompt.
+- `aureon-server-update --check` in the live image verified GitHub Pages,
+  Canyon Lake CDN and jsDelivr sources and found one pending security update.
+- Installer/update tests: 12 unit tests pass; package/build syntax checks pass.
+- Not tested: UEFI shim/MOK, LUKS and separate-home layouts, physical Wi-Fi,
+  Cockpit browser login, RAID/LVM, Secure Boot.

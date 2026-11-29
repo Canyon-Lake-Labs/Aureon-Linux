@@ -12,6 +12,11 @@ Released 2026-11-28 by Canyon Lake Labs.
   identifies firmware gaps, proposes a safe matched package plan with reasons,
   and installs only explicitly selected packages through `aureon-helper`.
 - NVIDIA proprietary drivers remain an explicit opt-in; no automatic install.
+- **Aureon Linux Server 1.2.3** is published on the `aureon-linux-server`
+  branch: headless ISO, console installer with ext4/LUKS/separate-home layouts,
+  Cockpit/SSH opt-in, full Wi-Fi/Ethernet firmware, signed updates and
+  `aureon-server-update`. The server QEMU install completed through first boot
+  and an update check verified all three signed sources.
 
 ## 1.2.2 visual identity and CDN update
 

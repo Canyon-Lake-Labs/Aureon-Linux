@@ -307,3 +307,40 @@ QEMU proves the Plasma/QML and package plumbing, not physical hardware support.
 - AccountsService account mutation on a real installed administrator session.
 - Plymouth splash visual capture (service/status was healthy).
 - Secure Boot, LUKS, separate-home, multi-monitor, physical GPUs.
+
+## 1.3.1-beta2 — Wi-Fi and firmware build
+
+| Field | Value |
+|---|---|
+| ISO | `aureon-linux-1.3.1-beta2-delfino-amd64.iso` |
+| Size | 2,129,270,784 bytes |
+| SHA-256 | `751279dcbdb651c16cad8f4ba9872dc526f64d3553e1e204dcfe8a309dd86b88` |
+| Validation | PASSED |
+
+### Evidence
+
+- The image validates the actual Wi-Fi payload: Intel
+  `iwlwifi-9000-pu-b0-jf-b0-46.ucode`, ath10k, Realtek, Broadcom, the
+  `wpa_supplicant` binary and the Aureon NetworkManager configuration.
+- QEMU virtual Wi-Fi test: after `modprobe mac80211_hwsim radios=2`,
+  NetworkManager enumerated `wlan0` and `wlan1`, `wpa_supplicant` was active,
+  and `aureon network diagnose` reported both as disconnected rather than
+  unavailable.
+- `aureon network repair` ran the fixed helper actions
+  `rfkill unblock wifi` and `nmcli radio wifi on` successfully.
+- The ISO contains the expanded firmware set but stays below 2 GiB by using
+  selective non-free firmware packages instead of the full `firmware-linux`
+  metapackage.
+- Theme Manager still shows the real QEMU screenshots and LIVE-TESTED records.
+- Automated tests: 112 passed.
+
+### Not proven
+
+- The physical Chromebook `wlp0s12f0`/iwlwifi path was not available. The
+  virtual Wi-Fi test proves the NetworkManager/wpa_supplicant stack, not the
+  physical radio, firmware revision, regulatory domain or access point.
+- Physical Bluetooth, SOF audio codec, suspend/resume, Secure Boot and LUKS.
+- AccountsService mutation on a real installed administrator account.
+
+The beta does not claim the physical Wi-Fi bug is fixed; it makes the required
+stack and firmware ship with the image and gives a real repair/diagnostic path.

@@ -1,6 +1,28 @@
-# Aureon Linux 1.3.1-beta1 “Delfino” — release notes
+# Aureon Linux 1.3.1-beta2 “Delfino” — release notes
 
 Released 2026-11-29 by Canyon Lake Labs.
+
+## 1.3.1-beta2 — Wi-Fi, firmware and repair
+
+- Expanded Debian 13 firmware manifest: Marvell Prestera,
+  older Broadcom bnx2, Intel misc, Intel graphics, AST/Cirrus/Samsung/Siano
+  in addition to the existing Intel, Realtek, Atheros,
+  Broadcom, MediaTek, Ethernet, Bluetooth and SOF packages.
+- `NetworkManager`, `wpa_supplicant`, `iw`, `wireless-regdb`, `rfkill`,
+  `ethtool`, VPN plugins and connection editor are installed from the setup
+  image.
+- New `aureon network repair` and Network Manager **Repair Wi-Fi** action:
+  clears a soft rfkill block and asks NetworkManager to enable Wi-Fi through
+  the fixed Aureon helper. It does not alter credentials or security settings.
+- `aureon network diagnose` now reports real `iw` inventory and kernel
+  firmware errors, and explicitly calls out missing `wpa_supplicant`, rfkill
+  blocks and unavailable Wi-Fi devices.
+- `NetworkManager` gets conservative Wi-Fi defaults: no random scan MAC and
+  powersave enabled. Diagnostics remain the source of truth; no physical
+  Chromebook is claimed fixed.
+- Beta2 keeps the real theme screenshots and live-test verification records.
+- Still unverified: physical iwlwifi Wi-Fi, Bluetooth, Chromebook SOF audio,
+  suspend/resume, Secure Boot, LUKS, account mutation through PolicyKit.
 
 ## 1.3.1-beta1 — real previews and verification
 

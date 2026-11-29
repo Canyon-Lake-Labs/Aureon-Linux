@@ -19,6 +19,7 @@ Aureon Linux 1.3.1-beta1 “Delfino” — published by Canyon Lake Labs.
 | [Fastfetch](fastfetch.md) | Plain ASCII logo and system information config |
 | [Driver Fetcher](driver-fetcher.md) | Hardware-driven firmware/driver planning |
 | [Delfino themes](delfino.md) | Eight selectable desktop experiences and Theme Manager |
+| [Wi-Fi and Ethernet](wifi.md) | Firmware bundle, diagnostics and Wi-Fi repair |
 | [Laptops](laptop.md) | Battery, power profiles, brightness, radios, test status |
 | [Performance](performance.md) | Targets, lightweight defaults, real measurement method |
 | [Hardware](hardware.md) | Requirements, supported GPUs, tested configurations |

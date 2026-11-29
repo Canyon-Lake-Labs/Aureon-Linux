@@ -9,11 +9,11 @@ windowPlacement: center
 strings:
     productName:         Aureon Linux
     shortProductName:    Aureon
-    version:             1.3.1
-    shortVersion:        1.3.1
-    versionedName:       Aureon Linux 1.3.1 "Delfino" Beta
-    shortVersionedName:  Aureon 1.3.1 Beta
-    bootloaderEntryName: Aureon Linux 1.3.1 Delfino Beta
+    version:             1.3.1-beta2
+    shortVersion:        1.3.1-beta2
+    versionedName:       Aureon Linux 1.3.1-beta2 "Delfino" Beta
+    shortVersionedName:  Aureon 1.3.1-beta2 Beta
+    bootloaderEntryName: Aureon Linux 1.3.1-beta2 Delfino Beta
     productUrl:          https://canyonlakelabs.com/aureon
     supportUrl:          https://github.com/Canyon-Lake-Labs/Aureon-Linux/issues
     knownIssuesUrl:      https://github.com/Canyon-Lake-Labs/Aureon-Linux/issues

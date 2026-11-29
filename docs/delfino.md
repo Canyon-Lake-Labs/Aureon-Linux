@@ -1,6 +1,6 @@
-# Aureon Linux 1.3.1-beta1 Delfino — desktop experiences
+# Aureon Linux 1.3.1-beta2 Delfino — desktop experiences
 
-Delfino beta 1 turns Aureon's KDE Plasma desktop into a selectable set of complete
+Delfino beta 2 turns Aureon's KDE Plasma desktop into a selectable set of complete
 desktop experiences. A theme changes the panel layout, launcher, taskbar
 behaviour, window decoration, colours, icons, cursor, sound theme, wallpaper
 and animation policy — not only the wallpaper.

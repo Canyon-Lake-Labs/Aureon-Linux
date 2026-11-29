@@ -457,6 +457,10 @@ done
 install -Dm644 "$SRC/config/system/zramswap" "$ROOT/etc/default/zramswap"
 install -Dm644 "$SRC/config/system/earlyoom" "$ROOT/etc/default/earlyoom"
 
+# ---- NetworkManager Wi-Fi defaults ----
+install -d "$ROOT/etc/NetworkManager/conf.d"
+install -m644 "$SRC/config/network/10-aureon-wifi.conf" "$ROOT/etc/NetworkManager/conf.d/10-aureon-wifi.conf"
+
 # ---- security defaults ----
 install -d "$ROOT/etc/ufw" "$ROOT/etc/apparmor.d" "$ROOT/etc/sysctl.d" \
           "$ROOT/etc/apt/apt.conf.d" "$ROOT/etc/polkit-1/rules.d" "$ROOT/etc/polkit-1/actions"

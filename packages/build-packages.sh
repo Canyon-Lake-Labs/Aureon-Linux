@@ -88,7 +88,7 @@ rm -rf "$KR"
 
 echo "==> Building metapackages"
 build_deb aureon-base "$AUREON_VERSION" all \
-  "linux-image-amd64, firmware-linux, network-manager, pipewire, wireplumber, pipewire-pulse, apparmor, ufw, flatpak, sudo, pkexec, ca-certificates, grub2-common" \
+  "linux-image-amd64, firmware-linux-free, firmware-iwlwifi, firmware-realtek, firmware-atheros, firmware-brcm80211, firmware-mediatek, firmware-misc-nonfree, wpasupplicant, iw, wireless-regdb, network-manager, pipewire, wireplumber, pipewire-pulse, apparmor, ufw, flatpak, sudo, pkexec, ca-certificates, grub2-common" \
   "Aureon Linux base system metapackage" metapackages
 build_deb aureon-desktop "$AUREON_VERSION" all \
   "aureon-base, kde-plasma-desktop, plasma-workspace, sddm, kwin-wayland, plasma-nm, plasma-pa, dolphin, konsole, xdg-desktop-portal-kde, breeze" \

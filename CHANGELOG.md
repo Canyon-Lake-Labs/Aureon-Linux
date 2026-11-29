@@ -1,3 +1,13 @@
+## 1.3.1-beta2 — Wi-Fi repair and complete firmware
+
+- Added missing Debian 13 firmware packages for Marvell, Intel,
+  Broadcom bnx2, AST/Cirrus/Samsung/Siano.
+- Added NetworkManager Wi-Fi defaults, VPN plugins and connection editor.
+- Added fixed-helper `wifi-repair` action and Network Manager/CLI repair.
+- Expanded Wi-Fi diagnostics with `iw`, rfkill, wpa_supplicant and kernel
+  firmware errors.
+- Version updated to 1.3.1-beta2; beta1 evidence and release preserved.
+
 ## 1.3.1-beta1 — real beta evidence
 
 - Theme previews replaced with actual 1280x800 QEMU screenshots for all 13

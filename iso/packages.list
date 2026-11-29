@@ -11,7 +11,7 @@ squashfs-tools
 # ---- kernel, firmware, microcode -----------------------------------------
 linux-image-amd64
 linux-headers-amd64
-firmware-linux
+firmware-linux-free
 firmware-iwlwifi
 firmware-amd-graphics
 firmware-realtek
@@ -20,6 +20,14 @@ firmware-brcm80211
 firmware-intel-sound
 firmware-sof-signed
 firmware-misc-nonfree
+firmware-siano
+firmware-samsung
+firmware-cirrus
+firmware-ast
+firmware-intel-graphics
+firmware-intel-misc
+firmware-marvell-prestera
+firmware-bnx2
 firmware-mediatek
 firmware-bnx2x
 firmware-netxen
@@ -49,6 +57,11 @@ sudo
 pkexec
 polkitd
 network-manager
+wireguard-tools
+nm-connection-editor
+network-manager-vpnc
+network-manager-openconnect
+network-manager-openvpn
 bluez-firmware
 wireless-regdb
 iw

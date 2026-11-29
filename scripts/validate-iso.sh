@@ -136,6 +136,13 @@ if xorriso -osirrox on -indev "$ISO" -extract /live/filesystem.squashfs "$WORK/f
             bad "rootfs missing: $f"
         fi
     done
+    for fw in         usr/lib/firmware/iwlwifi-9000-pu-b0-jf-b0-46.ucode         usr/lib/firmware/ath10k         usr/lib/firmware/rtl_nic         usr/lib/firmware/brcm         usr/sbin/wpa_supplicant         etc/NetworkManager/conf.d/10-aureon-wifi.conf; do
+        if grep -q "squashfs-root/$fw" <<<"$SQUASH_LIST"; then
+            ok "Wi-Fi payload: $fw"
+        else
+            bad "Wi-Fi payload missing: $fw"
+        fi
+    done
     if grep -q 'usr/lib/firmware/intel/sof/community/sof-glk.ri ->' <<<"$SQUASH_LIST"; then
         ok "Gemini Lake SOF compatibility link present"
     else

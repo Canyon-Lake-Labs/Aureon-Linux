@@ -33,7 +33,7 @@ Item {
         }
 
         Text {
-            text: "1.3.1  ·  DELFINO BETA"
+            text: "1.3.1-beta2  ·  DELFINO BETA"
             color: "#54D7C6"
             font.family: "Noto Sans"
             font.pixelSize: 16

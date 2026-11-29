@@ -106,7 +106,7 @@ Rectangle {
                 font.letterSpacing: 7
             }
             Text {
-                text: "LINUX 1.3.1 BETA  ·  DELFINO"
+                text: "LINUX 1.3.1 BETA2  ·  DELFINO"
                 color: "#54D7C6"
                 font.family: "Noto Sans"
                 font.pixelSize: 10

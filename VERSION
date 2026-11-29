@@ -1,8 +1,8 @@
 # Aureon Linux release metadata — sourced by build scripts.
 AUREON_NAME="Aureon Linux"
 AUREON_ID=aureon
-AUREON_VERSION="1.2.2"
-AUREON_VERSION_DISPLAY="1.2.2"
+AUREON_VERSION="1.2.3"
+AUREON_VERSION_DISPLAY="1.2.3"
 AUREON_CODENAME="Aurora"
 AUREON_CODENAME_LOWER="aurora"
 AUREON_CHANNEL="stable"

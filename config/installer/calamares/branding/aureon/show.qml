@@ -33,7 +33,7 @@ Item {
         }
 
         Text {
-            text: "1.2.2  ·  AURORA"
+            text: "1.2.3  ·  AURORA"
             color: "#38E1FF"
             font.family: "Noto Sans"
             font.pixelSize: 16

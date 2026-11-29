@@ -103,6 +103,15 @@ To validate an ISO:
 ./scripts/qemu-smoke-test.sh out/aureon-linux-1.2-aurora-amd64.iso
 ```
 
+## Aureon Linux Server (headless)
+
+A console/serial-first edition lives alongside the desktop ISO: build with
+`scripts/build-server-iso.sh`. See [docs/server.md](docs/server.md),
+[docs/server-install.md](docs/server-install.md),
+[docs/server-updates.md](docs/server-updates.md) and
+[docs/server-test-plan.md](docs/server-test-plan.md). ISO boot and install
+testing is still outstanding.
+
 ## Documentation
 
 | Guide | Link |

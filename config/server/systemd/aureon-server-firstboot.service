@@ -1,0 +1,17 @@
+[Unit]
+Description=Aureon Server first-boot update check
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/var/lib/aureon/firstboot-done
+ConditionKernelCommandLine=!boot=live
+
+[Service]
+Type=oneshot
+# Never fail boot: the network may be absent. Check only, no installs.
+ExecStart=-/usr/bin/aureon-server-update --check --quiet
+ExecStart=/bin/mkdir -p /var/lib/aureon
+ExecStart=/bin/touch /var/lib/aureon/firstboot-done
+TimeoutStartSec=5min
+
+[Install]
+WantedBy=multi-user.target

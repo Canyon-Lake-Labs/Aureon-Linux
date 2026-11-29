@@ -1,0 +1,17 @@
+[Unit]
+Description=Aureon Server update metadata check
+Documentation=file:///usr/share/doc/aureon-server/server-updates.md
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/usr/bin/aureon-server-update
+ConditionKernelCommandLine=!boot=live
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+ExecStart=/usr/bin/aureon-server-update --check --quiet
+StateDirectory=aureon
+StateDirectoryMode=0755
+TimeoutStartSec=15min
+# Check only: this unit never installs or removes packages.

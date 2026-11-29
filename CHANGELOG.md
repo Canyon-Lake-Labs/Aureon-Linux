@@ -3,6 +3,16 @@
 All notable changes to Aureon Linux. The application suite has its own
 changelog in the `software` repository; this file covers the distribution.
 
+## Unreleased — Aureon Linux Server (branch aureon-linux-server)
+
+### Added
+
+- Headless server edition: `iso/packages.server.list`, `scripts/build-server-iso.sh`,
+  `scripts/build-server-inner.sh`, `config/server/`.
+- `aureon-server-install` (interactive console installer), `aureon-server-update`
+  (status/check/apply, JSON status file, daily check timer), docs/server*.md.
+- Not yet boot- or install-tested; see docs/server-test-plan.md.
+
 ## 1.2.1 — “Aurora” maintenance (2026-11-28)
 
 ### Added

@@ -1,0 +1,520 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
+"""aureon-server-install — interactive console installer for Aureon Server.
+
+Always interactive; there is no unattended mode. It erases ONE whole disk that
+the operator selects and confirms by typing the device path. Method: GPT
+partitioning (sfdisk), ext4 root (optionally LUKS2, or a separate /home),
+rsync of the mounted live squashfs, then GRUB (UEFI and/or BIOS) installed
+from a chroot. Log: /var/log/aureon-server-install.log. Must run as root.
+"""
+import getpass
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+
+LOG = "/var/log/aureon-server-install.log"
+LIVE_LABEL = "AUREON_SERVER"
+TARGET = "/target"
+ESP_GUID = "C12A7328-F81F-11D2-BA4B-00A0C93B8E4F"
+BIOS_GUID = "21686148-6449-6E6F-744E-656564454649"
+LINUX_GUID = "0FC63DAF-8483-4772-8E79-3D69D8477DE4"
+MIN_DISK = 8 * 1024 ** 3
+HOST_RE = re.compile(r"^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$")
+USER_RE = re.compile(r"^[a-z_][a-z0-9_-]{0,31}$")
+RESERVED_USERS = {"root", "daemon", "bin", "sys", "sync", "games", "man", "lp", "mail",
+                  "news", "uucp", "proxy", "www-data", "backup", "list", "irc", "nobody",
+                  "sshd", "systemd-network", "messagebus"}
+KEY_RE = re.compile(r"^(ssh-(ed25519|rsa)|ecdsa-sha2-nistp(256|384|521)|sk-ssh-ed25519@openssh\.com)\s+[A-Za-z0-9+/=]+(\s+\S.*)?$")
+
+
+class InstallError(Exception):
+    pass
+
+
+def log(msg):
+    line = "%s %s" % (time.strftime("%Y-%m-%dT%H:%M:%S"), msg)
+    try:
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+
+
+# ---- pure helpers (unit-tested) -------------------------------------------
+
+def valid_hostname(h):
+    return bool(HOST_RE.match(h or ""))
+
+
+def valid_username(u):
+    return bool(USER_RE.match(u or "")) and u not in RESERVED_USERS
+
+
+def valid_ssh_key(k):
+    k = (k or "").strip()
+    return "\n" not in k and bool(KEY_RE.match(k))
+
+
+def valid_timezone(tz, root="/usr/share/zoneinfo"):
+    if not tz or tz.startswith("/") or ".." in tz.split("/"):
+        return False
+    return os.path.isfile(os.path.join(root, tz))
+
+
+def part_path(disk, n):
+    """/dev/sda,1 -> /dev/sda1 ; /dev/nvme0n1,1 -> /dev/nvme0n1p1"""
+    sep = "p" if disk[-1].isdigit() else ""
+    return "%s%s%d" % (disk, sep, n)
+
+
+def iter_nodes(node):
+    yield node
+    for c in node.get("children") or []:
+        yield from iter_nodes(c)
+
+
+def parse_lsblk(doc):
+    """lsblk -J -b -o NAME,PATH,TYPE,SIZE,MODEL,SERIAL,RM,RO,LABEL,MOUNTPOINTS
+    -> list of whole-disk dicts with their descendants' mountpoints/labels."""
+    disks = []
+    for d in doc.get("blockdevices", []):
+        if d.get("type") != "disk":
+            continue
+        mounts, labels = [], []
+        for n in iter_nodes(d):
+            mounts += [m for m in (n.get("mountpoints") or []) if m]
+            if n.get("label"):
+                labels.append(n["label"])
+        disks.append({"path": d.get("path") or "/dev/" + d["name"],
+                      "size": int(d.get("size") or 0),
+                      "model": (d.get("model") or "").strip(),
+                      "serial": (d.get("serial") or "").strip(),
+                      "removable": bool(d.get("rm")), "ro": bool(d.get("ro")),
+                      "mounts": mounts, "labels": labels})
+    return disks
+
+
+def protected_reason(disk, live_disks=()):
+    """Why this disk must not be offered, or None if it is a candidate."""
+    if disk["path"] in live_disks:
+        return "holds the live medium"
+    if LIVE_LABEL in disk["labels"]:
+        return "carries the %s live label" % LIVE_LABEL
+    if any(m == "/" or m.startswith("/run/live") or m.startswith("/lib/live") or m == "/usr"
+           for m in disk["mounts"]):
+        return "has the running system or live medium mounted"
+    if disk["mounts"]:
+        return "has mounted filesystems (%s)" % ", ".join(sorted(set(disk["mounts"]))[:3])
+    if disk["ro"]:
+        return "is read-only"
+    if disk["size"] < MIN_DISK:
+        return "is smaller than 8 GiB"
+    return None
+
+
+def human_size(n):
+    for unit in ("B", "KiB", "MiB", "GiB", "TiB"):
+        if n < 1024 or unit == "TiB":
+            return ("%d %s" % (n, unit)) if unit == "B" else "%.1f %s" % (n, unit)
+        n /= 1024.0
+
+
+def partition_plan(disk, uefi, root_gib=None, boot=False):
+    """Return (sfdisk_script, layout) where layout maps role -> device path.
+    Roles: bios_grub (BIOS), esp (UEFI), boot (only with LUKS), root, home (optional).
+    UEFI: ESP 512MiB. BIOS: 1MiB bios_grub. root_gib=None => root uses the disk."""
+    lines = ["label: gpt", ""]
+    layout, n = {}, 0
+
+    def add(size, guid, name, role):
+        nonlocal n
+        n += 1
+        lines.append("size=%s, type=%s, name=\"%s\"" % (size, guid, name))
+        layout[role] = part_path(disk, n)
+
+    if uefi:
+        add("512MiB", ESP_GUID, "aureon-esp", "esp")
+    else:
+        add("1MiB", BIOS_GUID, "aureon-biosgrub", "bios_grub")
+    if boot:  # unencrypted /boot so GRUB never needs to unlock LUKS
+        add("1GiB", LINUX_GUID, "aureon-boot", "boot")
+    if root_gib:
+        add("%dGiB" % root_gib, LINUX_GUID, "aureon-root", "root")
+        lines.append("type=%s, name=\"aureon-home\"" % LINUX_GUID)
+        n += 1
+        layout["home"] = part_path(disk, n)
+    else:
+        lines.append("type=%s, name=\"aureon-root\"" % LINUX_GUID)
+        n += 1
+        layout["root"] = part_path(disk, n)
+    return "\n".join(lines) + "\n", layout
+
+
+def make_fstab(entries):
+    """entries: [(spec, mountpoint, fstype, options, passno)] -> fstab text."""
+    out = ["# /etc/fstab — generated by aureon-server-install (UUID based)"]
+    for spec, mp, fs, opts, pas in entries:
+        out.append("%s\t%s\t%s\t%s\t0\t%d" % (spec, mp, fs, opts, pas))
+    return "\n".join(out) + "\n"
+
+
+def make_crypttab(name, uuid):
+    return "%s UUID=%s none luks,discard\n" % (name, uuid)
+
+
+# ---- system interaction ------------------------------------------------------
+
+def run(cmd, input=None, check=True, chroot=None, quiet_input=True):
+    """Run a command, logging it (never the stdin payload, which may be a secret)."""
+    if chroot:
+        cmd = ["chroot", chroot] + cmd
+    log("run: " + " ".join(cmd))
+    r = subprocess.run(cmd, input=input, text=True, capture_output=True)
+    if r.stdout.strip():
+        log("  out: " + r.stdout.strip()[-1500:])
+    if r.stderr.strip():
+        log("  err: " + r.stderr.strip()[-1500:])
+    if check and r.returncode != 0:
+        raise InstallError("%s failed (exit %d): %s" % (cmd[0 if not chroot else 2], r.returncode,
+                                                         (r.stderr or r.stdout).strip()[-300:]))
+    return r
+
+
+def ask(prompt, default=None, check=None, err="Invalid value."):
+    while True:
+        raw = input("%s%s: " % (prompt, " [%s]" % default if default else "")).strip()
+        val = raw or default or ""
+        if val and (check is None or check(val)):
+            return val
+        print(err)
+
+
+def yesno(prompt, default=False):
+    raw = input("%s [%s]: " % (prompt, "Y/n" if default else "y/N")).strip().lower()
+    return default if not raw else raw.startswith("y")
+
+
+def live_disks():
+    """Whole disks backing the live medium and the running root."""
+    found = set()
+    for mp in ("/run/live/medium", "/lib/live/mount/medium", "/"):
+        r = run(["findmnt", "-n", "-o", "SOURCE", "--target", mp], check=False)
+        src = r.stdout.strip().split("[")[0]
+        if src.startswith("/dev/"):
+            k = run(["lsblk", "-ndo", "PKNAME", src], check=False).stdout.split()
+            found.add("/dev/" + k[0] if k else src)
+    return found
+
+
+def candidate_disks():
+    r = run(["lsblk", "-J", "-b", "-o",
+             "NAME,PATH,TYPE,SIZE,MODEL,SERIAL,RM,RO,LABEL,MOUNTPOINTS"])
+    live = live_disks()
+    ok, skipped = [], []
+    for d in parse_lsblk(json.loads(r.stdout)):
+        why = protected_reason(d, live)
+        (skipped if why else ok).append((d, why))
+    return ok, skipped
+
+
+def choose_disk():
+    ok, skipped = candidate_disks()
+    for d, why in skipped:
+        print("  (not offered) %-14s %s: %s" % (d["path"], human_size(d["size"]), why))
+    if not ok:
+        raise InstallError("no suitable target disk found")
+    print("\nAvailable disks:")
+    for i, (d, _) in enumerate(ok, 1):
+        print("  %d) %-14s %10s  %s %s%s" % (i, d["path"], human_size(d["size"]), d["model"],
+                                            d["serial"], "  [removable]" if d["removable"] else ""))
+    idx = ask("Select disk number", check=lambda v: v.isdigit() and 1 <= int(v) <= len(ok))
+    return ok[int(idx) - 1][0]
+
+
+def collect_options(disk):
+    o = {"disk": disk["path"], "uefi": os.path.isdir("/sys/firmware/efi")}
+    o["hostname"] = ask("Hostname", "aureon-server", valid_hostname, "Use letters, digits, hyphens.")
+    o["timezone"] = ask("Timezone (e.g. UTC, America/Chicago)", "UTC", valid_timezone, "Unknown timezone.")
+    o["user"] = ask("Admin username", None, valid_username, "Lowercase name, not a reserved account.")
+    o["key"] = o["password"] = None
+    print("Admin login: an SSH key and/or a password. At least one is required.")
+    while not (o["key"] or o["password"]):
+        k = input("SSH public key (one line, empty to skip): ").strip()
+        if k and not valid_ssh_key(k):
+            print("That does not look like a valid public key.")
+            continue
+        o["key"] = k or None
+        if yesno("Set a password for %s (used for console and sudo)" % o["user"], not k):
+            while True:
+                p1 = getpass.getpass("Password: ")
+                if len(p1) < 8:
+                    print("At least 8 characters.")
+                elif p1 != getpass.getpass("Repeat password: "):
+                    print("Passwords differ.")
+                else:
+                    o["password"] = p1
+                    break
+        if not (o["key"] or o["password"]):
+            print("You must supply a key or a password.")
+    print("\nDisk layout:\n  1) single ext4 root\n  2) ext4 root + separate /home\n"
+          "  3) LUKS2-encrypted root (+ unencrypted /boot); passphrase asked at every boot")
+    o["layout"] = ask("Layout", "1", lambda v: v in "123" and len(v) == 1)
+    o["root_gib"] = None
+    if o["layout"] == "2":
+        max_gib = max(8, disk["size"] // 1024 ** 3 - 4)
+        o["root_gib"] = int(ask("Root size in GiB (rest becomes /home)", "20",
+                                lambda v: v.isdigit() and 8 <= int(v) <= max_gib, "Between 8 and %d." % max_gib))
+    if o["layout"] == "3":
+        while True:
+            p1 = getpass.getpass("LUKS passphrase (min 12 chars): ")
+            if len(p1) < 12:
+                print("Too short.")
+            elif p1 != getpass.getpass("Repeat passphrase: "):
+                print("Passphrases differ.")
+            else:
+                o["luks_pass"] = p1
+                break
+    o["ssh"] = yesno("Enable the SSH server now? (off otherwise; keys/password per above)", bool(o["key"]))
+    o["cockpit"] = yesno("Enable the Cockpit web console on port 9090? (logs in with the admin account)", False)
+    return o
+
+
+def confirm(o, disk):
+    print("\n=== SUMMARY: ALL DATA ON %s WILL BE DESTROYED ===" % o["disk"])
+    print("  Disk: %s %s (%s)\n  Boot mode: %s\n  Hostname: %s   Timezone: %s\n  Admin: %s (%s)\n"
+          "  Layout: %s\n  SSH server: %s   Cockpit: %s" % (
+              o["disk"], human_size(disk["size"]), disk["model"], "UEFI" if o["uefi"] else "BIOS",
+              o["hostname"], o["timezone"], o["user"],
+              "+".join(x for x, y in (("ssh key", o["key"]), ("password", o["password"])) if y),
+              {"1": "ext4 root", "2": "ext4 root + /home", "3": "LUKS2 root + /boot"}[o["layout"]],
+              "enabled" if o["ssh"] else "disabled", "enabled" if o["cockpit"] else "disabled"))
+    if input("Type the device path (%s) to confirm: " % o["disk"]).strip() != o["disk"]:
+        raise InstallError("device path not confirmed; nothing was changed")
+    if input("Type ERASE to start the installation: ").strip() != "ERASE":
+        raise InstallError("not confirmed; nothing was changed")
+
+
+# ---- installation -------------------------------------------------------------
+
+SQUASH_MNT = "/run/aureon-squash"
+SQUASH_CANDIDATES = ("/run/live/medium/live/filesystem.squashfs",
+                     "/lib/live/mount/medium/live/filesystem.squashfs")
+BINDS = ("dev", "dev/pts", "proc", "sys", "run")
+
+
+class Mounts:
+    """Tracks mounts/mappers so they are always undone, in reverse order."""
+    def __init__(self):
+        self.stack = []
+
+    def mount(self, args, target):
+        os.makedirs(target, exist_ok=True)
+        run(["mount"] + args + [target])
+        self.stack.append(("umount", target))
+
+    def luks(self, name):
+        self.stack.append(("luks", name))
+
+    def cleanup(self):
+        for kind, what in reversed(self.stack):
+            if kind == "umount":
+                run(["umount", "-l", what], check=False)
+            else:
+                run(["cryptsetup", "close", what], check=False)
+        self.stack = []
+
+
+def blkid(dev):
+    return run(["blkid", "-s", "UUID", "-o", "value", dev]).stdout.strip()
+
+
+def partition_and_format(o, m):
+    script, lay = partition_plan(o["disk"], o["uefi"], o["root_gib"], boot=o["layout"] == "3")
+    run(["wipefs", "-a", o["disk"]])
+    run(["sfdisk", "--wipe", "always", "--wipe-partitions", "always", o["disk"]], input=script)
+    run(["udevadm", "settle"], check=False)
+    for _ in range(20):
+        if all(os.path.exists(p) for p in lay.values()):
+            break
+        time.sleep(0.5)
+    else:
+        raise InstallError("partition device nodes did not appear")
+    if "esp" in lay:
+        run(["mkfs.vfat", "-F", "32", "-n", "AUREON-ESP", lay["esp"]])
+    if "boot" in lay:
+        run(["mkfs.ext4", "-F", "-L", "aureon-boot", lay["boot"]])
+    root_dev = lay["root"]
+    o["luks_uuid"] = None
+    if o["layout"] == "3":
+        key = o["luks_pass"]
+        run(["cryptsetup", "luksFormat", "--type", "luks2", "--batch-mode", "--key-file=-", root_dev], input=key)
+        o["luks_uuid"] = blkid(root_dev)
+        run(["cryptsetup", "open", "--key-file=-", root_dev, "aureon-root"], input=key)
+        m.luks("aureon-root")
+        root_dev = "/dev/mapper/aureon-root"
+    run(["mkfs.ext4", "-F", "-L", "aureon-root", root_dev])
+    if "home" in lay:
+        run(["mkfs.ext4", "-F", "-L", "aureon-home", lay["home"]])
+    return lay, root_dev
+
+
+def mount_target(lay, root_dev, m):
+    m.mount([root_dev], TARGET)
+    if "home" in lay:
+        m.mount([lay["home"]], TARGET + "/home")
+    if "boot" in lay:
+        m.mount([lay["boot"]], TARGET + "/boot")
+    if "esp" in lay:
+        m.mount([lay["esp"]], TARGET + "/boot/efi")
+
+
+def copy_system(m):
+    src = next((p for p in SQUASH_CANDIDATES if os.path.exists(p)), None)
+    if not src:
+        raise InstallError("live squashfs not found; installer must run from the Aureon Server live ISO")
+    m.mount(["-t", "squashfs", "-o", "ro,loop", src], SQUASH_MNT)
+    print("Copying system (this takes a few minutes)...")
+    excl = ["/proc/*", "/sys/*", "/dev/*", "/run/*", "/tmp/*", "/target", "/lost+found"]
+    cmd = ["rsync", "-aHAXx", "--numeric-ids"] + ["--exclude=" + e for e in excl]
+    run(cmd + [SQUASH_MNT + "/", TARGET + "/"])
+    for d in ("proc", "sys", "dev", "run", "tmp"):
+        os.makedirs(os.path.join(TARGET, d), exist_ok=True)
+    os.chmod(TARGET + "/tmp", 0o1777)
+
+
+def write(path, text, mode=0o644):
+    full = TARGET + path
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(text)
+    os.chmod(full, mode)
+
+
+def configure(o, lay, root_dev, m):
+    for b in BINDS:
+        m.mount(["--bind", "/" + b], TARGET + "/" + b)
+    ch = lambda c, **k: run(c, chroot=TARGET, **k)
+    root_uuid = blkid(root_dev)
+    fs = [("UUID=" + root_uuid, "/", "ext4", "errors=remount-ro", 1)]
+    if "boot" in lay:
+        fs.append(("UUID=" + blkid(lay["boot"]), "/boot", "ext4", "defaults", 2))
+    if "home" in lay:
+        fs.append(("UUID=" + blkid(lay["home"]), "/home", "ext4", "defaults", 2))
+    if "esp" in lay:
+        fs.append(("UUID=" + blkid(lay["esp"]), "/boot/efi", "vfat", "umask=0077", 1))
+    write("/etc/fstab", make_fstab(fs))
+    if o["luks_uuid"]:
+        write("/etc/crypttab", make_crypttab("aureon-root", o["luks_uuid"]))
+    write("/etc/hostname", o["hostname"] + "\n")
+    write("/etc/hosts", "127.0.0.1\tlocalhost\n127.0.1.1\t%s\n::1\tlocalhost ip6-localhost ip6-loopback\n" % o["hostname"])
+    write("/etc/timezone", o["timezone"] + "\n")
+    lt = TARGET + "/etc/localtime"
+    if os.path.lexists(lt):
+        os.unlink(lt)
+    os.symlink("/usr/share/zoneinfo/" + o["timezone"], lt)
+    write("/etc/machine-id", "")  # regenerated on first boot
+    # Live-only console: the installed system gets a normal login getty.
+    shutil.rmtree(TARGET + "/etc/systemd/system/getty@tty1.service.d", ignore_errors=True)
+    shutil.rmtree(TARGET + "/etc/systemd/system/serial-getty@ttyS0.service.d", ignore_errors=True)
+    # Admin account. Secrets go to chpasswd via stdin only.
+    ch(["useradd", "-m", "-s", "/bin/bash", "-G", "sudo", o["user"]])
+    ch(["passwd", "-l", "root"])
+    if o["password"]:
+        ch(["chpasswd"], input="%s:%s\n" % (o["user"], o["password"]))
+    else:
+        ch(["passwd", "-d", o["user"]], check=False)
+        ch(["passwd", "-l", o["user"]])
+    if o["key"]:
+        home = "/home/%s/.ssh" % o["user"]
+        os.makedirs(TARGET + home, mode=0o700, exist_ok=True)
+        write(home + "/authorized_keys", o["key"].strip() + "\n", 0o600)
+        ch(["chown", "-R", "%s:%s" % (o["user"], o["user"]), home])
+    if o["key"] and not o["password"]:
+        write("/etc/sudoers.d/90-aureon-admin", "%s ALL=(ALL) NOPASSWD:ALL\n" % o["user"], 0o440)
+    # Services. SSH and Cockpit only if explicitly chosen.
+    en = ["NetworkManager", "chrony", "ufw", "fail2ban", "unattended-upgrades",
+          "aureon-server-update-check.timer", "aureon-server-firstboot.service"]
+    ch(["ufw", "--force", "enable"], check=False)  # offline: only sets ENABLED=yes in chroot
+    ufw = ["ufw", "allow", "22/tcp"] if o["ssh"] else None
+    if ufw:
+        ch(ufw, check=False)
+    en.append("ssh" if o["ssh"] else None)
+    if o["cockpit"]:
+        en.append("cockpit.socket")
+        ch(["ufw", "allow", "9090/tcp"], check=False)
+    for u in filter(None, en):
+        if u in ("ssh", "cockpit.socket"):  # masked in the live image; explicit opt-in only
+            ch(["systemctl", "unmask", u if u == "cockpit.socket" else "ssh.service"] +
+               (["ssh.socket"] if u == "ssh" else []), check=False)
+        ch(["systemctl", "enable", u], check=False)
+    if not o["ssh"]:
+        ch(["systemctl", "disable", "ssh.service", "ssh.socket"], check=False)
+    ch(["update-initramfs", "-u", "-k", "all"])
+
+
+def install_grub(o, lay):
+    ch = lambda c, **k: run(c, chroot=TARGET, **k)
+    dg = TARGET + "/usr/share/aureon-server/default-grub"
+    if os.path.exists(dg):
+        shutil.copy(dg, TARGET + "/etc/default/grub")
+    if o["uefi"]:
+        ch(["grub-install", "--target=x86_64-efi", "--efi-directory=/boot/efi",
+            "--bootloader-id=aureon", "--uefi-secure-boot", "--force-extra-removable"])
+    else:
+        ch(["grub-install", "--target=i386-pc", o["disk"]])
+    ch(["update-grub"])
+
+
+def finish_unmount(m):
+    run(["sync"], check=False)
+    m.cleanup()
+
+
+def do_install(o, disk):
+    m = Mounts()
+    try:
+        lay, root_dev = partition_and_format(o, m)
+        mount_target(lay, root_dev, m)
+        copy_system(m)
+        configure(o, lay, root_dev, m)
+        install_grub(o, lay)
+        o.pop("password", None); o.pop("luks_pass", None)
+    except BaseException:
+        log("INSTALL FAILED; the target disk %s is in an undefined state" % o["disk"])
+        raise
+    finally:
+        finish_unmount(m)
+
+
+def main():
+    if os.geteuid() != 0:
+        print("aureon-server-install must run as root.", file=sys.stderr)
+        return 2
+    if not sys.stdin.isatty():
+        print("aureon-server-install is interactive and needs a terminal.", file=sys.stderr)
+        return 2
+    log("=== aureon-server-install start ===")
+    try:
+        print("Aureon Server installer — this ERASES one whole disk.\n")
+        disk = choose_disk()
+        o = collect_options(disk)
+        confirm(o, disk)
+        do_install(o, disk)
+    except (InstallError, KeyboardInterrupt, EOFError) as e:
+        log("aborted: %r" % (e,))
+        print("\nInstallation stopped: %s\nLog: %s" % (e or "interrupted", LOG), file=sys.stderr)
+        return 1
+    print("\nInstallation finished. Remove the install medium and reboot.")
+    print("First boot runs an update check. SSH is %s." % ("enabled" if o["ssh"] else "disabled"))
+    log("=== install complete ===")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,107 @@
+# Aureon Linux Server — headless package manifest (Debian 13 "trixie").
+# One package per line; '#' starts a comment. Validated against the suite by
+# scripts/build-server-inner.sh. No KDE, no Calamares, no desktop apps.
+
+# ---- live medium -----------------------------------------------------------
+live-boot
+live-tools
+systemd-sysv
+systemd-timesyncd
+dbus
+locales
+console-setup
+keyboard-configuration
+kbd
+fonts-dejavu-core
+
+# ---- kernel, firmware, microcode ------------------------------------------
+linux-image-amd64
+initramfs-tools
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+firmware-misc-nonfree
+firmware-bnx2x
+firmware-netxen
+firmware-qlogic
+firmware-cavium
+firmware-netronome
+firmware-myricom
+firmware-libertas
+firmware-zd1211
+firmware-ti-connectivity
+intel-microcode
+amd64-microcode
+
+# ---- boot loader (used by the installer) -----------------------------------
+grub2-common
+grub-common
+grub-pc-bin
+grub-efi-amd64-bin
+shim-signed
+efibootmgr
+os-prober
+
+# ---- networking ------------------------------------------------------------
+iproute2
+iputils-ping
+network-manager
+wpasupplicant
+iw
+wireless-regdb
+rfkill
+ethtool
+dnsutils
+netcat-openbsd
+
+# ---- services --------------------------------------------------------------
+openssh-server
+cockpit
+cockpit-storaged
+cockpit-networkmanager
+podman
+cockpit-podman
+ufw
+fail2ban
+unattended-upgrades
+apt-listchanges
+chrony
+apparmor
+apparmor-utils
+
+# ---- storage / disk --------------------------------------------------------
+btrfs-progs
+xfsprogs
+e2fsprogs
+dosfstools
+cryptsetup
+cryptsetup-initramfs
+parted
+gdisk
+lvm2
+mdadm
+smartmontools
+squashfs-tools
+rsync
+
+# ---- administration --------------------------------------------------------
+sudo
+vim
+tmux
+htop
+lm-sensors
+less
+pciutils
+usbutils
+lsof
+curl
+wget
+ca-certificates
+gnupg
+tzdata
+python3
+python3-apt
+jq

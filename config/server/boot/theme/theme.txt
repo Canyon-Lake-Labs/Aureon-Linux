@@ -1,0 +1,28 @@
+# Aureon Linux Server GRUB theme — plain text, no artwork (works on serial/gfx).
+desktop-color: "#0A0F1A"
+title-text: "AUREON LINUX SERVER"
+title-color: "#38E1FF"
+title-font: "DejaVu Sans Bold 24"
+terminal-font: "DejaVu Sans Mono Regular 14"
+
++ boot_menu {
+    left = 10%
+    top = 25%
+    width = 80%
+    height = 55%
+    item_font = "DejaVu Sans 18"
+    item_color = "#B9C7D6"
+    selected_item_color = "#FFFFFF"
+    item_height = 34
+    item_spacing = 4
+}
+
++ label {
+    left = 10%
+    top = 88%
+    width = 80%
+    align = "center"
+    color = "#8CA0B3"
+    font = "DejaVu Sans 14"
+    text = "Aureon Linux Server  ·  Canyon Lake Labs  ·  Debian 13 base"
+}

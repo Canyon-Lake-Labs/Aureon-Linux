@@ -1,0 +1,30 @@
+#!/bin/bash
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
+# Live-medium console menu. Started by agetty on tty1/ttyS0 (physical or serial
+# console only; there is no network login on the live medium). Nothing runs
+# unattended: the installer needs explicit choices, and a shell needs a typed word.
+. /etc/os-release 2>/dev/null
+clear 2>/dev/null
+cat /usr/share/aureon/ascii-server.txt 2>/dev/null
+printf '\n  %s — live medium\n  Nothing is installed yet. SSH is disabled; the live account is locked.\n' "${PRETTY_NAME:-Aureon Linux Server}"
+while true; do
+    cat <<'M'
+
+   1) Install Aureon Server to disk   (aureon-server-install)
+   2) Network setup                    (nmtui)
+   3) Live root shell                  (local console only)
+   4) Reboot
+   5) Power off
+M
+    read -r -p "  Select [1-5]: " c || { sleep 5; continue; }
+    case "$c" in
+        1) /usr/sbin/aureon-server-install ;;
+        2) nmtui ;;
+        3) read -r -p "  Type 'shell' to open a root shell on this console: " w
+           [ "$w" = shell ] && /bin/bash -l ;;
+        4) systemctl reboot ;;
+        5) systemctl poweroff ;;
+        *) echo "  Unknown choice." ;;
+    esac
+done

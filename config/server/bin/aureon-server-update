@@ -1,0 +1,281 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: LicenseRef-CLL-2.0
+# Copyright (c) 2026 Canyon Lake Labs
+"""aureon-server-update — update status, check and apply for Aureon Server.
+
+  aureon-server-update [status] [--json]
+  aureon-server-update --check [--json]            refresh APT metadata, report
+  aureon-server-update --apply [--security-only]   install upgrades (root)
+
+Safety rules:
+  * Packages are never removed. Every apply is first simulated with
+    `apt-get -s`; if the simulation contains any removal, nothing is installed.
+  * Only `apt-get` is used for changes; the Debian base release is never
+    changed (no release upgrade, no sources rewriting).
+  * Signature trust comes from APT (Signed-By keyring). The per-source report
+    additionally re-verifies each InRelease with gpgv.
+
+Exit codes: 0 success, 1 failure (refresh/apply/lock), 2 usage or not root.
+"""
+import argparse
+import fcntl
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+STATUS_FILE = "/var/lib/aureon/update-status.json"
+LOCK_FILE = "/run/aureon-server-update.lock"
+KEYRING = "/usr/share/keyrings/aureon-archive-keyring.gpg"
+SOURCES_FILE = "/etc/apt/sources.list.d/aureon.sources"
+SUITE = "stable"
+DEFAULT_SOURCES = [
+    ("github-pages", "https://canyon-lake-labs.github.io/software"),
+    ("canyon-lake-cdn", "https://aureon-cdn.canyonlakelabs.com/archive"),
+    ("jsdelivr", "https://cdn.jsdelivr.net/gh/Canyon-Lake-Labs/software@gh-pages"),
+]
+NAMES = {"canyon-lake-labs.github.io": "github-pages",
+         "aureon-cdn.canyonlakelabs.com": "canyon-lake-cdn",
+         "cdn.jsdelivr.net": "jsdelivr"}
+APT_ENV = dict(os.environ, DEBIAN_FRONTEND="noninteractive", LC_ALL="C.UTF-8")
+
+
+def now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def configured_sources():
+    """Return [(name, uri)] from aureon.sources, else the built-in three."""
+    try:
+        text = open(SOURCES_FILE, encoding="utf-8").read()
+        m = re.search(r"^URIs:\s*(.+)$", text, re.M)
+        uris = m.group(1).split() if m else []
+    except OSError:
+        uris = []
+    if not uris:
+        return list(DEFAULT_SOURCES)
+    out = []
+    for u in uris:
+        host = re.sub(r"^https?://([^/]+).*$", r"\1", u)
+        out.append((NAMES.get(host, host), u.rstrip("/")))
+    return out
+
+
+def probe_source(name, uri, timeout=15):
+    """Fetch InRelease and verify its signature with gpgv."""
+    res = {"name": name, "uri": uri, "reachable": False, "signature_ok": False}
+    url = "%s/dists/%s/InRelease" % (uri, SUITE)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "aureon-server-update"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            data = r.read(4 * 1024 * 1024)
+        res["reachable"] = True
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        res["error"] = str(getattr(e, "reason", e))
+        return res
+    if not os.path.exists(KEYRING):
+        res["error"] = "keyring missing: " + KEYRING
+        return res
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "InRelease")
+        with open(p, "wb") as f:
+            f.write(data)
+        r = subprocess.run(["gpgv", "--keyring", KEYRING, "--output", os.devnull, p],
+                           capture_output=True, text=True)
+    res["signature_ok"] = r.returncode == 0
+    if r.returncode != 0:
+        res["error"] = "signature verification failed"
+    return res
+
+
+def apt_run(args, check=False):
+    return subprocess.run(["apt-get"] + args, env=APT_ENV, capture_output=True,
+                          text=True, check=check)
+
+
+def upgradable():
+    """List upgradable packages using python3-apt. Read-only."""
+    import apt  # imported late so --help works without python3-apt
+    cache = apt.Cache()
+    out = []
+    for pkg in cache:
+        if not pkg.is_installed or not pkg.is_upgradable or pkg.candidate is None:
+            continue
+        origins = pkg.candidate.origins
+        sec = any(o.label == "Debian-Security" or o.archive.endswith("-security")
+                  for o in origins)
+        out.append({
+            "name": pkg.name,
+            "installed": pkg.installed.version,
+            "candidate": pkg.candidate.version,
+            "security": sec,
+            "origin": sorted({"%s/%s" % (o.origin, o.archive) for o in origins if o.origin}),
+        })
+    out.sort(key=lambda p: p["name"])
+    return out
+
+
+def reboot_required():
+    return os.path.exists("/run/reboot-required") or os.path.exists("/var/run/reboot-required")
+
+
+def load_status():
+    try:
+        with open(STATUS_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def write_status(doc):
+    d = os.path.dirname(STATUS_FILE)
+    os.makedirs(d, mode=0o755, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=d, prefix=".status-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(doc, f, indent=2, sort_keys=True)
+            f.write("\n")
+        os.chmod(tmp, 0o644)  # Cockpit/MOTD read it unprivileged; no secrets inside
+        os.replace(tmp, STATUS_FILE)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def build_status(refresh, prev):
+    doc = {"schema": 1, "checked_at": now(), "refresh_ok": None,
+           "last_apply": prev.get("last_apply")}
+    if refresh:
+        r = apt_run(["update"])
+        doc["refresh_ok"] = r.returncode == 0
+        if r.returncode != 0:
+            doc["error"] = (r.stderr or r.stdout).strip()[-800:]
+        doc["sources"] = [probe_source(n, u) for n, u in configured_sources()]
+    else:
+        doc["checked_at"] = prev.get("checked_at", "never")
+        doc["refresh_ok"] = prev.get("refresh_ok")
+        doc["sources"] = prev.get("sources", [])
+    pk = upgradable()
+    doc["packages"] = pk
+    doc["upgradable"] = len(pk)
+    doc["security"] = sum(1 for p in pk if p["security"])
+    doc["reboot_required"] = reboot_required()
+    return doc
+
+
+def render(doc, as_json):
+    if as_json:
+        json.dump(doc, sys.stdout, indent=2, sort_keys=True)
+        print()
+        return
+    print("Aureon Server update status (checked %s)" % doc.get("checked_at", "never"))
+    print("  Upgradable: %s (%s security)" % (doc.get("upgradable", "?"), doc.get("security", "?")))
+    print("  Reboot required: %s" % ("yes" if doc.get("reboot_required") else "no"))
+    for s in doc.get("sources", []):
+        state = "ok" if s.get("signature_ok") else ("UNSIGNED/BAD" if s.get("reachable") else "unreachable")
+        print("  Source %-16s %-12s %s" % (s["name"], state, s["uri"]))
+    if doc.get("refresh_ok") is False:
+        err = doc.get("error", "").splitlines()
+        print("  WARNING: APT metadata refresh failed: %s" % (err[-1] if err else "unknown error"))
+    for p in doc.get("packages", [])[:50]:
+        print("   %s%-30s %s -> %s" % ("*" if p["security"] else " ", p["name"], p["installed"], p["candidate"]))
+    if len(doc.get("packages", [])) > 50:
+        print("   ... %d more" % (len(doc["packages"]) - 50))
+    if doc.get("last_apply"):
+        la = doc["last_apply"]
+        print("  Last apply: %s (%s)" % (la.get("at"), "ok" if la.get("ok") else "failed"))
+
+
+def apply_updates(security_only, prev):
+    pk = upgradable()
+    todo = [p["name"] for p in pk if p["security"] or not security_only]
+    result = {"at": now(), "security_only": security_only, "packages": todo, "ok": True}
+    if not todo:
+        print("Nothing to apply.")
+        return result
+    # Simulate first: refuse if apt would remove anything.
+    sim = apt_run(["-s", "--no-remove", "install", "--only-upgrade"] + todo)
+    removals = [l for l in sim.stdout.splitlines() if l.startswith("Remv ")]
+    if sim.returncode != 0 or removals:
+        result["ok"] = False
+        result["error"] = ("simulation would remove packages: " + "; ".join(removals)
+                           if removals else "simulation failed: " + sim.stderr.strip()[-400:])
+        print("Refusing to apply: " + result["error"], file=sys.stderr)
+        return result
+    print("Applying %d package upgrade(s)%s ..." % (len(todo), " (security only)" if security_only else ""))
+    r = subprocess.run(
+        ["apt-get", "-y", "--no-remove", "-o", "Dpkg::Options::=--force-confold",
+         "install", "--only-upgrade"] + todo, env=APT_ENV)
+    result["ok"] = r.returncode == 0
+    if not result["ok"]:
+        result["error"] = "apt-get exited %d" % r.returncode
+    return result
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="aureon-server-update", description=__doc__.split("\n\n")[0])
+    ap.add_argument("command", nargs="?", choices=["status"], default=None)
+    ap.add_argument("--check", action="store_true", help="refresh APT metadata and report (root)")
+    ap.add_argument("--apply", action="store_true", help="install upgrades; never removes packages (root)")
+    ap.add_argument("--security-only", action="store_true", help="with --apply: Debian security updates only")
+    ap.add_argument("--json", action="store_true", help="machine-readable output")
+    ap.add_argument("--quiet", action="store_true", help="no human output (timer use)")
+    ap.add_argument("--status-file", default=STATUS_FILE)
+    a = ap.parse_args(argv)
+    if a.check and a.apply:
+        ap.error("--check and --apply are mutually exclusive")
+    if a.security_only and not a.apply:
+        ap.error("--security-only requires --apply")
+    globals()["STATUS_FILE"] = a.status_file
+
+    mutating = a.check or a.apply
+    if mutating and os.geteuid() != 0:
+        print("aureon-server-update: --check/--apply need root (use sudo).", file=sys.stderr)
+        return 2
+
+    if not mutating:
+        doc = load_status() or build_status(False, {})
+        if not load_status():
+            doc["checked_at"] = "never"
+        # Live package state is cheap and read-only; keep it current.
+        pk = upgradable()
+        doc.update(packages=pk, upgradable=len(pk),
+                   security=sum(1 for p in pk if p["security"]),
+                   reboot_required=reboot_required())
+        render(doc, a.json)
+        return 0
+
+    lock = open(LOCK_FILE, "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("aureon-server-update: another run is in progress.", file=sys.stderr)
+        return 1
+
+    prev = load_status()
+    rc = 0
+    doc = build_status(True, prev)  # always refresh metadata first
+    if a.check and doc["refresh_ok"] is False:
+        rc = 1
+    if a.apply:
+        if doc["refresh_ok"] is False:
+            print("aureon-server-update: metadata refresh failed; applying with the "
+                  "existing APT lists.", file=sys.stderr)
+        result = apply_updates(a.security_only, prev)
+        rc = 0 if result["ok"] else 1
+        doc["last_apply"] = result
+        doc = build_status(False, doc)  # recompute pending packages after apply
+    write_status(doc)
+    if not a.quiet:
+        render(doc, a.json)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

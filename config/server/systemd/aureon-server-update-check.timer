@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Aureon Server update metadata check
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=3h
+Persistent=true
+AccuracySec=15m
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,23 @@
+#!/bin/sh
+# Aureon Linux Server MOTD: plain text, no network access.
+. /etc/os-release 2>/dev/null
+cat /usr/share/aureon/ascii-server.txt 2>/dev/null
+echo
+echo "  ${PRETTY_NAME:-Aureon Linux Server}"
+echo "  Host: $(hostname)   Load: $(cut -d' ' -f1-3 /proc/loadavg)"
+if [ -r /var/lib/aureon/update-status.json ] && command -v python3 >/dev/null 2>&1; then
+    python3 -I - <<'PY' 2>/dev/null
+import json
+try:
+    d = json.load(open("/var/lib/aureon/update-status.json"))
+    print("  Updates: %s pending (%s security) — checked %s" % (
+        d.get("upgradable", "?"), d.get("security", "?"), d.get("checked_at", "never")))
+except Exception:
+    pass
+PY
+fi
+if grep -qw 'boot=live' /proc/cmdline; then
+    echo "  LIVE MEDIUM — nothing is installed. Run: sudo aureon-server-install"
+fi
+echo "  Status: aureon-server-update status   Docs: /usr/share/doc/aureon-server/"
+echo

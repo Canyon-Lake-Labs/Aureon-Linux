@@ -1,4 +1,4 @@
-# Wi-Fi and Ethernet in Aureon 1.3.1-beta2
+# Wi-Fi and Ethernet in Aureon 1.3.1-beta3
 
 The setup image now carries the full common Debian 13 firmware and networking
 stack rather than a small hand-picked subset.

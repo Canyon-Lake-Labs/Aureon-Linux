@@ -1,8 +1,24 @@
 # Aureon Linux test report — 1.3 Delfino (with 1.2 history)
 
-This report records what was actually executed for the 1.2 release. It is
-deliberately separated from design claims: a feature listed elsewhere is only
-marked “tested” here when a real command or boot exercised it.
+This report records what was actually executed for the 1.2 release.
+
+## 1.3.1-beta3 status
+
+The beta3 image contains the KDE-first theme refresh, Gaming Hub/Steam fixes,
+the corrected APT candidate parser, optional Xfce 4 and Ubuntu-style GNOME
+session installation, and the license audit. The following are **not yet
+live-tested** as of the source update:
+
+- fresh QEMU screenshots of the redesigned themes;
+- an actual Xfce 4 login and an actual Ubuntu-style GNOME login;
+- Wi-Fi scan/connect against a real access point (virtual `mac80211_hwsim`
+  testing is a software-path test, not physical hardware);
+- Steam installation from the Gaming Hub on a clean live image.
+
+Do not treat this document's older 1.2 rows as beta3 results.
+
+This report is deliberately separated from design claims: a feature listed
+elsewhere is only marked “tested” here when a real command or boot exercised it.
 
 ## Image under test
 

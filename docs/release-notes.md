@@ -2,6 +2,17 @@
 
 Released 2026-11-28 by Canyon Lake Labs.
 
+## 1.2.3 firmware and Driver Fetcher
+
+- Setup ISO now carries the full common Wi-Fi and Ethernet firmware set:
+  Intel, Realtek, Atheros, Broadcom, MediaTek, Broadcom Ethernet, NetXen,
+  QLogic, Cavium, Netronome, Myricom, Libertas, ZD1211, IPW2x00, TI and
+  b43/ath9k USB firmware, plus CPU microcode.
+- New **Aureon Driver Fetcher**: inspects PCI/USB/network/rfkill/lsmod/dmesg,
+  identifies firmware gaps, proposes a safe matched package plan with reasons,
+  and installs only explicitly selected packages through `aureon-helper`.
+- NVIDIA proprietary drivers remain an explicit opt-in; no automatic install.
+
 ## 1.2.2 visual identity and CDN update
 
 - Simplified the master mark, wordmark, and all 14 app/system icons to a flat,

@@ -17,6 +17,7 @@ Aureon Linux 1.2 “Aurora” — published by Canyon Lake Labs.
 | [Troubleshooting](troubleshooting.md) | Boot, graphics, audio, network, package repair |
 | [Installer](installer.md) | Calamares flow, profiles, driver opt-in, post-install cleanup |
 | [Fastfetch](fastfetch.md) | Plain ASCII logo and system information config |
+| [Driver Fetcher](driver-fetcher.md) | Hardware-driven firmware/driver planning |
 | [Laptops](laptop.md) | Battery, power profiles, brightness, radios, test status |
 | [Performance](performance.md) | Targets, lightweight defaults, real measurement method |
 | [Hardware](hardware.md) | Requirements, supported GPUs, tested configurations |

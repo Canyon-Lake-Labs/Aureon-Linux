@@ -9,10 +9,10 @@ windowPlacement: center
 strings:
     productName:         Aureon Linux
     shortProductName:    Aureon
-    version:             1.2.2
-    shortVersion:        1.2.2
-    versionedName:       Aureon Linux 1.2.2 "Aurora"
-    shortVersionedName:  Aureon 1.2.2
+    version:             1.2.3
+    shortVersion:        1.2.3
+    versionedName:       Aureon Linux 1.2.3 "Aurora"
+    shortVersionedName:  Aureon 1.2.3
     bootloaderEntryName: Aureon Linux
     productUrl:          https://canyonlakelabs.com/aureon
     supportUrl:          https://github.com/Canyon-Lake-Labs/Aureon-Linux/issues

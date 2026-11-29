@@ -19,8 +19,9 @@ not Canonical Ubuntu and is not endorsed by Canonical.
 
 Open **Theme Manager → Desktop sessions…** and choose **Install Xfce 4** or
 **Install Ubuntu-style GNOME**. The fixed package sets are installed through
-the Aureon privileged helper after APT is refreshed. Nothing is removed, and
-Plasma stays selected as the default.
+the Aureon privileged helper after APT is refreshed. The helper uses
+`--no-install-recommends` so GNOME cannot pull in GDM and replace SDDM. Nothing
+is removed, and Plasma stays selected as the default.
 
 The CLI equivalent is:
 

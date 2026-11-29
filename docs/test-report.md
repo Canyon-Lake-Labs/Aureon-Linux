@@ -276,3 +276,34 @@ desktop entry, Delfino wallpaper, and the Gemini Lake SOF compatibility link.
   Delfino branding were built.
 
 QEMU proves the Plasma/QML and package plumbing, not physical hardware support.
+
+## 1.3.1-beta1 — real preview and verification build
+
+| Field | Value |
+|---|---|
+| ISO | `aureon-linux-1.3.1-beta1-delfino-amd64.iso` |
+| Size | 2,002,939,904 bytes |
+| SHA-256 | `831357a663163f3e1410b4c9e9ea9969627ff6806015dff6dc628563be30ab96` |
+| Validation | PASSED |
+
+### Evidence
+
+- 13 real QEMU desktop screenshots now replace the illustrative theme
+  previews: every XP, 11, KDE and other variant was applied and captured at
+  1280x800.
+- Every shipped theme carries a `verification` record with `live-tested`
+  state, test date, QEMU environment, tested variants and a note that the
+  screenshots were captured on the pre-beta development image with the same
+  theme code as beta 1.
+- The Theme Manager was booted from the beta ISO and showed the real Aero
+  screenshot, LIVE-TESTED badge, date, environment and variants.
+- `aureon-theme-manager --list --json` exposes a verification summary.
+- Automated tests: 112 passed with the full theme catalog mounted.
+- The beta ISO boots to Plasma; Welcome Center reports 1.3.1-beta1.
+
+### Still not verified
+
+- Physical Chromebook Wi-Fi/audio/Bluetooth, suspend/resume.
+- AccountsService account mutation on a real installed administrator session.
+- Plymouth splash visual capture (service/status was healthy).
+- Secure Boot, LUKS, separate-home, multi-monitor, physical GPUs.

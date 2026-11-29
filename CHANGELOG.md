@@ -1,3 +1,16 @@
+## 1.3.1-beta1 — real beta evidence
+
+- Theme previews replaced with actual 1280x800 QEMU screenshots for all 13
+  variants; the original illustrations are retained under `preview_svg`.
+- Theme catalog carries a live-test verification record: date, QEMU
+  environment, tested variants and notes.
+- Theme Manager displays LIVE-TESTED / PARTIALLY TESTED / NOT LIVE-TESTED
+  status and exposes the verification summary in JSON.
+- Beta version and channel metadata updated to 1.3.1-beta1.
+- NetworkManager single-field terse-output parser fixed; `iproute2` added.
+- Accounts package and timeout handling retained; physical/account mutation
+  validation remains documented as unverified.
+
 ## 1.3 Delfino — development
 
 - Added eight-theme Delfino catalog, Theme Manager, package split, tests and

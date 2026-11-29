@@ -1,11 +1,11 @@
-# Aureon Linux 1.3 Delfino — desktop experiences
+# Aureon Linux 1.3.1-beta1 Delfino — desktop experiences
 
-Delfino turns Aureon's KDE Plasma desktop into a selectable set of complete
+Delfino beta 1 turns Aureon's KDE Plasma desktop into a selectable set of complete
 desktop experiences. A theme changes the panel layout, launcher, taskbar
 behaviour, window decoration, colours, icons, cursor, sound theme, wallpaper
 and animation policy — not only the wallpaper.
 
-All artwork and sounds are original Aureon assets. The themes reproduce a
+All artwork and sounds are original Aureon assets. The Theme Manager previews shipped in this beta are real QEMU desktop captures, not mockups; the catalog also carries a live-test record with date, environment and tested variants. The themes reproduce a
 recognisable visual language using Plasma 6 and KWin mechanisms; they do not
 contain Microsoft or Ubuntu binaries, wallpapers, sounds, fonts or trademarks.
 

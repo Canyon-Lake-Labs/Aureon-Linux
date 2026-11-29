@@ -51,7 +51,7 @@ echo "    mirror:   $MIRROR"
 echo "==> Building build container"
 "$RUNTIME" build \
     --build-arg "DEBIAN_MIRROR=${MIRROR}" \
-    -t "aureon-builder:${AUREON_VERSION}" \
+    -t "aureon-builder:${AUREON_BUILD_TAG:-$AUREON_VERSION}" \
     -f "$BASE/build/Dockerfile.builder" "$BASE/build"
 
 # --privileged is required for loop mounts, chroot, and mknod inside the
@@ -68,7 +68,7 @@ if [[ -t 0 ]]; then TTY_ARGS=(-it); fi
     -v "$SOFTWARE":/software:ro \
     -v "$OUT":/out \
     -v "$CACHE":/cache \
-    "aureon-builder:${AUREON_VERSION}" \
+    "aureon-builder:${AUREON_BUILD_TAG:-$AUREON_VERSION}" \
     /src/scripts/build-iso-inner.sh
 
 echo

@@ -1,6 +1,20 @@
-# Aureon Linux 1.3 “Delfino” — release notes
+# Aureon Linux 1.3.1-beta1 “Delfino” — release notes
 
 Released 2026-11-29 by Canyon Lake Labs.
+
+## 1.3.1-beta1 — real previews and verification
+
+- All 13 theme variants now show actual 1280x800 QEMU desktop screenshots in
+  the Theme Manager. The generated illustrations remain available as fallback
+  art.
+- The theme catalog records what was live-tested: date, QEMU environment,
+  tested variants and limits. Theme Manager shows LIVE-TESTED, PARTIALLY
+  TESTED or NOT LIVE-TESTED clearly.
+- `aureon-theme-manager --list --json` includes the verification summary.
+- Beta build and channel metadata: `1.3.1-beta1`, codename Delfino.
+- Network diagnostics fixed for single-field `nmcli` output; `iproute2` added.
+- Physical Chromebook Wi-Fi/audio, account mutation through PolicyKit and
+  Secure Boot/LUKS remain unverified.
 
 ## 1.3 Delfino — desktop experiences and account login
 

@@ -1,10 +1,10 @@
 [Desktop Entry]
 Name=Aureon
-Comment=Aureon Linux look and feel — Delfino
+Comment=Aureon Linux look and feel — Delfino beta
 Type=Service
 X-KDE-ServiceTypes=Plasma/LookAndFeel
 X-KDE-PluginInfo-Name=com.canyonlakelabs.aureon
-X-KDE-PluginInfo-Version=1.3.0
+X-KDE-PluginInfo-Version=1.3.1
 X-KDE-PluginInfo-License=LicenseRef-CLL-2.0
 X-KDE-PluginInfo-Author=Canyon Lake Labs
 X-KDE-PluginInfo-Email=support@canyonlakelabs.com

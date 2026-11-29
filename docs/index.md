@@ -1,6 +1,6 @@
 # Aureon Linux documentation
 
-Aureon Linux 1.3 “Delfino” — published by Canyon Lake Labs.
+Aureon Linux 1.3.1-beta1 “Delfino” — published by Canyon Lake Labs.
 
 | Guide | What it covers |
 |---|---|
@@ -25,7 +25,7 @@ Aureon Linux 1.3 “Delfino” — published by Canyon Lake Labs.
 | [Building](building.md) | Reproducible ISO pipeline and CI |
 | [Architecture](architecture.md) | Boot flow, layout, privilege model, first boot |
 | [Licensing](licensing.md) | What is open, what is proprietary, what is not shipped |
-| [Release notes](release-notes.md) | 1.3 Delfino changes and known issues |
+| [Release notes](release-notes.md) | 1.3.1-beta1 changes and known issues |
 | [FAQ](faq.md) | Common questions |
 
 Aureon is an independent distribution based on Debian GNU/Linux. It is **not**

@@ -140,6 +140,24 @@ def build(tid, t):
             "config": [dict(file=f, group=g, key=k, value=v) for f, g, k, v in cfg],
         },
     }
+    live_variants = []
+    for vid, v in theme["variants"].items():
+        live = d / "previews" / f"live-{vid}.png"
+        if live.is_file():
+            v["preview"] = f"previews/{live.name}"
+            v["preview_kind"] = "qemu-live-screenshot"
+            live_variants.append(vid)
+    if live_variants and len(live_variants) == len(theme["variants"]):
+        theme["verification"] = {
+            "status": "live-tested",
+            "tested_on": "2026-11-29",
+            "environment": "QEMU/KVM, 4 vCPU, 4 GiB RAM, 1280x800 VNC, Plasma 6 Wayland",
+            "variants": live_variants,
+            "notes": ("Captured from a running live Aureon Delfino Plasma session in QEMU. "
+                      "The screenshot is a real desktop capture, not an illustration. "
+                      "It was recorded on the pre-beta development image; the same theme "
+                      "code is included in 1.3.1-beta1. Physical hardware is not covered."),
+        }
     write(d / "theme.json", json.dumps(theme, indent=2) + "\n")
 
 

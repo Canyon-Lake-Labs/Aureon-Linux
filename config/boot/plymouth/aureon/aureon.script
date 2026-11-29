@@ -14,7 +14,7 @@ name_sprite = Sprite(name_image);
 name_sprite.SetX((Window.GetWidth() - name_image.GetWidth()) / 2);
 name_sprite.SetY(Window.GetHeight() / 2 + 58);
 
-tag_image = Image.Text("1.3  DELFINO", 0.33, 0.84, 0.78);
+tag_image = Image.Text("1.3.1  DELFINO BETA", 0.33, 0.84, 0.78);
 tag_sprite = Sprite(tag_image);
 tag_sprite.SetX((Window.GetWidth() - tag_image.GetWidth()) / 2);
 tag_sprite.SetY(Window.GetHeight() / 2 + 88);

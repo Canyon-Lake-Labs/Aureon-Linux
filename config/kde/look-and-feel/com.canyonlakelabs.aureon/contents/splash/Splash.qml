@@ -39,7 +39,7 @@ Rectangle {
 
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: "L I N U X   ·   D E L F I N O"
+            text: "L I N U X   ·   D E L F I N O   B E T A"
             color: "#54D7C6"
             font.family: "Noto Sans"
             font.pixelSize: 12

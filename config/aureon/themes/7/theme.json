@@ -20,9 +20,10 @@
       "plasma_style_dir": "plasma/desktoptheme/aureon-7-aero",
       "wallpaper": "wallpapers/aero.png",
       "start_icon": "icons/start-aero.svg",
-      "preview": "previews/aero.png",
+      "preview": "previews/live-aero.png",
       "preview_svg": "previews/aero.svg",
-      "dark": false
+      "dark": false,
+      "preview_kind": "qemu-live-screenshot"
     }
   },
   "requires": {
@@ -153,5 +154,14 @@
         "value": "true"
       }
     ]
+  },
+  "verification": {
+    "status": "live-tested",
+    "tested_on": "2026-11-29",
+    "environment": "QEMU/KVM, 4 vCPU, 4 GiB RAM, 1280x800 VNC, Plasma 6 Wayland",
+    "variants": [
+      "aero"
+    ],
+    "notes": "Captured from a running live Aureon Delfino Plasma session in QEMU. The screenshot is a real desktop capture, not an illustration. It was recorded on the pre-beta development image; the same theme code is included in 1.3.1-beta1. Physical hardware is not covered."
   }
 }

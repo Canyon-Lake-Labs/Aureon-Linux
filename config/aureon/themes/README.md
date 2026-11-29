@@ -25,16 +25,25 @@ third-party trademarks, wallpapers, sounds or binaries are included.
 Validated by `aureonlib.themes.validate_manifest`. Top-level keys: `schema`, `id`, `name`,
 `family` (windows|ubuntu|native), `order`, `version`, `license`, `author`, `description`,
 `resource_level`, `default`, `default_variant`, `variants`, `requires`, `appearance`,
-`layout`, `behavior`.
+`layout`, `behavior`, optional `verification`.
 
 - `variants.<id>`: `name`, `color_scheme(_file)`, `plasma_style(_dir)`, `wallpaper`, `start_icon`,
-  `preview`, `preview_svg`, `dark`, `alignment`. Paths are relative and may not escape the theme.
+  `preview`, `preview_svg`, `preview_kind`, `dark`, `alignment`. Paths are relative and may not escape the theme.
+  `preview` points at a real QEMU desktop capture for beta themes; `preview_svg` is retained as the
+  original illustration used during generation.
 - `requires`: `tools` (nested list = alternatives), `optional_tools`, `plasmoids`,
   `optional_plasmoids`, `plasma_min`.
 - `appearance`: `window_decoration`, `icons[]`, `cursor{candidates,size}`, `sounds`, `plasma_style_base`.
 - `layout`: panel script and parameters injected into the script as `AUREON`.
 - `behavior`: `animation_factor`, `single_click`, `blur`, and an allow-listed `config[]` of
   `{file, group, key, value}` entries.
+- `verification` (optional): `status` (`live-tested`, `partial`, `untested`), `tested_on`
+  (`YYYY-MM-DD`, not in the future), `environment`, `notes`, and `variants[]`. An absent block
+  means untested; imported themes cannot self-certify. The Theme Manager displays this record.
+
+The live previews in this catalog were captured from a running QEMU/KVM Plasma session at
+1280x800. They are desktop screenshots, not generated mockups. Physical-hardware behavior is
+outside that record.
 
 User themes live in `~/.local/share/aureon/themes/<id>/` and can be imported or exported as
 zip files; they cannot shadow built-in ids.

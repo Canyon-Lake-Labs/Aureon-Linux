@@ -20,6 +20,8 @@ Aureon Linux 1.3.1-beta3 “Delfino” — published by Canyon Lake Labs.
 | [Driver Fetcher](driver-fetcher.md) | Hardware-driven firmware/driver planning |
 | [Delfino themes](delfino.md) | Eight selectable Plasma experiences, KDE default, Theme Manager |
 | [Desktop sessions](sessions.md) | Optional Xfce 4 and Ubuntu-style GNOME sessions |
+| [Mainstream audit](mainstream-audit.md) | License-gated distro feature audit |
+| [Clean-room specs](clean-room-specs.md) | Original functional specifications for adopted behavior |
 | [Wi-Fi and Ethernet](wifi.md) | Firmware bundle, diagnostics and Wi-Fi repair |
 | [Laptops](laptop.md) | Battery, power profiles, brightness, radios, test status |
 | [Performance](performance.md) | Targets, lightweight defaults, real measurement method |

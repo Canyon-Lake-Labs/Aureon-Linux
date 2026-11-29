@@ -36,6 +36,8 @@ intel-microcode
 amd64-microcode
 
 # ---- boot loader (used by the installer) -----------------------------------
+fdisk
+util-linux
 grub2-common
 grub-common
 grub-pc-bin

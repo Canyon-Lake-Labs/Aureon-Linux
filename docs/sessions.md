@@ -9,7 +9,7 @@ Two additional real desktop sessions are available on demand:
 | Session | What it is | Status |
 |---|---|---|
 | **Xfce 4** | Xfce 4 with Thunar, the standard panel, settings daemons, and Xfce terminal | Optional; not in the base image |
-| **Ubuntu-style GNOME** | GNOME Shell with Ubuntu's Yaru GTK, icon, Shell, and sound themes plus Ubuntu Dock | Optional; not in the base image |
+| **Ubuntu-style GNOME** | GNOME Shell with Ubuntu's Yaru GTK, icon, Shell, and sound themes plus Debian's Dash to Dock | Optional; not in the base image |
 
 These are not Plasma skins. They are separate sessions provided by Debian
 packages. The Ubuntu-style session is built from GNOME and Yaru packages; it is
@@ -51,7 +51,7 @@ Aureon's primary desktop, choose Plasma again.
 The packages include small per-session defaults:
 
 - `aureon-gnome-defaults` applies Yaru Dark, Yaru icons, the Aureon wallpaper,
-  and enables Ubuntu Dock at the bottom of the screen. It runs only in GNOME.
+  and enables Dash to Dock at the bottom of the screen. It runs only in GNOME.
 - `aureon-xfce-defaults` applies Yaru Dark, Yaru icons, and Noto Sans 10. It
   runs only in Xfce.
 
@@ -70,9 +70,8 @@ To remove an optional session later:
 sudo apt remove xfce4 xfce4-goodies xfce4-session xfce4-terminal xfce4-settings thunar
 # or
 sudo apt remove gnome-shell gnome-session gnome-terminal nautilus \
-  gnome-control-center gnome-tweaks gnome-shell-ubuntu-extensions \
-  yaru-theme-gtk yaru-theme-icon yaru-theme-gnome-shell yaru-theme-sound \
-  ubuntu-wallpapers
+  gnome-control-center gnome-tweaks gnome-shell-extension-dashtodock \
+  yaru-theme-gtk yaru-theme-icon yaru-theme-gnome-shell yaru-theme-sound
 ```
 
 Do not remove Plasma or SDDM. The Theme Manager's install path never does.

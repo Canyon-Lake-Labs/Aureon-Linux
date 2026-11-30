@@ -17,6 +17,20 @@ live-tested** as of the source update:
 
 Do not treat this document's older 1.2 rows as beta3 results.
 
+### Beta3 QEMU software-path checks (pre-final branding rebuild)
+
+- `mac80211_hwsim radios=2` enumerated `wlan0`/`wlan1`; a hostapd AP named
+  `Aureon-Test` appeared in `nmcli device wifi list` at 100% / WPA2.
+- `aureon-network-manager` showed the same network after being launched with
+  `QT_OPENGL=software`; the launcher now sets that fallback by default.
+- Xfce 4 installed from the cached Debian index and logged in through SDDM.
+- GNOME Shell + Yaru + Dash to Dock installed and logged in through SDDM with
+  the Aureon wallpaper. Debian package names were corrected during this test:
+  `gnome-shell-extension-dashtodock` is used because the Ubuntu Dock and
+  `ubuntu-wallpapers` package names are not present in Debian 13.
+- The tested image predates the final `1.3.1-beta3` branding rebuild and the
+  CDN-tolerant helper change. Final image validation is recorded separately.
+
 This report is deliberately separated from design claims: a feature listed
 elsewhere is only marked “tested” here when a real command or boot exercised it.
 

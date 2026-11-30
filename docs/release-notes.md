@@ -16,7 +16,7 @@ Released 2026-11-29 by Canyon Lake Labs.
 - **Xfce 4** and an **Ubuntu-style GNOME** session can be installed on demand
   from Theme Manager → Desktop sessions. They are real Debian sessions
   selected at SDDM, not Plasma skins. KDE remains installed and selected by
-  default. The Ubuntu option uses GNOME Shell plus Yaru and Ubuntu Dock; it is
+  default. The Ubuntu option uses GNOME Shell plus Yaru and Debian Dash to Dock; it is
   not Canonical Ubuntu and is not endorsed by Canonical.
 - **Gaming Hub** now has an honest Steam/Proton/overlay/GPU status hero and a
   clear Install Steam / Launch Gaming Mode action. Steam install uses the

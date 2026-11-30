@@ -30,9 +30,11 @@ Released 2026-11-29 by Canyon Lake Labs.
   real list.
 - Added the mainstream-distribution license audit and clean-room functional
   specifications under `docs/`. No GPL/AGPL/CC-BY-SA implementation was copied.
-- Still unverified: physical Chromebook Wi-Fi/Bluetooth/audio, QEMU
-  session-switch test for Xfce/GNOME, fresh theme screenshots, Secure Boot,
-  LUKS and PolicyKit account mutation.
+- Verified in QEMU: virtual `mac80211_hwsim` Wi-Fi with a hostapd AP and a
+  real `nmcli`/Network Manager scan result; Xfce 4 login; GNOME + Yaru +
+  Dash to Dock login. Physical Chromebook Wi-Fi/Bluetooth/audio, fresh theme
+  screenshots, Secure Boot, LUKS and PolicyKit account mutation remain
+  unverified.
 
 ## 1.3.1-beta2 — Wi-Fi, firmware and repair
 

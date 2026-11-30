@@ -31,6 +31,21 @@ Do not treat this document's older 1.2 rows as beta3 results.
 - The tested image predates the final `1.3.1-beta3` branding rebuild and the
   CDN-tolerant helper change. Final image validation is recorded separately.
 
+### Final 1.3.1-beta3 image
+
+| Field | Value |
+|---|---|
+| ISO | `aureon-linux-1.3.1-beta3-delfino-amd64.iso` |
+| Size | 2,138,097,664 bytes |
+| SHA-256 | `2547cc9bef5b2fe5a9bbe195d06d49aa2386fc3d22ae74d923bf1252f0887311` |
+| ISO validation | PASSED |
+| Welcome Center version | 1.3.1-beta3 |
+| Kernel | 6.12.118+deb13-amd64 |
+
+The final squashfs was checked for the beta3 `os-release`, the CDN-tolerant
+helper, `gnome-shell-extension-dashtodock`, the Xfce wallpaper defaults, and
+the software-OpenGL Network Manager launcher.
+
 This report is deliberately separated from design claims: a feature listed
 elsewhere is only marked “tested” here when a real command or boot exercised it.
 
